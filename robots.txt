@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omar-abdelsamia.github.io/Cosmo-Physics/sitemap.xml

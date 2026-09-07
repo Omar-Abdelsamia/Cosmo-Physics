@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الميكانيكا الكلاسيكية | CosmoPhysics</title>
+  <meta name="description" content="شرح مفصّل بالعربية لقوانين نيوتن، الشغل والطاقة، الزخم، والحركة الدورانية مع رسومات توضيحية SVG وأمثلة محلولة.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الميكانيكا الكلاسيكية | CosmoPhysics">
+  <meta property="og:description" content="شرح مفصّل بالعربية لقوانين نيوتن، الشغل والطاقة، الزخم، والحركة الدورانية مع رسومات توضيحية SVG وأمثلة محلولة.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/mechanics.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الميكانيكا الكلاسيكية | CosmoPhysics">
+  <meta name="twitter:description" content="شرح مفصّل بالعربية لقوانين نيوتن، الشغل والطاقة، الزخم، والحركة الدورانية مع رسومات توضيحية SVG وأمثلة محلولة.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/mechanics.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">
+          CosmoPhysics
+          <small>من الصفر إلى أبحاث متقدمة</small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a>
+        <span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a>
+        <span class="sep">/</span>
+        <span>الميكانيكا الكلاسيكية</span>
+      </div>
+      <h1>1- الميكانيكا الكلاسيكية</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 8-10 أسابيع</span>
+        <span class="tag tag-level">المستوى: مبتدئ</span>
+        <span class="tag">المتطلبات: جبر ومثلثات أساسية</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        الميكانيكا الكلاسيكية هي حجر الأساس لكل الفيزياء. صاغها إسحاق نيوتن في القرن السابع عشر
+        كبديل لفيزياء أرسطو، وأتاحت للإنسان لأول مرة أن يتنبأ بحركة الأجسام بدقةٍ عالية باستخدام
+        لغة الرياضيات. في هذا الدرس ستتعلّم كيف تصف الحركة (الكينماتيكا)، ولماذا تتحرك الأجسام
+        (الديناميكا)، وكيف تنتقل الطاقة بين الأجسام، وما هو الزخم وكيف يُحفظ في التصادمات. كل مفهوم
+        مرفق برسم توضيحي ومثال محلول حتى لا تبقى فجوة بين الفهم النظري والتطبيق العملي.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#intro" class="active">1. ما هي الميكانيكا؟</a></li>
+          <li><a href="#kinematics">2. وصف الحركة</a></li>
+          <li><a href="#newton-laws">3. قوانين نيوتن الثلاثة</a></li>
+          <li><a href="#work-energy">4. الشغل والطاقة</a></li>
+          <li><a href="#momentum">5. الزخم والتصادم</a></li>
+          <li><a href="#rotation">6. الحركة الدورانية</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="intro">
+          <h2>1. ما هي الميكانيكا الكلاسيكية؟</h2>
+          <p>
+            الميكانيكا الكلاسيكية (Classical Mechanics) هي فرع الفيزياء الذي يدرس حركة الأجسام
+            تحت تأثير القوى، بشرط أن تكون السرعات أقل بكثير من سرعة الضوء وأن تكون الأبعاد
+            كبيرة مقارنةً بالذرات. تنقسم الميكانيكا إلى قسمين رئيسيين: <strong>الكينماتيكا</strong>
+            التي تصف الحركة دون السؤال عن سببها (المسافة، السرعة، التسارع)، و<strong>الديناميكا</strong>
+            التي تربط بين القوى المسببة للحركة وتغيراتها. هذا التقسيم مهم لأنه يسمح للطالب أن يفهم
+            أولًا كيف نقيس الحركة، ثم نفهم لماذا تتغير.
+          </p>
+          <p>
+            ظهرت هذه الميكانيكا على يد نيوتن عام 1687 في كتابه <em>المبادئ الرياضية للفلسفة الطبيعية</em>،
+            لكنها طوّرت لاحقًا على يد أويلر ولاغرانج وهاملتون بصيغ رياضية أعمق وأكثر عمومية. مع ذلك،
+            تبقى صياغة نيوتن الأنسب للمبتدئ لأنها قريبة من الحدس اليومي، ولهذا نبدأ منها. عندما تصل
+            إلى الميكانيكا التحليلية (لاغرانج وهاملتون) في مرحلة متقدمة، ستكتشف أن القوانين نفسها
+            يمكن إعادة كتابتها بطريقة أكثر أناقة وفاعلية في وصف النظم المعقدة.
+          </p>
+          <div class="definition">
+            <strong>تعريف أساسي</strong>
+            القوة (Force) هي كل تأثير يمكن أن يغيّر حالة حركة الجسم (سرعته أو اتجاهه). وحدتها في النظام الدولي هي النيوتن (N)، حيث 1 N = 1 kg·m/s².
+          </div>
+        </section>
+
+        <section id="kinematics">
+          <h2>2. وصف الحركة (الكينماتيكا)</h2>
+          <p>
+            قبل أن نفهم لماذا تتحرك الأجسام، يجب أن نعرف كيف نصف حركتها. نستخدم أربع كميات أساسية:
+            <strong>الموقع</strong> (x) وهو موقع الجسم نسبةً إلى مرجع، <strong>الإزاحة</strong> وهي
+            التغير في الموقع، <strong>السرعة</strong> (v) وهي معدل تغير الموقع بالنسبة للزمن،
+            و<strong>التسارع</strong> (a) وهو معدل تغير السرعة بالنسبة للزمن. الفرق بين السرعة
+            والسرعة المتجهة (velocity) أن الثانية تشمل الاتجاه، وهذا التمييز جوهري في الفيزياء لأن
+            الجسم الذي يدور في دائرة بسرعة ثابتة سرعته المتجهة تتغير لأن اتجاهه يتغير.
+          </p>
+          <p>
+            للحركة بتسارع ثابت (مثل سقوط جسم تحت تأثير الجاذبية الأرضية قبل مقاومة الهواء)، نستخدم
+            معادلات الحركة الأربع التي تربط الموقع والسرعة والتسارع والزمن. هذه المعادلات صالحة فقط
+            عندما يكون التسارع ثابتًا، أما إذا كان متغيرًا (مثل الحركة التوافقية البسيطة) فيجب اللجوء
+            إلى التفاضل والتكامل لوصف الحركة بدقة. كل معادلة من المعادلات الأربع تربط أربعًا من
+            المتغيرات الخمسة، فإذا عرفنا ثلاثًا يمكننا إيجاد الرابعة.
+          </p>
+
+          <div class="formula">
+            v = v<sub>0</sub> + a·t
+            <span class="desc">السرعة النهائية = السرعة الابتدائية + التسارع × الزمن</span>
+          </div>
+          <div class="formula">
+            x = x<sub>0</sub> + v<sub>0</sub>·t + ½·a·t²
+            <span class="desc">الموقع النهائي عند تسارع ثابت</span>
+          </div>
+          <div class="formula">
+            v² = v<sub>0</sub>² + 2·a·(x − x<sub>0</sub>)
+            <span class="desc">معادلة مستقلة عن الزمن — مفيدة عندما لا نعرف t</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: منحنى الموقع-الزمن لحركة بتسارع ثابت</div>
+            <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="منحنى الموقع مقابل الزمن">
+              <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5e2fd2" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#5e2fd2" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+              <!-- axes -->
+              <line x1="60" y1="220" x2="450" y2="220" stroke="#0a0a0f" stroke-width="2"/>
+              <line x1="60" y1="220" x2="60" y2="30" stroke="#0a0a0f" stroke-width="2"/>
+              <!-- arrows -->
+              <polygon points="450,220 442,216 442,224" fill="#0a0a0f"/>
+              <polygon points="60,30 56,38 64,38" fill="#0a0a0f"/>
+              <!-- labels -->
+              <text x="455" y="225" font-family="Alexandria" font-size="13" fill="#0a0a0f">t (زمن)</text>
+              <text x="20" y="35" font-family="Alexandria" font-size="13" fill="#0a0a0f">x (موقع)</text>
+              <!-- parabolic curve -->
+              <path d="M 60 200 Q 250 200 420 50" stroke="#3f1993" stroke-width="3" fill="none"/>
+              <!-- shaded area under curve -->
+              <path d="M 60 200 Q 250 200 420 50 L 420 220 L 60 220 Z" fill="url(#grad1)"/>
+              <!-- point markers -->
+              <circle cx="60" cy="200" r="4" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <circle cx="240" cy="160" r="4" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <circle cx="420" cy="50" r="4" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <text x="65" y="215" font-family="Alexandria" font-size="11" fill="#44485c">t=0</text>
+              <text x="220" y="215" font-family="Alexandria" font-size="11" fill="#44485c">t=2s</text>
+              <text x="400" y="215" font-family="Alexandria" font-size="11" fill="#44485c">t=4s</text>
+              <text x="240" y="155" font-family="Alexandria" font-size="11" fill="#3f1993" font-weight="700">منحنى مكافئ</text>
+            </svg>
+            <p class="diagram-caption">
+              منحنى الموقع بالنسبة للزمن لحركة بتسارع ثابت يكون على شكل قطع مكافئ (Parabola)،
+              لأن الموقع يتناسب مع t². انحدار المماس عند أي نقطة يعطي السرعة اللحظية.
+            </p>
+          </div>
+        </section>
+
+        <section id="newton-laws">
+          <h2>3. قوانين نيوتن الثلاثة</h2>
+          <p>
+            قوانين نيوتن الثلاثة هي العمود الفقري للميكانيكا الكلاسيكية، وقد صاغها نيوتن ليصف بها
+            علاقة الجسم بالقوى المؤثرة عليه. القانون الأول يحدد ما يحدث للجسم عندما لا تؤثر عليه
+            قوة، والثاني يحدد مقدار التسارع عندما تؤثر قوة، والثالث يصف التأثير المتبادل بين جسمين.
+            هذه القوانين الثلاثة تكفي لتفسير حركة الأجرام السماوية، والسيارات، والكواكب، والبناء
+            الإنشائي، بل وحتى المقذوفات والصواريخ — أي جملة فيزيائية تقع ضمن نطاق السرعات والمقاييس
+            الكلاسيكية. فهمها فهمًا عميقًا هو نصف الميكانيكا.
+          </p>
+
+          <h3>القانون الأول (قانون القصور الذاتي)</h3>
+          <p>
+            "<em>الجسم الساكن يبقى ساكنًا، والجسم المتحرك يبقى متحركًا بسرعة ثابتة في خط مستقيم،
+            ما لم تؤثر عليه قوة خارجية غير متزنة.</em>" هذا القانون يبدو بديهيًا اليوم، لكنه كان
+            ثورة في زمن نيوتن، لأنه نقض فكرة أرسطو بأن كل حركة تحتاج إلى قوة محركة مستمرة.
+            القصور الذاتي (Inertia) هو ميل الجسم لمقاومة التغير في حالة حركته، ويزداد بزيادة كتلته.
+            لهذا السبب يكون من الأسهل دفع دراجة صغيرة من دفع شاحنة، رغم أن المبدأ الفيزيائي واحد.
+          </p>
+
+          <h3>القانون الثاني (F = ma)</h3>
+          <p>
+            القانون الثاني يربط بين القوة والتسارع ربطًا كميًا. التسارع الذي يكتسبه جسم يتناسب طرديًا
+            مع القوة المؤثرة عليه وعكسيًا مع كتلته. هذا يعني أن الجسم الأثقل يحتاج إلى قوة أكبر
+            للحصول على التسارع نفسه. وحدة القوة (النيوتن) مشتقة من هذا القانون: قوة 1 نيوتن هي
+            التي تُكسب جسمًا كتلته 1 كيلوغرام تسارعًا قدره 1 م/ث².
+          </p>
+          <div class="formula">
+            F = m · a
+            <span class="desc">القوة = الكتلة × التسارع (نيوتن)</span>
+          </div>
+
+          <h3>القانون الثالث (الفعل ورد الفعل)</h3>
+          <p>
+            "<em>لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه.</em>" عندما تدفع جدارًا،
+            فإن الجدار يدفعك بنفس المقدار في الاتجاه المعاكس. هذا ليس مجرد تلاعب بالكلمات، بل حقيقة
+            فيزيائية جوهرية: القوى تأتي دائمًا في أزواج. لكن انتبه أن قوة الفعل تؤثر على جسم، وقوة
+            رد الفعل تؤثر على جسم آخر، فلذلك لا تلغي إحداهما الأخرى. هذا التمييز مهم لفهم كيف تتحرك
+            الصواريخ: الغاز المنفث يدفع الصاروخ لأعلى بنفس القوة التي يدفع بها الصاروخ الغاز لأسفل.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: مخطط الجسم الحر على سطح مائل</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط جسم حر على سطح مائل">
+              <!-- incline -->
+              <polygon points="60,240 440,240 440,90" fill="#e6e7f0" stroke="#3f1993" stroke-width="2"/>
+              <!-- angle label -->
+              <path d="M 100 240 A 40 40 0 0 0 100 215" stroke="#3f1993" stroke-width="1.5" fill="none"/>
+              <text x="110" y="235" font-family="Alexandria" font-size="14" fill="#3f1993" font-weight="700">θ</text>
+              <!-- box on incline -->
+              <rect x="270" y="125" width="60" height="50" fill="#ffd84f" stroke="#3f1993" stroke-width="2" transform="rotate(-22, 300, 150)"/>
+              <text x="280" y="155" font-family="Alexandria" font-size="13" fill="#0a0a0f" font-weight="700" transform="rotate(-22, 300, 150)">m</text>
+              <!-- forces -->
+              <!-- Weight (mg) downward -->
+              <line x1="300" y1="150" x2="300" y2="240" stroke="#e5484d" stroke-width="3"/>
+              <polygon points="300,240 295,230 305,230" fill="#e5484d"/>
+              <text x="305" y="225" font-family="Alexandria" font-size="13" fill="#e5484d" font-weight="700">mg</text>
+              <!-- Normal force perpendicular to surface -->
+              <line x1="300" y1="150" x2="340" y2="115" stroke="#36c55b" stroke-width="3"/>
+              <polygon points="340,115 332,118 338,124" fill="#36c55b" transform="rotate(45, 340, 115)"/>
+              <text x="345" y="115" font-family="Alexandria" font-size="13" fill="#36c55b" font-weight="700">N</text>
+              <!-- Friction along surface (up) -->
+              <line x1="300" y1="150" x2="255" y2="170" stroke="#2f7ed8" stroke-width="3"/>
+              <polygon points="255,170 265,168 263,178" fill="#2f7ed8"/>
+              <text x="220" y="180" font-family="Alexandria" font-size="13" fill="#2f7ed8" font-weight="700">f</text>
+              <!-- legend -->
+              <g transform="translate(60,30)">
+                <rect x="0" y="0" width="380" height="40" rx="6" fill="#fbfbff" stroke="#e6e7f0"/>
+                <circle cx="15" cy="20" r="6" fill="#e5484d"/>
+                <text x="25" y="24" font-family="Alexandria" font-size="12" fill="#0a0a0f">الوزن mg</text>
+                <circle cx="115" cy="20" r="6" fill="#36c55b"/>
+                <text x="125" y="24" font-family="Alexandria" font-size="12" fill="#0a0a0f">القوة العمودية N</text>
+                <circle cx="245" cy="20" r="6" fill="#2f7ed8"/>
+                <text x="255" y="24" font-family="Alexandria" font-size="12" fill="#0a0a0f">الاحتكاك f</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">
+              مخطط الجسم الحر (Free Body Diagram) لصندوق على سطح مائل بزاوية θ. القوى الثلاث المؤثرة عليه هي:
+              الوزن (mg) لأسفل، القوة العمودية (N) عمودية على السطح، وقوة الاحتكاك (f) على طول السطح لأعلى.
+              من تحليل هذه القوى نستنتج أن: N = mg·cos(θ) و a = g·(sin θ − μ·cos θ).
+            </p>
+          </div>
+        </section>
+
+        <section id="work-energy">
+          <h2>4. الشغل والطاقة</h2>
+          <p>
+            الشغل (Work) في الفيزياء ليس مثل الشغل في الحياة اليومية. الشغل يُعرَّف بأنه انتقال الطاقة
+            بواسطة قوة على مسافة. إذا دفعت جدارًا دون أن يتحرك، فأنت لم تبذل شغلًا عليه (فيزيائيًا)
+            رغم إرهاقك العضلي. الشغل = القوة × الإزاحة في اتجاه القوة، ووحدته الجول (Joule). هذا
+            التعريف الدقيق يربط بين القوة والحركة بشكل طاقة، ويفتح الباب لمفهوم أعمق هو الطاقة.
+          </p>
+          <p>
+            الطاقة الميكانيكية نوعان: <strong>طاقة حركية</strong> (Kinetic Energy) مرتبطة بحركة الجسم،
+            و<strong>طاقة وضع</strong> (Potential Energy) مرتبطة بموقع الجسم في مجال قوى. مبدأ حفظ
+            الطاقة الميكانيكية يقول إن مجموع الطاقتين يبقى ثابتًا في غياب قوى الاحتكاك. هذا المبدأ
+            أداة قوية جدًا لحل المسائل، لأنه يتيح لنا إيجاد السرعة النهائية دون معرفة التفاصيل
+            اللحظية للحركة. الطاقة أيضًا مفهوم أعمّ من القوة، ويمتد إلى الحرارة والكهرباء والضوء،
+            ولذلك فهو جسر بين فروع الفيزياء المختلفة.
+          </p>
+          <div class="formula">
+            W = F · d · cos(θ)
+            <span class="desc">الشغل = القوة × الإزاحة × جيب الزاوية بينهما</span>
+          </div>
+          <div class="formula">
+            KE = ½ · m · v² &nbsp;&nbsp;|&nbsp;&nbsp; PE = m · g · h
+            <span class="desc">طاقة الحركة وطاقة الوضع الجاذبي</span>
+          </div>
+          <div class="formula">
+            KE<sub>i</sub> + PE<sub>i</sub> = KE<sub>f</sub> + PE<sub>f</sub>
+            <span class="desc">مبدأ حفظ الطاقة الميكانيكية (بدون احتكاك)</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 3: تحول الطاقة في بندول بسيط</div>
+            <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="بندول بسيط يتبادل طاقة الوضع والحركة">
+              <!-- ceiling -->
+              <line x1="180" y1="30" x2="300" y2="30" stroke="#0a0a0f" stroke-width="3"/>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#0a0a0f" stroke-width="1"/>
+              </pattern>
+              <rect x="180" y="20" width="120" height="10" fill="url(#hatch)"/>
+              <!-- string positions -->
+              <line x1="240" y1="30" x2="240" y2="220" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="240" y1="30" x2="120" y2="120" stroke="#3f1993" stroke-width="2"/>
+              <line x1="240" y1="30" x2="360" y2="120" stroke="#3f1993" stroke-width="2" stroke-dasharray="4 3"/>
+              <!-- balls -->
+              <circle cx="120" cy="120" r="18" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <text x="115" y="125" font-family="Alexandria" font-size="11" fill="#0a0a0f" font-weight="700">أعلى</text>
+              <circle cx="240" cy="220" r="18" fill="#ff9d3d" stroke="#3f1993" stroke-width="2"/>
+              <text x="232" y="225" font-family="Alexandria" font-size="11" fill="#fff" font-weight="700">أدنى</text>
+              <circle cx="360" cy="120" r="18" fill="#ffd84f" stroke="#3f1993" stroke-width="2" stroke-dasharray="2 2"/>
+              <!-- arrows -->
+              <text x="100" y="100" font-family="Alexandria" font-size="12" fill="#36c55b" font-weight="700">PE أكبر</text>
+              <text x="100" y="150" font-family="Alexandria" font-size="12" fill="#e5484d" font-weight="700">KE = 0</text>
+              <text x="225" y="245" font-family="Alexandria" font-size="12" fill="#e5484d" font-weight="700">KE أكبر</text>
+              <text x="225" y="200" font-family="Alexandria" font-size="12" fill="#36c55b" font-weight="700">PE = 0</text>
+              <!-- direction arrows -->
+              <path d="M 130 130 Q 180 200 230 215" stroke="#2f7ed8" stroke-width="2" fill="none" marker-end="url(#arrow2)"/>
+              <defs>
+                <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <polygon points="0,0 8,4 0,8" fill="#2f7ed8"/>
+                </marker>
+              </defs>
+            </svg>
+            <p class="diagram-caption">
+              في أعلى نقطة للبندول تكون طاقة الوضع (PE) أكبر ما يمكن وطاقة الحركة (KE) = 0.
+              في أدنى نقطة ينعكس الوضع: KE أكبر ما يمكن و PE = 0 (نسبًا لأدنى نقطة). مجموع
+              الطاقتين يبقى ثابتًا في كل لحظة (مع تجاهل الاحتكاك).
+            </p>
+          </div>
+        </section>
+
+        <section id="momentum">
+          <h2>5. الزخم والتصادم</h2>
+          <p>
+            الزخم (Momentum) كمية متجهة تُعرَّف بأنها حاصل ضرب الكتلة في السرعة المتجهة. وهو يصف
+            "كمية الحركة" الموجودة في جسم. شاحنة صغيرة تتحرك بسرعة 100 كم/س لها زخم أكبر بكثير من
+            سيارة رياضية تتحرك بالسرعة نفسها، لأن كتلتها أكبر. الزخم مهم لأنه <strong>محفوظ</strong>
+            في النظم المغلقة (التي لا تؤثر عليها قوى خارجية)، وهذا يتيح لنا تحليل التصادمات
+            والانفجارات بسهولة، حيث يكون من الصعب تتبّع القوى اللحظية لكن من السهل حساب الزخم الكلي.
+          </p>
+          <p>
+            التصادمات نوعان: <strong>مرنة</strong> (يُحفظ فيها الزخم والطاقة الحركية معًا، مثل كرات
+            البلياردو المثالية)، و<strong>غير مرنة</strong> (يُحفظ فيها الزخم فقط، وتتحول بعض الطاقة
+            الحركية إلى حرارة أو تشوّه، مثل حادث سيارتين). التصادم غير المرن التام يلتصق فيه الجسمان
+            بعد التصادم. قانون حفظ الزخم أداة قوية لأنه يعمل حتى في الحالات التي تفشل فيها قوانين
+            نيوتن العادية (مثل القوى الداخلية المعقدة)، ولذلك يستخدم في تحليل تفاعلات الجسيمات
+            والصواريخ والانفجارات على حد سواء.
+          </p>
+          <div class="formula">
+            p = m · v
+            <span class="desc">الزخم = الكتلة × السرعة (كجم·م/ث)</span>
+          </div>
+          <div class="formula">
+            m₁·v<sub>1i</sub> + m₂·v<sub>2i</sub> = m₁·v<sub>1f</sub> + m₂·v<sub>2f</sub>
+            <span class="desc">حفظ الزخم في تصادم جسمين</span>
+          </div>
+        </section>
+
+        <section id="rotation">
+          <h2>6. الحركة الدورانية</h2>
+          <p>
+            الحركة الدورانية هي نظير الحركة الخطية للأجسام التي تدور حول محور. كل كمية خطية لها نظير
+            دوراني: الموقع يقابله الزاوية (θ)، السرعة يقابلها السرعة الزاوية (ω)، التسارع يقابله
+            التسارع الزاوي (α)، الكتلة يقابلها عزم القصور الذاتي (I)، والقوة يقابلها العزم (τ).
+            هذه التماثلات تجعل قوانين الحركة الدورانية مطابقة لقوانين الحركة الخطية بعد استبدال
+            الكميات بنظيراتها، ولذلك يسهل تعلّمها بعد إتقان الميكانيكا الخطية.
+          </p>
+          <p>
+            عزم القصور الذاتي (I) يعتمد على توزيع الكتلة حول محور الدوران: كلما كانت الكتلة أبعد عن
+            المحور، كان I أكبر. لهذا السبب يكون من الأسهل تدوير عصا إذا أمسكتها من منتصفها مقارنةً
+            بأطرافها. هذا المبدأ يفسر أيضًا لماذا يقترب متزلج على الجليد من جسمه ليدور أسرع: عندما
+            يقل I (بتقريب الكتلة من المحور)، تزداد السرعة الزاوية للحفاظ على الزخم الزاوي ثابتًا.
+            هذا التطبيق العملي يربط بين الميكانيكا الدورانية والخبرة اليومية بطريقة ملموسة.
+          </p>
+          <div class="formula">
+            τ = I · α &nbsp;&nbsp;|&nbsp;&nbsp; L = I · ω
+            <span class="desc">العزم = عزم القصور × التسارع الزاوي | الزخم الزاوي</span>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+
+          <div class="example">
+            <strong>مثال 1: جسم يسقط سقوطًا حرًا</strong>
+            <p>يسقط حجر من ارتفاع 45 م فوق سطح الأرض (g = 9.8 م/ث²). أوجد زمن السقوط وسرعة الاصطدام بالأرض.</p>
+            <p><strong>الحل:</strong> نستخدم معادلة الحركة المستقلة عن الزمن:
+              v² = 0 + 2·(9.8)·(45) = 882 ⟹ v ≈ 29.7 م/ث.</p>
+            <p>لإيجاد الزمن: v = g·t ⟹ t = 29.7 / 9.8 ≈ <strong>3.03 ثانية</strong>.</p>
+          </div>
+
+          <div class="example">
+            <strong>مثال 2: تصادم غير مرن تام</strong>
+            <p>سيارة كتلتها 1000 كجم تتحرك بسرعة 20 م/ث تصدم سيارة أخرى ساكنة كتلتها 1500 كجم وتلتصقان. أوجد السرعة النهائية للسيارتين.</p>
+            <p><strong>الحل:</strong> من حفظ الزخم: (1000 × 20) + (1500 × 0) = (1000 + 1500) · v<sub>f</sub>
+              ⟹ 20000 = 2500 · v<sub>f</sub> ⟹ v<sub>f</sub> = <strong>8 م/ث</strong>.</p>
+            <p>لاحظ ضياع جزء كبير من الطاقة الحركية على شكل حرارة وتشوّه — هذا التصادم غير مرن بقوة.</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <p>
+            بعد فهم الأساسيات، يجب التحول إلى حل المسائل بشكل مكثف. الفيزياء ليست مادةً تُحفظ بل
+            مادة تُحل. ابدأ بمسائل الكتاب المدرسي ثم انتقل إلى مسائل أعمق. لا تنتقل إلى مفهوم جديد
+            قبل أن تحل 70% من مسائل المفهوم الحالي دون الرجوع إلى الحل النموذجي — هذه قاعدة ذهبية
+            تمنع الوهم بأنك "فهمت" بينما أنت فقط "تتبع" الحل.
+          </p>
+          <h3>كتب عربية ومترجمة موصى بها</h3>
+          <ul>
+            <li><strong>مبادئ الفيزياء</strong> — Halliday, Resnick, Walker (الطبعة العربية المترجمة، دار النشر العربية). أشمل مرجع جامعي للميكانيكا.</li>
+            <li><strong>الفيزياء للعلماء والمهندسين</strong> — Serway & Jewett (نسخة عربية/مترجمة). مناسب لطلاب الهندسة.</li>
+            <li><strong>محاضرات فاينمان في الفيزياء — المجلد الأول</strong> — شرح مفاهيمي عميق للقوانين، ترجمات عربية متفرقة.</li>
+            <li><strong>الميكانيكا التحليلية</strong> — د. فؤاد العادل (كتاب عربي أصيل، مناسب للمرحلة المتقدمة).</li>
+          </ul>
+          <h3>مصادر فيديو عربية وأجنبية</h3>
+          <ul>
+            <li><a href="https://www.khanacademy.org/science/physics/one-dimensional-motion" target="_blank" rel="noopener">Khan Academy: Motion (إنجليزي مع ترجمة عربية متاحة)</a></li>
+            <li><a href="https://ar.khanacademy.org/science/physics" target="_blank" rel="noopener">أكاديمية خان بالعربية — قسم الفيزياء</a></li>
+            <li><a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/" target="_blank" rel="noopener">MIT OCW 8.01 Classical Mechanics</a></li>
+            <li><a href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET Simulations — محاكاة تفاعلية</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="waves-thermo.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الموجات والديناميكا الحرارية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">بعد إتقان الميكانيكا، انتقل لفهم الموجات والحرارة كامتداد طبيعي.</span>
+        </a>        <a href="em-optics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الكهرومغناطيسية والبصريات</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تطبيق المفاهيم الميكانيكية على الشحنات والتيارات.</span>
+        </a>        <a href="modern-relativity.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الحديثة والنسبية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">كيف أزاحت النسبية الميكانيكا الكلاسيكية عن عرشها.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#pendulum" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة البندول البسيط</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">جرّب تغيير الطول والجاذبية وراقب كيف يتغير دور الاهتزاز.</span>
+            </a>
+            <a href="../quiz.html?quiz=mechanics" data-quiz="mechanics" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات الميكانيكا الكلاسيكية</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="../index.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">العودة للرئيسية</span>
+          </a>
+          <a class="next" href="waves-thermo.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">الموجات والديناميكا الحرارية ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

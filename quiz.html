@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الاختبارات والتمارين | CosmoPhysics</title>
+  <meta name="description" content="اختبارات تفاعلية بالعربية لاختبار فهمك في كل مسارات الفيزياء: الميكانيكا، الموجات، الكهرباء، النسبية، الكم، والكونيات. تصحيح فوري وتفسيرات.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الاختبارات والتمارين | CosmoPhysics">
+  <meta property="og:description" content="اختبارات تفاعلية بالعربية لاختبار فهمك في كل مسارات الفيزياء: الميكانيكا، الموجات، الكهرباء، النسبية، الكم، والكونيات. تصحيح فوري وتفسيرات.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/quiz.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الاختبارات والتمارين | CosmoPhysics">
+  <meta name="twitter:description" content="اختبارات تفاعلية بالعربية لاختبار فهمك في كل مسارات الفيزياء: الميكانيكا، الموجات، الكهرباء، النسبية، الكم، والكونيات. تصحيح فوري وتفسيرات.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/quiz.html">
+  <link rel="apple-touch-icon" href="CP.PNG">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="sitemap.html">الفهرس</a>
+        <a href="simulations.html">المحاكاة</a>
+        <a href="glossary.html">المعجم</a>
+        <a href="quiz.html" class="active">الاختبارات</a>
+        <a href="resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="index.html#tracks">ابدأ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a><span class="sep">/</span>
+        <span>الاختبارات والتمارين</span>
+      </div>
+      <h1>الاختبارات والتمارين التفاعلية</h1>
+      <div class="lesson-meta">
+        <span class="tag">36 سؤالاً</span>
+        <span class="tag tag-level">تصحيح فوري</span>
+        <span class="tag tag-duration">6 مسارات</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        الفيزياء تُتقن بالحل، لا بالقراءة وحدها. هذه الاختبارات التفاعلية تتيح لك قياس فهمك في
+        كل مسار من المسارات الستة، مع تصحيح فوري وتفسير لكل إجابة. اختر مسارًا وابدأ الاختبار،
+        وستحصل على نتيجتك النهائية مع تقييم لمستوى فهمك وتوصيات للمراجعة. الأسئلة مختارة بعناية
+        لتغطية المفاهيم الأساسية والتطبيقات العملية معًا.
+      </p>
+    </div>
+
+    <div class="glossary-filter" id="quiz-filter">
+      <button class="active" data-quiz="mechanics">الميكانيكا</button>
+      <button data-quiz="waves">الموجات والحرارة</button>
+      <button data-quiz="em">الكهرومغناطيسية</button>
+      <button data-quiz="modern">الفيزياء الحديثة</button>
+      <button data-quiz="quantum">ميكانيكا الكم</button>
+      <button data-quiz="astro">الكونيات</button>
+    </div>
+
+    <div class="panel" style="margin-bottom: 1.5rem; padding: 1rem 1.2rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-right: 4px solid var(--brand);">
+      <p style="margin:0; line-height:1.85; font-size: 0.92rem;">
+        💡 <strong>للعودة إلى الدرس:</strong> بعد إكمال الاختبار، استخدم الروابط التالية للرجوع إلى الشرح الكامل:
+        <a href="lessons/mechanics.html" style="color:var(--brand); font-weight:600;">الميكانيكا</a> ·
+        <a href="lessons/waves-thermo.html" style="color:var(--brand); font-weight:600;">الموجات</a> ·
+        <a href="lessons/em-optics.html" style="color:var(--brand); font-weight:600;">الكهرومغناطيسية</a> ·
+        <a href="lessons/modern-relativity.html" style="color:var(--brand); font-weight:600;">النسبية</a> ·
+        <a href="lessons/quantum.html" style="color:var(--brand); font-weight:600;">الكم</a> ·
+        <a href="lessons/astrophysics.html" style="color:var(--brand); font-weight:600;">الكونيات</a>
+      </p>
+    </div>
+
+    <div class="quiz-score" id="quiz-score">
+      <h3 id="score-title">نتيجتك</h3>
+      <div class="score-num"><span id="score-num">0</span> / <span id="score-total">6</span></div>
+      <p id="score-msg" style="margin:0.5rem 0 0; opacity:0.9;"></p>
+      <button class="sim-btn" id="score-retry" style="background:var(--accent); color:#1a1b22; margin-top:1rem;">إعادة المحاولة</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="lessons/mechanics.html">الميكانيكا</a></li>
+            <li><a href="lessons/waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="lessons/em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="lessons/modern-relativity.html">النسبية</a></li>
+            <li><a href="lessons/quantum.html">الكم</a></li>
+            <li><a href="lessons/astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="sitemap.html">فهرس المسارات</a></li>
+            <li><a href="simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="glossary.html">معجم المصطلحات</a></li>
+            <li><a href="quiz.html">الاختبارات</a></li>
+            <li><a href="resources.html">المكتبة والكتب</a></li>
+            <li><a href="about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="script.js"></script>
+  <script>
+    // ============================================================
+    // Quiz Data
+    // ============================================================
+    const quizData = {
+      mechanics: [
+        {
+          q: "كتلة جسم 2 كيلوغرام وتأثر بقوة 10 نيوتن. ما تسارعه؟",
+          options: ["20 م/ث²", "5 م/ث²", "0.2 م/ث²", "8 م/ث²"],
+          correct: 1,
+          explanation: "حسب قانون نيوتن الثاني: a = F/m = 10/2 = 5 م/ث²."
+        },
+        {
+          q: "الزمن الدوري لبندول بسيط يعتمد على:",
+          options: ["كتلة الكرة فقط", "طول الخيط والكتلة", "طول الخيط وتسارع الجاذبية", "سعة الاهتزاز دائمًا"],
+          correct: 2,
+          explanation: "T = 2π√(L/g) للزوايا الصغيرة. لا يعتمد على الكتلة، ويعتمد على الطول والجاذبية فقط."
+        },
+        {
+          q: "جسم يسقط من ارتفاع 20 م (g=10). ما سرعته عند الاصطدام بالأرض؟",
+          options: ["10 م/ث", "20 م/ث", "40 م/ث", "200 م/ث"],
+          correct: 1,
+          explanation: "v² = 2gh = 2×10×20 = 400 ⟹ v = 20 م/ث."
+        },
+        {
+          q: "إذا تضاعفت سرعة جسم، فإن طاقته الحركية:",
+          options: ["تتضاعف", "تتضاعف مرتين", "تتضاعف أربع مرات", "تبقى ثابتة"],
+          correct: 2,
+          explanation: "KE = ½mv². بما أن v مربوعة، فتضاعف السرعة يضاعف الطاقة الحركية 4 مرات."
+        },
+        {
+          q: "في التصادم المرن التام، يحفظ:",
+          options: ["الزخم فقط", "الطاقة الحركية فقط", "الزخم والطاقة الحركية معًا", "لا شيء"],
+          correct: 2,
+          explanation: "التصادم المرن يحفظ الزخم والطاقة الحركية معًا. التصادم غير المرن يحفظ الزخم فقط."
+        },
+        {
+          q: "قانون نيوتن الثالث (الفعل ورد الفعل) ينص على أن:",
+          options: ["القوى متساوية وفي نفس الاتجاه", "القوى متساوية وفي اتجاهين متضادين وتؤثر على جسمين مختلفين", "كل حركة تحتاج لقوة مستمرة", "الجسم الساكن يبقى ساكنًا"],
+          correct: 1,
+          explanation: "قوة الفعل ورد الفعل متساويتان في المقدار، متضادتان في الاتجاه، وتؤثران على جسمين مختلفين (لذلك لا تلغي إحداهما الأخرى)."
+        }
+      ],
+      waves: [
+        {
+          q: "موجة ترددها 500 هرتز وسرعتها 340 م/ث. ما طولها الموجي؟",
+          options: ["0.68 م", "1.47 م", "170 م", "84000 م"],
+          correct: 0,
+          explanation: "λ = v/f = 340/500 = 0.68 متر."
+        },
+        {
+          q: "الصوت لا ينتقل عبر:",
+          options: ["الهواء", "الماء", "الفراغ", "الحديد"],
+          correct: 2,
+          explanation: "الصوت موجة ميكانيكية تحتاج لوسط مادي. الفراغ لا يحتوي على مادة فلا ينقل الصوت."
+        },
+        {
+          q: "القانون الأول للديناميكا الحرارية هو صيغة لـ:",
+          options: ["حفظ الزخم", "حفظ الطاقة", "حفظ الكتلة", "حفظ الإنتروبيا"],
+          correct: 1,
+          explanation: "ΔU = Q − W. القانون الأول هو حفظ الطاقة مع احتساب الحرارة كشكل من أشكال الطاقة."
+        },
+        {
+          q: "الإنتروبيا في نظام معزول:",
+          options: ["تنقص دائمًا", "تبقى ثابتة", "تزداد أو تبقى ثابتة", "تتذبذب"],
+          correct: 2,
+          explanation: "القانون الثاني: إنتروبيا نظام معزول لا تنقص. تزداد في العمليات العفوية وتبقى ثابتة في العمليات العكسية."
+        },
+        {
+          q: "كفاءة محرك كارنو بين 600K و300K تساوي:",
+          options: ["100%", "75%", "50%", "25%"],
+          correct: 2,
+          explanation: "η = 1 − Tc/Th = 1 − 300/600 = 0.5 = 50%. لا يمكن لأي محرك حقيقي تجاوزها."
+        },
+        {
+          q: "ظاهرة انحناء الموجة عند مرورها بفتحة تسمى:",
+          options: ["الانعكاس", "الانكسار", "الحيود", "الاستقطاب"],
+          correct: 2,
+          explanation: "الحيود (Diffraction) هو انحناء الموجة عند مرورها بحافة أو فتحة. التداخل هو تراكب موجتين."
+        }
+      ],
+      em: [
+        {
+          q: "وحدة قياس المجال الكهربائي هي:",
+          options: ["نيوتن/كولوم أو فولت/متر", "أمبير", "أوم", "تسلا"],
+          correct: 0,
+          explanation: "E = F/q، فالوحدة N/C، وتساوي V/m لأن V = J/C و J = N·m."
+        },
+        {
+          q: "مقاومة موصل 10 أوم موصول ببطارية 20 فولت. التيار المار فيه:",
+          options: ["200 أمبير", "2 أمبير", "0.5 أمبير", "10 أمبير"],
+          correct: 1,
+          explanation: "I = V/R = 20/10 = 2 أمبير (قانون أوم)."
+        },
+        {
+          q: "معادلات ماكسويل أظهرت أن الضوء هو:",
+          options: ["جسيمات فقط", "موجة ميكانيكية", "موجة كهرومغناطيسية", "موجة صوتية"],
+          correct: 2,
+          explanation: "من معادلات ماكسويل استنتج أن المجالين الكهربائي والمغناطيسي يتذبذبان معًا كأمواج تنتقل بسرعة الضوء."
+        },
+        {
+          q: "قانون فاراداي يصف:",
+          options: ["التيار والمقاومة", "الحث الكهرومغناطيسي", "قوة الشحنات", "تدفق الشحنة"],
+          correct: 1,
+          explanation: "قانون فاراداي: تغير الفيض المغناطيسي يولد قوة محركة كهربائية EMF. أساس عمل المولدات."
+        },
+        {
+          q: "في تجربة شقي يونغ، الشرط للتداخل البنّاء هو:",
+          options: ["d·sin(θ) = m·λ", "d·sin(θ) = (m+½)·λ", "λ = h/p", "E = mc²"],
+          correct: 0,
+          explanation: "d·sin(θ) = m·λ (m = 0, 1, 2, ...). عندما يكون فرق المسار مساويًا لعدد صحيح من الأطوال الموجية."
+        },
+        {
+          q: "المغناطيس الطبيعي:",
+          options: ["له قطب واحد فقط", "له قطبان لا ينفصلان", "يمكن فصل قطبيه", "لا يولد مجالًا"],
+          correct: 1,
+          explanation: "لا توجد أحادية قطب مغناطيسي. إذا قسمت مغناطيسًا تحصل على مغناطيسين كاملين بقطبين لكل منهما."
+        }
+      ],
+      modern: [
+        {
+          q: "البديهيتان الأساسيتان للنسبية الخاصة هما:",
+          options: ["قوانين نيوتن صحيحة دائمًا والزمن مطلق", "قوانين الفيزياء واحدة في المراجع القصورية وسرعة الضوء ثابتة", "الكتلة والطاقة منفصلتان والضوء موجة فقط", "الزمكان مسطح والجاذبية قوة"],
+          correct: 1,
+          explanation: "هاتان البديهيتان أساسا النسبية الخاصة (1905). منهما تُستنتج كل النتائج كتمدد الزمن وتقلص الأطوال."
+        },
+        {
+          q: "مركبة تتحرك بسرعة 0.6c. عامل لورنتس γ يساوي:",
+          options: ["1.25", "0.8", "1.67", "1.0"],
+          correct: 0,
+          explanation: "γ = 1/√(1 − v²/c²) = 1/√(1 − 0.36) = 1/√(0.64) = 1/0.8 = 1.25."
+        },
+        {
+          q: "E = mc² تعني أن:",
+          options: ["الطاقة والكتلة منفصلتان", "الكتلة والطاقة وجهان لعملة واحدة", "الكتلة تُفنى فقط", "الطاقة لا تتحول"],
+          correct: 1,
+          explanation: "المعادلة تعلن تكافؤ الكتلة والطاقة: كمية صغيرة من الكتلة تعادل طاقة هائلة (c² رقم فلكي)."
+        },
+        {
+          q: "النسبية العامة تفسر الجاذبية على أنها:",
+          options: ["قوة عن بعد", "انحناء في الزمكان", "تدفق جسيمات", "موجة كهرومغناطيسية"],
+          correct: 1,
+          explanation: "في النسبية العامة (1915)، الجاذبية ليست قوة بل انحناء في نسيج الزمكان بسبب المادة والطاقة."
+        },
+        {
+          q: "التأثير الكهروضوئي فسره آينشتاين بإدخال مفهوم:",
+          options: ["الموجة المستمرة", "الفوتون ككم ضوء", "الإلكترون الحر", "الأثير"],
+          correct: 1,
+          explanation: "آينشتاين افترض أن الضوء يتكون من فوتونات طاقتها E = hf. هذا فسر التأثير الكهروضوئي وفاز بسببه بنوبل."
+        },
+        {
+          q: "تجربة ميكلسون-مورلي فشلت في رصد:",
+          options: ["الإلكترون", "أثير الضوء", "النيوترون", "البروتون"],
+          correct: 1,
+          explanation: "التجربة (1887) فشلت في رصد الأثير المفترض كوسط لحمل أمواج الضوء، ما مهّد للنسبية الخاصة."
+        }
+      ],
+      quantum: [
+        {
+          q: "مبدأ عدم اليقين لهيزنبرغ ينص على أن:",
+          options: ["لا يمكن قياس أي شيء بدقة", "الموقع والزخم لا يُعرفان بدقة معًا", "الجسيمات لا تتحرك", "القياس دائمًا خطأ"],
+          correct: 1,
+          explanation: "Δx·Δp ≥ ℏ/2. هذا ليس قصورًا في الأدوات بل خاصية جوهرية للطبيعة على المستوى الكمي."
+        },
+        {
+          q: "في ميكانيكا الكم، |ψ|² يعطي:",
+          options: ["طاقة الجسيم", "زخم الجسيم", "كثافة احتمال وجود الجسيم", "سرعة الجسيم"],
+          correct: 2,
+          explanation: "تفسير بورن: |ψ|² هو كثافة الاحتمال. ψ نفسها ليست كمية فيزيائية مباشرة."
+        },
+        {
+          q: "الأنفاق الكمي يفسّر:",
+          options: ["توهج النجوم", "اندماج البروتونات في الشمس", "انعكاس الضوء", "تدفق التيار"],
+          correct: 1,
+          explanation: "في الشمس، طاقة البروتونات الحرارية أقل من حاجز التنافر الكهربائي. الأنفاق الكمي يسمح لبعضها بالاقتراب والاندماج، فتشع الشمس."
+        },
+        {
+          q: "معادلة شرودنغر تصف:",
+          options: ["تطور دالة الموجة في الزمن", "حركة الكواكب", "تدفق التيار", "انتقال الحرارة"],
+          correct: 0,
+          explanation: "iℏ ∂ψ/∂t = Ĥψ. هي معادلة الفيزياء الكمومية، مثل قانون نيوتن الثاني للميكانيكا."
+        },
+        {
+          q: "التشابك الكمي يعني أن:",
+          options: ["الجسيمات تتحرك بسرعة الضوء", "جسيمان مرتبطان بحالة واحدة بصرف النظر عن المسافة", "الجسيمات تنشأ من العدم", "القياس لا يؤثر"],
+          correct: 1,
+          explanation: "جسيمان متشابكان لهما حالة كمومية واحدة. قياس أحدهما يحدد الآخر فورًا، حتى على أطراف الكون."
+        },
+        {
+          q: "مبدأ استبعاد باولي يفسر:",
+          options: ["ترتيب العناصر في الجدول الدوري", "اشعاع الشمس", "تمدد الكون", "وجود الثقوب السوداء"],
+          correct: 0,
+          explanation: "الإلكترونات في الذرة لا يمكن أن تتشارك الأعداد الكمية الأربعة نفسها، ما يفرض ترتيب المدارات ويفسر الجدول الدوري."
+        }
+      ],
+      astro: [
+        {
+          q: "عمر الكون وفق النموذج القياسي هو:",
+          options: ["4.6 مليار سنة", "13.8 مليار سنة", "100 مليار سنة", "1000 سنة"],
+          correct: 1,
+          explanation: "قياسات الإشعاع الخلفي الكوني (Planck) تحدد عمر الكون بـ 13.8 مليار سنة منذ الانفجار العظيم."
+        },
+        {
+          q: "نصف قطر أفق الحدث لثقب أسود بكتلة الشمس يبلغ نحو:",
+          options: ["3 كيلومتر", "3000 كيلومتر", "حجم الأرض", "حجم الشمس"],
+          correct: 0,
+          explanation: "r_s = 2GM/c². لكتلة شمسية = نحو 3 كم فقط. هذه الكثافة الهائلة هي ما يجعل الثقوب السوداء غريبة."
+        },
+        {
+          q: "الكون يتكوّن أساسًا من:",
+          options: ["مادة عادية فقط", "مادة مظلمة ومادة عادية فقط", "68% طاقة مظلمة + 27% مادة مظلمة + 5% مادة عادية", "ضوء فقط"],
+          correct: 2,
+          explanation: "المادة العادية تشكل 5% فقط. الباقي مادة مظلمة (27%) وطاقة مظلمة (68%) — أكبر لغز مفتوح في الكونيات."
+        },
+        {
+          q: "قانون هابل ينص على أن:",
+          options: ["v = c (ثابت)", "v = H₀·d (السرعة تتناسب مع المسافة)", "v = 0", "v = g·t"],
+          correct: 1,
+          explanation: "v = H₀·d. كلما كانت المجرة أبعد، ابتعدت أسرع. هذا دليل رئيسي على تمدد الكون."
+        },
+        {
+          q: "السوبرنوفا هي:",
+          options: ["ولادة نجم جديد", "انفجار نجم ضخم في نهاية حياته", "تصادم مجرتين", "ولادة كوكب"],
+          correct: 1,
+          explanation: "السوبرنوفا انفجار نجم ضخم. يصنع العناصر الثقيلة (الذهب، اليورانيوم) وينثرها في الفضاء. نحن مصنوعون من غبار النجوم."
+        },
+        {
+          q: "موجات الجاذبية اكتُشفت عام:",
+          options: ["1905", "1915", "1965", "2015"],
+          correct: 3,
+          explanation: "مرصد LIGO رصد موجات الجاذبية في 2015 من اندماج ثقبين أسودين، بعد 100 عام من تنبؤ آينشتاين بها."
+        }
+      ]
+    };
+
+    const quizContainer = document.getElementById("quiz-container");
+    const filterBtns = document.querySelectorAll("#quiz-filter button");
+    const scoreBox = document.getElementById("quiz-score");
+    const scoreNumEl = document.getElementById("score-num");
+    const scoreTotalEl = document.getElementById("score-total");
+    const scoreMsg = document.getElementById("score-msg");
+    const scoreRetry = document.getElementById("score-retry");
+    let currentQuiz = "mechanics";
+    let userAnswers = {};
+
+    function renderQuiz(key) {
+      currentQuiz = key;
+      userAnswers = {};
+      scoreBox.classList.remove("show");
+      const questions = quizData[key];
+      quizContainer.innerHTML = "";
+      scoreTotalEl.textContent = questions.length;
+
+      questions.forEach(function (q, qIdx) {
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        let html =
+          '<div class="q-number">' + (qIdx + 1) + '</div>' +
+          '<div class="q-text">' + q.q + '</div>' +
+          '<div class="quiz-options">';
+        q.options.forEach(function (opt, oIdx) {
+          const letter = ["أ", "ب", "ج", "د"][oIdx];
+          html +=
+            '<button class="quiz-option" data-q="' + qIdx + '" data-o="' + oIdx + '">' +
+            '<span class="opt-letter">' + letter + '</span>' +
+            '<span>' + opt + '</span>' +
+            '</button>';
+        });
+        html += '</div>' +
+          '<div class="quiz-feedback" id="fb-' + qIdx + '"></div>';
+        card.innerHTML = html;
+        quizContainer.appendChild(card);
+      });
+
+      // Attach click handlers
+      quizContainer.querySelectorAll(".quiz-option").forEach(function (btn) {
+        btn.addEventListener("click", handleAnswer);
+      });
+    }
+
+    function handleAnswer(e) {
+      const btn = e.currentTarget;
+      const qIdx = parseInt(btn.getAttribute("data-q"));
+      const oIdx = parseInt(btn.getAttribute("data-o"));
+      if (userAnswers[qIdx] !== undefined) return; // already answered
+      userAnswers[qIdx] = oIdx;
+
+      const q = quizData[currentQuiz][qIdx];
+      const allBtns = quizContainer.querySelectorAll('.quiz-option[data-q="' + qIdx + '"]');
+      const fb = document.getElementById("fb-" + qIdx);
+
+      allBtns.forEach(function (b) {
+        b.disabled = true;
+        const thisIdx = parseInt(b.getAttribute("data-o"));
+        if (thisIdx === q.correct) b.classList.add("correct");
+        else if (thisIdx === oIdx) b.classList.add("wrong");
+      });
+
+      const isCorrect = oIdx === q.correct;
+      fb.className = "quiz-feedback show " + (isCorrect ? "correct" : "wrong");
+      fb.innerHTML =
+        (isCorrect ? "✓ إجابة صحيحة! " : "✗ إجابة خاطئة. ") +
+        "<strong>التفسير:</strong> " + q.explanation;
+
+      // Check if all answered
+      if (Object.keys(userAnswers).length === quizData[currentQuiz].length) {
+        showFinalScore();
+      }
+    }
+
+    function showFinalScore() {
+      const total = quizData[currentQuiz].length;
+      let correct = 0;
+      for (let k in userAnswers) {
+        const qIdx = parseInt(k);
+        if (userAnswers[qIdx] === quizData[currentQuiz][qIdx].correct) correct++;
+      }
+      scoreNumEl.textContent = correct;
+      const pct = (correct / total) * 100;
+      let msg;
+      if (pct === 100) msg = "ممتاز! إتقان كامل. أنت جاهز للانتقال للمسار التالي.";
+      else if (pct >= 80) msg = "جيد جدًا! فهمك قوي. راجع الأسئلة الخاطئة فقط.";
+      else if (pct >= 60) msg = "جيد. لكن يحتاج إلى مراجعة بعض المفاهيم قبل الانتقال.";
+      else if (pct >= 40) msg = "مقبول. أعد قراءة الدرس وحل مسائل إضافية قبل إعادة الاختبار.";
+      else msg = "تحتاج لمراجعة جادة. اقرأ الدرس مرة أخرى بتركيز ثم أعد المحاولة.";
+      scoreMsg.textContent = msg;
+      scoreBox.classList.add("show");
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    scoreRetry.addEventListener("click", function () {
+      renderQuiz(currentQuiz);
+      window.scrollTo({ top: document.querySelector(".lesson-hero").offsetTop - 80, behavior: "smooth" });
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderQuiz(btn.getAttribute("data-quiz"));
+      });
+    });
+
+    // Initial render — check URL parameter for direct quiz selection
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuiz = urlParams.get("quiz") || "mechanics";
+    if (quizData[initialQuiz]) {
+      // Activate the matching filter button
+      filterBtns.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-quiz") === initialQuiz);
+      });
+      renderQuiz(initialQuiz);
+    } else {
+      renderQuiz("mechanics");
+    }
+  </script>
+</body>
+</html>

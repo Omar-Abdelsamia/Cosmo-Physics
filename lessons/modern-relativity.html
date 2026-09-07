@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفيزياء الحديثة والنسبية | CosmoPhysics</title>
+  <meta name="description" content="شرح عربي مفصّل للتأثير الكهروضوئي، تمدد الزمن، تكافؤ الكتلة والطاقة، النسبية الخاصة والعامة، وانحناء الزمكان مع رسومات SVG توضيحية.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الفيزياء الحديثة والنسبية | CosmoPhysics">
+  <meta property="og:description" content="شرح عربي مفصّل للتأثير الكهروضوئي، تمدد الزمن، تكافؤ الكتلة والطاقة، النسبية الخاصة والعامة، وانحناء الزمكان مع رسومات SVG توضيحية.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/modern-relativity.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الفيزياء الحديثة والنسبية | CosmoPhysics">
+  <meta name="twitter:description" content="شرح عربي مفصّل للتأثير الكهروضوئي، تمدد الزمن، تكافؤ الكتلة والطاقة، النسبية الخاصة والعامة، وانحناء الزمكان مع رسومات SVG توضيحية.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/modern-relativity.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a><span class="sep">/</span>
+        <span>الفيزياء الحديثة والنسبية</span>
+      </div>
+      <h1>4- الفيزياء الحديثة والنسبية</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 8-10 أسابيع</span>
+        <span class="tag tag-level">المستوى: متوسط-متقدم</span>
+        <span class="tag">المتطلبات: الكهرومغناطيسية والتفاضل</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        في نهاية القرن التاسع عشر، ظن الفيزيائيون أنهم اقتربوا من فهم الكون كله، ولم يبق سوى
+        حل "بعض الغيوم الصغيرة" في الأفق. لكن هذه الغيوم تحوّلت إلى عاصفة من الثورة العلمية:
+        تجربة ميكلسون-مورلي التي هزّت فكرة الأثير، والتأثير الكهروضوئي الذي تحدّى النظرية الموجية
+        للضوء، والطيف الذري الذي لم يخضع لتفسير كلاسيكي. من رحم هذه الأزمات وُلدت الفيزياء
+        الحديثة على يد آينشتاين وبلانك وبور. هذا الدرس يأخذك في رحلة من أزمات الكلاسيكية إلى
+        النسبية الخاصة والعامة، حيث يصبح الزمن نسبيًا والكتلة طاقةً والجاذبية انحناءً في نسيج
+        الزمكان نفسه.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#crisis" class="active">1. أزمات الفيزياء الكلاسيكية</a></li>
+          <li><a href="#photoelectric">2. التأثير الكهروضوئي والكوانتم</a></li>
+          <li><a href="#special-relativity">3. النسبية الخاصة</a></li>
+          <li><a href="#mass-energy">4. تكافؤ الكتلة والطاقة</a></li>
+          <li><a href="#general-relativity">5. النسبية العامة</a></li>
+          <li><a href="#spacetime">6. انحناء الزمكان</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="crisis">
+          <h2>1. أزمات الفيزياء الكلاسيكية</h2>
+          <p>
+            في نهاية القرن التاسع عشر، كانت الفيزياء الكلاسيكية في قمة مجدها: نيوتن يحكم
+            الميكانيكا، وماكسويل يحكم الكهرومغناطيسية، والديناميكا الحرارية تحكم الطاقة. لكن
+            ظهرت ثلاث أزمات كادت تُسقط المبنى كله. الأولى كانت تجربة ميكلسون-مورلي (1887) التي
+            فشلت في رصد "أثير الضوء" — الوسط المفترض الذي تحمل فيه الموجات الضوئية. الثانية كانت
+            كارثة البنفسج (Ultraviolet Catastrophe) في الإشعاع الحراري للجسم الأسود، حيث تنبأت
+            الفيزياء الكلاسيكية بطاقة لا نهائية، وهو مستحيل. الثالثة كانت استقرار الذرة، إذ تنبأت
+            الكلاسيكية بأن الإلكترون المدوّر سيفقد طاقته ويسقط في النواة خلال نانوثانية.
+          </p>
+          <p>
+            هذه الأزمات لم تكن مجرد "أخطاء صغيرة" — كانت فشلًا بنيويًا في النظرية الكلاسيكية نفسها.
+            ميكلسون-مورلي تحوّل إلى النسبية الخاصة، وكارثة البنفسج تحوّلت إلى ميكانيكا الكم،
+            واستقرار الذرة تحوّل إلى نموذج بور ثم ميكانيكا الكم الكامل. كل أزمة كانت بابًا لثورة
+            علمية كاملة. هذا درس منهجي مهم: عندما تفشل النظرية في تفسير الظواهر، فالطريق الصحيح
+            ليس "ترقيع" النظرية بل إعادة التفكير في أسسها. هذا ما فعله آينشتاين وبلانك وبور
+            وهايزنبرغ وشرودنغر، فغيّروا وجه الفيزياء إلى الأبد.
+          </p>
+        </section>
+
+        <section id="photoelectric">
+          <h2>2. التأثير الكهروضوئي وولادة الكم</h2>
+          <p>
+            التأثير الكهروضوئي (Photoelectric Effect) ظاهرة اكتشفها هيرتز عام 1887: عندما يسقط ضوء
+            على سطح معدني، تنطلق منه إلكترونات. لكن المفاجأة كانت في التفاصيل: شدة الضوء لا تؤثر
+            على طاقة الإلكترونات المنطلقة، بل فقط على عددها. ما يحدد طاقة الإلكترون هو تردد الضوء،
+            وإذا كان التردد أقل من حد معين (يبقى ثابتًا لكل معدن)، لا تنطلق إلكترونات مهما كانت
+            شدة الضوء. هذا تناقض صريح مع النظرية الموجية للضوء، التي تقول إن الطاقة يجب أن تتراكم
+            مع زيادة الشدة.
+          </p>
+          <p>
+            في عام 1905، قدم آينشتاين تفسيرًا ثوريًا: الضوء ليس موجة مستمرة بل يتكون من "حزم"
+            منفصلة من الطاقة تُسمّى فوتونات، طاقة كل منها تتناسب مع تردد الضوء (E = h·f). عندما
+            يصطدم فوتون بإلكترون، يمنحه طاقته دفعة واحدة. إذا كانت هذه الطاقة أكبر من "دالة الشغل"
+            للمعدن (الطاقة اللازمة لتحرير الإلكترون)، انطلق الإلكترون بفرق الطاقة كطاقة حركية.
+            هذا التفسير البسيط فاز بجائزة نوبل لآينشتاين (1921) — ليس النسبية! — وكان أول خطوة
+            نحو ميكانيكا الكم الكاملة.
+          </p>
+          <div class="formula">
+            E = h · f &nbsp;&nbsp;|&nbsp;&nbsp; K<sub>max</sub> = h·f − φ
+            <span class="desc">طاقة الفوتون | الطاقة الحركية القصوى للإلكترون (φ = دالة الشغل)</span>
+          </div>
+        </section>
+
+        <section id="special-relativity">
+          <h2>3. النسبية الخاصة (1905)</h2>
+          <p>
+            النسبية الخاصة قائمة على بديهيتين بسيطتين: (1) قوانين الفيزياء واحدة في كل المراجع
+            القصورية (التي تتحرك بسرعة ثابتة)، و(2) سرعة الضوء في الفراغ ثابتة لكل المراقبين
+            بغض النظر عن حركتهم. البديهية الأولى قديمة (تعود لغاليليه)، لكن البديهية الثانية هي
+            الثورة: من أين نعرف أن سرعة الضوء ثابتة؟ من تجربة ميكلسون-مورلي ومن معادلات ماكسويل
+            التي تنبأت بسرعة ثابتة دون اعتماد على حركة المراقب.
+          </p>
+          <p>
+            من هاتين البديهيتين، استنتج آينشتاين نتائج تبدو غريبة لكنها أثبتت تجريبيًا بدقة
+            مذهلة: <strong>تمدد الزمن</strong> (الساعات المتحركة تابط أبطأ)، <strong>تقلص الأطوال</strong>
+            (الأجسام المتحركة تتقلص في اتجاه الحركة)، <strong>تزاوج السرعات غير المتجه البسيط</strong>
+            (السرعات لا تجمع ببساطة v+v' بل بصيغة لورنتس)، و<strong>النسبية الزمنية للحدث المتزامن</strong>
+            (حدثان متزامنان لمراقب قد لا يكونان متزامنين لمراقب آخر). كل هذه التأثيرات صغيرة عند
+            السرعات اليومية لكنها تصبح ضخمة عند الاقتراب من سرعة الضوء، وهي أساس عمل مصادمات
+            الجسيمات وأجهزة GPS (التي تصحّح تأثيرات النسبية كل بضعة nanoseconds).
+          </p>
+          <div class="formula">
+            γ = 1 / √(1 − v²/c²) &nbsp;&nbsp;|&nbsp;&nbsp; Δt' = γ · Δt
+            <span class="desc">عامل لورنتس | تمدد الزمن للساعات المتحركة</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: ساعة الضوء وتمدد الزمن</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساعة الضوء وتمدد الزمن">
+              <!-- two clocks side by side -->
+              <!-- stationary clock -->
+              <g transform="translate(100,80)">
+                <rect x="0" y="0" width="100" height="120" fill="none" stroke="#3f1993" stroke-width="2" rx="4"/>
+                <line x1="50" y1="20" x2="50" y2="100" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2"/>
+                <circle cx="50" cy="20" r="6" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="1.5"/>
+                <circle cx="50" cy="100" r="6" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="100" stroke="#ffd84f" stroke-width="3"/>
+                <text x="50" y="145" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700" text-anchor="middle">ساعة ساكنة</text>
+                <text x="50" y="160" font-family="Alexandria" font-size="11" fill="#44485c" text-anchor="middle">Δt</text>
+              </g>
+              <!-- moving clock -->
+              <g transform="translate(280,80)">
+                <rect x="0" y="0" width="100" height="120" fill="none" stroke="#3f1993" stroke-width="2" rx="4"/>
+                <!-- diagonal path (longer) -->
+                <line x1="10" y1="20" x2="50" y2="100" stroke="#ffd84f" stroke-width="3"/>
+                <line x1="50" y1="100" x2="90" y2="20" stroke="#ffd84f" stroke-width="3" stroke-dasharray="3 2"/>
+                <circle cx="10" cy="20" r="6" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="1.5"/>
+                <circle cx="50" cy="100" r="6" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="1.5"/>
+                <circle cx="90" cy="20" r="6" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="1.5"/>
+                <!-- motion arrow -->
+                <line x1="0" y1="135" x2="100" y2="135" stroke="#0a0a0f" stroke-width="1.5" marker-end="url(#ar3)"/>
+                <defs>
+                  <marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <polygon points="0,0 8,4 0,8" fill="#0a0a0f"/>
+                  </marker>
+                </defs>
+                <text x="50" y="155" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700" text-anchor="middle">ساعة متحركة</text>
+                <text x="50" y="170" font-family="Alexandria" font-size="11" fill="#44485c" text-anchor="middle">Δt' = γ·Δt (أطول)</text>
+              </g>
+              <!-- equation -->
+              <text x="250" y="40" font-family="Cambria Math" font-size="16" fill="#3f1993" text-anchor="middle" font-weight="700">المسار المائل أطول ⟹ الزمن يبطؤ</text>
+            </svg>
+            <p class="diagram-caption">
+              ساعة الضوء تتكون من فوتون يرتد بين مرآتين. للمراقب الساكن يقطع الفوتون مسافة عمودية.
+              للمراقب الذي يرى الساعة متحركة، يقطع الفوتون مسارًا مائلًا أطول. بما أن سرعة الضوء
+              ثابتة، يستغرق زمنًا أطول لكل "دقّة"، فتبدو الساعة المتحركة أبطأ.
+            </p>
+          </div>
+        </section>
+
+        <section id="mass-energy">
+          <h2>4. تكافؤ الكتلة والطاقة — E = mc²</h2>
+          <p>
+            أشهر معادلة في تاريخ العلم، E = mc²، تعلن أن الكتلة والطاقة ليسا طبيعتين مختلفتين بل
+            وجهين لعملة واحدة. كمية صغيرة من الكتلة تكافئ كمية هائلة من الطاقة، لأن مربع سرعة
+            الضوء (c² ≈ 9 × 10¹⁶) رقم فلكي. غرام واحد من المادة يكافئ نحو 90 مليار كيلوجول —
+            طاقة كافية لتشغيل مدينة كبيرة لعدة ساعات. هذا الاكتشاف هو الأساس النظري للطاقة
+            النووية (الانشطار والاندماج) ولتفسير لمعان الشمس والنجوم.
+          </p>
+          <p>
+            تكافؤ الكتلة والطاقة يعمل في كلا الاتجاهين: الطاقة لها "كتلة". عندما تُسخّن جسمًا،
+            تزداد كتلته بمقدار صغير جدًا (ولكن حقيقي) يُعطى بالعلاقة m = E/c². هذا التأثير صغير
+            في الحياة اليومية، لكنه أساسي في فيزياء الجسيمات. في مصادم الهدرونات الكبير LHC،
+            تتحول الطاقة الحركية للبروتونات المسرّعة إلى جسيمات جديدة (كتلة) — تطبيق مباشر
+            لـ E = mc². كذلك الشمس تفقد 4 ملايين طن من الكتلة كل ثانية محوّلةً إياها إلى طاقة
+            ضوئية وحرارية تشعّ في الفضاء، وحسنًا أن هذه الكمية ضئيلة مقارنةً بكتلة الشمس الكلية.
+          </p>
+          <div class="formula">
+            E = m · c²
+            <span class="desc">تكافؤ الكتلة والطاقة — أشهر معادلة في الفيزياء</span>
+          </div>
+        </section>
+
+        <section id="general-relativity">
+          <h2>5. النسبية العامة (1915) — الجاذبية كانحناء</h2>
+          <p>
+            بعد عشر سنوات من النسبية الخاصة، قدّم آينشتاين نظريته الأعمق: النسبية العامة. الفكرة
+            الجوهرية أن الجاذبية ليست قوة بصياغة نيوتن، بل هي أثر لانحناء الزمكان (Spacetime)
+            بسبب وجود الكتلة والطاقة. الجسم الذي يسقط تحت الجاذبية ليس "مجبرًا" على السقوط، بل
+            يتبع أقصر مسار (جيوديسيك) في زمكان منحنٍ بسبب الأرض. هذا التحوّل المفاهيمي كان
+            ثوريًا: بدلًا من قوى فعل عن بعد (التي كان نيوتن نفسه غير مرتاح لها)، صارت الجاذبية
+            هندسةً في نسيج الكون نفسه.
+          </p>
+          <p>
+            تنبأت النسبية العامة بظواهر لم تكن متوقعة في الكلاسيكية: انحناء ضوء النجوم عند
+            مروره قرب الشمس (تأكد أدينغتون من هذا في كسوف 1919)، تباطؤ زمني بالقرب من الكتل
+            الضخمة (يؤخذ في الحسبان في GPS)، تقدم الحضيض لمدار عطارد (فسر شذوذًا قديمًا)،
+            والنشور الثقيل للنجوم النيوترونية والثقوب السوداء، والأخير: الموجات الثقالية التي
+            اكتُشفت عام 2015 بعد 100 عام من تنبؤ آينشتاين بها. كل هذه التنبؤات تأكدت بدقة
+            مذهلة، ما يجعل النسبية العامة من أكثر النظريات تأكيدًا في تاريخ العلم.
+          </p>
+        </section>
+
+        <section id="spacetime">
+          <h2>6. انحناء الزمكان</h2>
+          <p>
+            تخيّل الزمكان كشبكة مطاطية مشدودة. عندما تضع كرة ثقيلة عليها (تمثل نجمًا أو كوكبًا)،
+            تنحني الشبكة للأسفل، وتدور الكرات الأخف حولها في هذا الانحناء — هذا هو المبدأ الذي
+            يصف كيف تدور الكواكب حول الشمس. الكواكب لا "تشعر" بقوة من الشمس، بل تتبع المسار
+            الطبيعي في زمكان منحنٍ. هذه الصورة البصرية تساعد كثيرًا، لكن يجب أن نتذكر أنها
+            مجرد تمثيل ثلاثي الأبعاد لشيء رباعي الأبعاد (ثلاثة أبعاد مكانية + الزمن)، فالتمثيل
+            يبسّط لكن لا يفي بالكامل.
+          </p>
+          <p>
+            معادلات أينشتاين للمجال تربط بين توزيع المادة/الطاقة (المصدر) وشكل الزمكان (الأثر).
+            بصياغة رياضية: G<sub>μν</sub> = 8πG/c⁴ · T<sub>μν</sub>. اليسار يصف انحناء الزمكان،
+            واليمين يصف توزيع المادة والطاقة. حلّ هذه المعادلات للنظم المختلفة يعطي كل شيء من
+            تطور الكون ككل (نموذج فريدمان-لوميتر-روبرتسون-والكر) إلى الثقوب السوداء (حل شوارزشيلد)
+            إلى موجات الجاذبية. هي معادلات صعبة رياضيًا (تفاضل تنسوري في أربعة أبعاد)، لكن جمالها
+            وأناقتها يضعها بين أعمق معادلات الفيزياء.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: انحناء الزمكان بكتلة كبيرة</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="انحناء الزمكان">
+              <defs>
+                <linearGradient id="curve-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5e2fd2" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#3f1993" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+              <!-- spacetime grid (deformed) -->
+              <g stroke="#3f1993" stroke-width="1" fill="none" opacity="0.7">
+                <path d="M 20 80 Q 250 80, 250 80"/>
+                <path d="M 20 100 Q 250 130, 480 100"/>
+                <path d="M 20 120 Q 250 160, 480 120"/>
+                <path d="M 20 140 Q 250 190, 480 140"/>
+                <path d="M 20 160 Q 250 190, 480 160"/>
+                <path d="M 20 180 Q 250 180, 480 180"/>
+                <path d="M 20 200 Q 250 200, 480 200"/>
+              </g>
+              <!-- vertical grid lines -->
+              <g stroke="#3f1993" stroke-width="1" fill="none" opacity="0.4">
+                <path d="M 80 60 Q 80 130, 80 220"/>
+                <path d="M 160 60 Q 160 130, 160 220"/>
+                <path d="M 250 60 Q 250 200, 250 220"/>
+                <path d="M 340 60 Q 340 130, 340 220"/>
+                <path d="M 420 60 Q 420 130, 420 220"/>
+              </g>
+              <!-- central mass -->
+              <circle cx="250" cy="170" r="35" fill="url(#curve-grad)" stroke="#3f1993" stroke-width="2"/>
+              <circle cx="250" cy="170" r="20" fill="#3f1993"/>
+              <text x="250" y="175" font-family="Alexandria" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">M</text>
+              <!-- orbiting body -->
+              <circle cx="380" cy="125" r="7" fill="#ffd84f" stroke="#0a0a0f" stroke-width="1.5"/>
+              <text x="395" y="125" font-family="Alexandria" font-size="11" fill="#0a0a0f">جسم أصغر</text>
+              <!-- orbital path -->
+              <ellipse cx="250" cy="170" rx="130" ry="40" stroke="#e5484d" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+              <!-- labels -->
+              <text x="40" y="35" font-family="Alexandria" font-size="13" fill="#3f1993" font-weight="700">شبكة الزمكان المنحنية</text>
+              <text x="40" y="255" font-family="Alexandria" font-size="12" fill="#44485c">الكتلة M تُحدث انحناءً في الزمكان، فيتبعها الجسم الأصغر في مسار مداري طبيعي</text>
+            </svg>
+            <p class="diagram-caption">
+              الكتلة M تُحدِث انحناءً في نسيج الزمكان. الأجسام الأصغر تتبع المسارات الطبيعية
+              (الجيوديسيك) في هذا الزمكان المنحني، ما نُفسّره كمدارات تحت تأثير الجاذبية.
+              هذا هو الجوهر المفاهيمي للنسبية العامة.
+            </p>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+          <div class="example">
+            <strong>مثال 1: تمدد الزمن</strong>
+            <p>مركبة فضائية تتحرك بسرعة 0.8c بالنسبة لمراقب أرضي. لو سافر رائد الفضاء 5 سنوات (بساعته)، كم سنة تمر على الأرض؟</p>
+            <p><strong>الحل:</strong> γ = 1/√(1 − 0.8²) = 1/√(0.36) = 1/0.6 ≈ <strong>1.667</strong>.
+              إذًا: Δt<sub>أرض</sub> = γ × Δt<sub>مركبة</sub> = 1.667 × 5 = <strong>8.33 سنة أرضية</strong>.</p>
+            <p>المراقب الأرضي يرى الرائد قد عاش 5 سنوات بينما هو نفسه عاش 8.33 — هذا ليس وهما بل حقيقة فيزيائية، أكدتها تجارب على الجسيمات والساعات الذرية.</p>
+          </div>
+          <div class="example">
+            <strong>مثال 2: طاقة الكتلة</strong>
+            <p>احسب الطاقة الناتجة عن تحوّل 1 غرام من المادة بالكامل إلى طاقة (c = 3×10⁸ م/ث).</p>
+            <p><strong>الحل:</strong> E = mc² = (0.001) × (3×10⁸)² = 0.001 × 9×10¹⁶ = <strong>9×10¹³ جول</strong>.
+              هذا يعادل تقريبًا 21 كيلوطن من TNT — أكبر من قنبفة هيروشيما!</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <h3>كتب عربية ومترجمة</h3>
+          <ul>
+            <li><strong>النسبية الخاصة والعامة</strong> — ألبرت آينشتاين (ترجمات عربية متعددة، من أيسر الكتب أصلًا لأن آينشتاين كتبه للعامة).</li>
+            <li><strong>الجاذبية</strong> — Misner, Thorne, Wheeler (المرجع الكامل للنسبية العامة، ترجمات جزئية).</li>
+            <li><strong>مقدمة في النسبية الخاصة</strong> — Resnick، ترجمات عربية متعددة.</li>
+            <li><strong>الفيزياء الحديثة</strong> — Tipler &amp; Llewellyn، كتاب جامعي شامل (نسخ عربية).</li>
+            <li><strong>الكون الجميل</strong> — برايان غرين، كتاب علمي مبسّط للنسبية والكونيات (ترجمة عربية).</li>
+          </ul>
+          <h3>مصادر فيديو ومحاكاة</h3>
+          <ul>
+            <li><a href="https://einstein.stanford.edu/" target="_blank" rel="noopener">Stanford Einstein Online</a></li>
+            <li><a href="https://www.perimeterinstitute.ca/educators" target="_blank" rel="noopener">Perimeter Institute Educational Resources</a></li>
+            <li><a href="https://www.britannica.com/science/theory-of-relativity" target="_blank" rel="noopener">Britannica: Theory of Relativity</a></li>
+            <li><a href="https://openstax.org/details/books/university-physics-volume-3" target="_blank" rel="noopener">OpenStax University Physics Vol. 3 (Modern Physics)</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="em-optics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الكهرومغناطيسية والبصريات</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">معادلات ماكسويل ثابتة سرعة الضوء — أساس النسبية.</span>
+        </a>        <a href="quantum.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">ميكانيكا الكم</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الثورة الكبرى الثانية في القرن العشرين، تكمل النسبية.</span>
+        </a>        <a href="astrophysics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الفلكية والكونيات</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">النسبية العامة تفسّر الثقوب السوداء وتوسع الكون.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#doppler" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة تأثير دوبلر (تطبيق نسبي)</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تأثير دوبلر أساسي لفهم الانزياح الأحمر في النسبية والكونيات.</span>
+            </a>
+            <a href="../quiz.html?quiz=modern" data-quiz="modern" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات الفيزياء الحديثة</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="em-optics.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">→ الكهرومغناطيسية والبصريات</span>
+          </a>
+          <a class="next" href="quantum.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">ميكانيكا الكم ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

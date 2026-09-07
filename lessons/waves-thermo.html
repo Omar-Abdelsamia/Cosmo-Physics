@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الموجات والديناميكا الحرارية | CosmoPhysics</title>
+  <meta name="description" content="شرح عربي مفصّل للموجات الميكانيكية، الصوت، انتقال الحرارة، قوانين الديناميكا الحرارية الأربعة، والإنتروبيا مع رسومات SVG توضيحية.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الموجات والديناميكا الحرارية | CosmoPhysics">
+  <meta property="og:description" content="شرح عربي مفصّل للموجات الميكانيكية، الصوت، انتقال الحرارة، قوانين الديناميكا الحرارية الأربعة، والإنتروبيا مع رسومات SVG توضيحية.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/waves-thermo.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الموجات والديناميكا الحرارية | CosmoPhysics">
+  <meta name="twitter:description" content="شرح عربي مفصّل للموجات الميكانيكية، الصوت، انتقال الحرارة، قوانين الديناميكا الحرارية الأربعة، والإنتروبيا مع رسومات SVG توضيحية.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/waves-thermo.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a><span class="sep">/</span>
+        <span>الموجات والديناميكا الحرارية</span>
+      </div>
+      <h1>2- الموجات والديناميكا الحرارية</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 6-8 أسابيع</span>
+        <span class="tag tag-level">المستوى: مبتدئ-متوسط</span>
+        <span class="tag">المتطلبات: الميكانيكا الأساسية</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        هذا المسار يربط بين ظاهرتين تبدوان منفصلتين في حياتنا اليومية: الصوت الذي نسمعه، والحرارة
+        التي نشعر بها. خلفهما مبدأ فيزيائي عميق واحد هو الحركة الجماعية للجسيمات. الموجة اضطراب
+        ينتقل في وسط دون نقل المادة، والحرارة هي طاقة حركية على المستوى الجزئي. سنبدأ بوصف الموجات
+        وخصائصها (التردد، الطول الموجي، السعة)، ثم ننتقل إلى الديناميكا الحرارية وقوانينها الأربعة،
+        وننهي بالإنتروبيا — أحد أكثر المفاهيم فهماً في الفيزياء، والذي يفسّر لماذا للزمن اتجاه.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#waves-intro" class="active">1. ما هي الموجة؟</a></li>
+          <li><a href="#wave-properties">2. خصائص الموجات</a></li>
+          <li><a href="#sound">3. الصوت والموجات الصوتية</a></li>
+          <li><a href="#heat-transfer">4. انتقال الحرارة</a></li>
+          <li><a href="#thermo-laws">5. قوانين الديناميكا الحرارية</a></li>
+          <li><a href="#entropy">6. الإنتروبيا</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="waves-intro">
+          <h2>1. ما هي الموجة؟</h2>
+          <p>
+            الموجة (Wave) هي اضطراب ينتقل عبر الوسط أو في الفراغ حاملاً الطاقة دون نقل المادة.
+            عندما ترمي حجرًا في بركة، تنتشر موجات دائرية على سطح الماء، لكن جزيئات الماء نفسها لا
+            تنتقل مع الموجة — هي تتذبذب في مكانها. هذا التمييز بين انتقال الطاقة وانتقال المادة
+            جوهري لفهم الموجات. تنقسم الموجات إلى نوعين رئيسيين: <strong>ميكانيكية</strong> (تحتاج
+            إلى وسط مادي مثل الماء والهواء والنوابض)، و<strong>كهرومغناطيسية</strong> (لا تحتاج إلى
+            وسط وتنتقل في الفراغ، مثل الضوء — ستُدرس في المسار الثالث).
+          </p>
+          <p>
+            تنقسم الموجات الميكانيكية أيضًا حسب اتجاه اهتزاز الجزيئات بالنسبة لاتجاه انتشار الموجة:
+            <strong>موجات مستعرضة</strong> (Transverse) يهتز فيها الوسط عموديًا على اتجاه الانتشار
+            (مثل موجات الوتر)، و<strong>موجات طولية</strong> (Longitudinal) يهتز فيها الوسط على
+            نفس اتجاه الانتشار (مثل الصوت في الهواء). بعض الموجات تكون مزيجًا من النوعين مثل موجات
+            سطح الماء. فهم هذا التصنيف يساعد في توقع سلوك الموجة في وسط معين وكيفية تفاعلها مع
+            العوائق والحدود بين الأوساط.
+          </p>
+        </section>
+
+        <section id="wave-properties">
+          <h2>2. خصائص الموجات</h2>
+          <p>
+            لكل موجة خمس خصائص رئيسية تحدد سلوكها: <strong>السعة</strong> (Amplitude) وهي أقصى
+            إزاحة عن وضع الاتزان، وتحدد طاقة الموجة؛ <strong>الطول الموجي</strong> (λ) وهو المسافة
+            بين قمتين متتاليتين؛ <strong>التردد</strong> (f) وهو عدد الاهتزازات في الثانية بوحدة
+            الهرتز؛ <strong>الزمن الدوري</strong> (T) وهو زمن اهتزازة واحدة (T = 1/f)؛
+            و<strong>سرعة الموجة</strong> (v) التي تربط هذه الكميات بالعلاقة v = λ·f. سرعة الموجة
+            في الوسط ثابتة (تعتمد على خواص الوسط وليس على الموجة نفسها)، بينما يتغير الطول الموجي
+            والتردد عكسيًا.
+          </p>
+          <div class="formula">
+            v = λ · f &nbsp;&nbsp;|&nbsp;&nbsp; T = 1/f
+            <span class="desc">سرعة الموجة = الطول الموجي × التردد</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: مكونات الموجة الجيبية</div>
+            <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مكونات الموجة الجيبية">
+              <!-- axes -->
+              <line x1="20" y1="100" x2="480" y2="100" stroke="#888" stroke-width="1.5"/>
+              <!-- sine wave -->
+              <path d="M 20 100 Q 65 30, 110 100 T 200 100 T 290 100 T 380 100 T 470 100"
+                    stroke="#3f1993" stroke-width="3" fill="none"/>
+              <!-- wavelength bracket -->
+              <line x1="20" y1="170" x2="200" y2="170" stroke="#e5484d" stroke-width="2"/>
+              <line x1="20" y1="165" x2="20" y2="175" stroke="#e5484d" stroke-width="2"/>
+              <line x1="200" y1="165" x2="200" y2="175" stroke="#e5484d" stroke-width="2"/>
+              <text x="100" y="190" font-family="Alexandria" font-size="14" fill="#e5484d" text-anchor="middle" font-weight="700">الطول الموجي λ</text>
+              <!-- amplitude -->
+              <line x1="65" y1="100" x2="65" y2="45" stroke="#36c55b" stroke-width="2"/>
+              <polygon points="65,45 60,55 70,55" fill="#36c55b"/>
+              <polygon points="65,100 60,90 70,90" fill="#36c55b"/>
+              <text x="75" y="75" font-family="Alexandria" font-size="13" fill="#36c55b" font-weight="700">السعة A</text>
+              <!-- peaks labels -->
+              <circle cx="65" cy="45" r="4" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <circle cx="245" cy="45" r="4" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <text x="65" y="35" font-family="Alexandria" font-size="11" fill="#44485c" text-anchor="middle">قمة</text>
+              <text x="155" y="120" font-family="Alexandria" font-size="11" fill="#44485c" text-anchor="middle">قاع</text>
+              <!-- equilibrium label -->
+              <text x="450" y="115" font-family="Alexandria" font-size="11" fill="#888">وضع الاتزان</text>
+            </svg>
+            <p class="diagram-caption">
+              موجة جيبية تنتشر في الزمن. السعة (A) هي أقصى إزاحة عن خط الاتزان، والطول الموجي (λ)
+              هو المسافة بين قمتين متتاليتين. كلما زادت السعة زادت طاقة الموجة، وكلما زاد الطول
+              الموجي قل التردد.
+            </p>
+          </div>
+
+          <p>
+            تظهر الموجات ظواهر متعددة عند تفاعلها مع الوسط أو مع موجات أخرى: <strong>الانعكاس</strong>
+            (Reflection) عند اصطدامها بحاجز، و<strong>الانكسار</strong> (Refraction) عند انتقالها بين
+            وسطين بسرعتين مختلفتين، و<strong>الحيود</strong> (Diffraction) عند مرورها بفتحة،
+            و<strong>التداخل</strong> (Interference) عندما تلتقي موجتان. ظاهرة التداخل خاصة مهمة
+            لأنها تثبت الطبيعة الموجية للضوء، وستعود إليها بعمق في درس البصريات. كل هذه الظواهر
+            تتبع مبدأ هuygens الذي يفسر انتشار الموجة باعتبار كل نقطة على الموجة مصدرًا لموجات
+            ثانوية كروية.
+          </p>
+        </section>
+
+        <section id="sound">
+          <h2>3. الصوت والموجات الصوتية</h2>
+          <p>
+            الصوت موجة طولية تنتقل في الأوساط المادية (الهواء، الماء، المعادن) ولا تنتقل في الفراغ.
+            سرعة الصوت في الهواء عند درجة حرارة الغرفة نحو 343 م/ث، لكنها أكبر بكثير في الماء
+            (نحو 1480 م/ث) وفي المعادن الصلبة (تصل إلى 5000 م/ث). هذا الاختلاف يفسر لماذا نسمع صوت
+            القطار القادم قبل سماعه بالهواء إذا وضعنا أذننا على القضيب الحديدي. الأذن البشرية تسمع
+            ترددات بين 20 و 20000 هرتز تقريبًا، وما دون ذلك أو فوقه يسمى تحت صوتي وفوق صوتي على
+            التوالي. الحيوانات مثل الخفافيش والدلافين تستخدم الترددات فوق الصوتية في تحديد الموقع
+            (Echolocation).
+          </p>
+          <p>
+            ظاهرة مهمة في الصوت هي <strong>تأثير دوبلر</strong>: عندما يقترب منك مصدر صوت تزداد
+            التردد المسموع (يصبح أعلى حدة)، وعندما يبتعد يقل التردد (يصبح أعمق). هذا ما يفسّر
+            تغير صوت سيارة الإسعاف عند مرورها. تأثير دوبلر ليس خاصًا بالصوت فقط بل بالموجات
+            الكهرومغناطيسية أيضًا، ويُستخدم لقياس سرعات النجوم والمجرات (انزياح أحمر) في الفيزياء
+            الفلكية. القانون الرياضي لتأثير دوبلر بسيط، لكنه ذو دلالات كونية عميقة ستراها لاحقًا.
+          </p>
+          <div class="formula">
+            f' = f · (v ± v<sub>observer</sub>) / (v ∓ v<sub>source</sub>)
+            <span class="desc">تأثير دوبلر — التردد المسموع يختلف عن التردد المنبعث</span>
+          </div>
+        </section>
+
+        <section id="heat-transfer">
+          <h2>4. انتقال الحرارة</h2>
+          <p>
+            الحرارة طاقة تنتقل من جسم ساخن إلى جسم أبرد بسبب الفرق في درجة الحرارة. هناك ثلاث طرق
+            لانتقال الحرارة: <strong>التوصيل</strong> (Conduction) يحدث في المواد الصلبة حيث تنتقل
+            الطاقة عبر تصادم الجزيئات دون تحرك المادة نفسها — لهذا المعادن موصلات جيدة بينما الخشب
+            والبلاستيك عوازل. <strong>الحمل</strong> (Convection) يحدث في الموائع (سوائل وغازات)
+            حيث تتحرك المادة الساخنة لأعلى ويحل محلها مادة أبرد — هذا ما يحدث في غليان الماء
+            وتيارات الحمل في الغلاف الجوي. <strong>الإشعاع</strong> (Radiation) ينتقل عبر الموجات
+            الكهرومغناطيسية ولا يحتاج إلى وسط — هكذا تصلنا طاقة الشمس خلال فراغ الفضاء.
+          </p>
+          <p>
+            كل طريقة انتقال لها قوانينها الخاصة. التوصيل يحكمه قانون فورييه (التدفق يتناسب مع تدرج
+            الحرارة)، والحمل يعتمد على قوة الدفع ومعامل التمدد، والإشعاع يحكمه قانون ستيفان-بولتزمان
+            (الطاقة المشعة تتناسب مع درجة الحرارة مرفوعة للقوة الرابعة). هذا الاختلاف في القوانين
+            يفسر التنوع الهائل في ظواهر نقل الحرارة التي نراها حولنا، من سخان الشاي إلى تكوين
+            الرعد والعواصف. فهم هذه القوانين أساس لتصميم المحركات وأنظمة التبريد والمنازل
+            الموفّرة للطاقة.
+          </p>
+          <div class="formula">
+            Q = m · c · ΔT
+            <span class="desc">الحرارة اللازمة لتسخين كتلة m بسعة حرارية c بمقدار ΔT</span>
+          </div>
+        </section>
+
+        <section id="thermo-laws">
+          <h2>5. قوانين الديناميكا الحرارية</h2>
+          <p>
+            الديناميكا الحرارية تدرس علاقة الحرارة والشغل والطاقة على المستوى الجماعي. لها أربعة
+            قوانين (من الصفر إلى الثالث)، كل منها يصف جانبًا أساسيًا من سلوك النظم الحرارية.
+            هذه القوانين عالمية صالحة لكل عملية فيزيائية من محرك السيارة إلى الثقب الأسود،
+            ولذلك تعد من أكثر القوانين عمومية في الفيزياء.
+          </p>
+
+          <h3>القانون الصفري (الاتزان الحراري)</h3>
+          <p>
+            إذا كان جسمان A و B في اتزان حراري مع جسم ثالث C، فإن A و B في اتزان حراري مع بعضهما.
+            هذا القانون يبدو بديهيًا لكنه يؤسس مفهوم درجة الحرارة كخاصية فيزيائية قابلة للقياس.
+            بدون هذا القانون لم يكن لميزان الحرارة أن يعمل، لأنه يعتمد على الوصول لاتزان حراري بين
+            الميزان والجسم المقاس.
+          </p>
+
+          <h3>القانون الأول (حفظ الطاقة)</h3>
+          <p>
+            الطاقة لا تُستحدث ولا تُفنى، لكنها تتحول من شكل لآخر. في النظم الحرارية: التغير في
+            الطاقة الداخلية لنظام = الحرارة المكتسبة − الشغل المبذول. هذا القانون يربط بين
+            مفاهيم الحرارة والشغل والطاقة الداخلية في علاقة محاسبية دقيقة. هو امتداد لمبدأ حفظ
+            الطاقة الميكانيكية لكن مع احتساب الحرارة كشكل من أشكال الطاقة — نقلة نوعية مهمة.
+          </p>
+          <div class="formula">
+            ΔU = Q − W
+            <span class="desc">القانون الأول: تغير الطاقة الداخلية = حرارة − شغل</span>
+          </div>
+
+          <h3>القانون الثاني (الإنتروبيا)</h3>
+          <p>
+            إجمالي إنتروبيا نظام معزول لا يقل أبدًا مع الزمن. هذا القانون يحدد اتجاه العمليات
+            الطبيعية: الحرارة تنتقل من الساخن للبارد وليس العكس تلقائيًا، البيض لا يعود إلى
+            حالته قبل الكسر، والوقت له اتجاه. القانون الثاني هو السبب وراء عدم إمكانية بناء
+            محرك حراري بكفاءة 100% أو آلة تبريد دون شغل خارجي. سنتوسع في مفهوم الإنتروبيا
+            في القسم التالي.
+          </p>
+
+          <h3>القانون الثالث (الصفر المطلق)</h3>
+          <p>
+            عندما تقترب درجة الحرارة من الصفر المطلق (0 كلفن = −273.15 °م)، تقترب إنتروبيا
+            النظام المنظم تمامًا من الصفر. الصفر المطلق غير قابل للوصول إليه عمليًا، لكن
+            تقترب منه تقنيات التبريد الحديثة إلى أجزاء من المليكلفن. عند هذه الدرجات تظهر
+            ظواهر كمية غريبة مثل الموصلية الفائقة والتكاثف بوز-آينشتاين، التي لا تظهر في
+            الديناميكا الحرارية الكلاسيكية وتحتاج لميكانيكا الكم لتفسيرها.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: دورة كارنو المثالية</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دورة كارنو في مخطط الضغط والحجم">
+              <!-- axes -->
+              <line x1="60" y1="240" x2="460" y2="240" stroke="#0a0a0f" stroke-width="2"/>
+              <line x1="60" y1="240" x2="60" y2="40" stroke="#0a0a0f" stroke-width="2"/>
+              <text x="465" y="245" font-family="Alexandria" font-size="13" fill="#0a0a0f">V</text>
+              <text x="35" y="40" font-family="Alexandria" font-size="13" fill="#0a0a0f">P</text>
+              <!-- isotherms (curves) -->
+              <path d="M 100 80 Q 200 100, 280 130" stroke="#e5484d" stroke-width="3" fill="none"/>
+              <path d="M 130 200 Q 230 215, 330 225" stroke="#2f7ed8" stroke-width="3" fill="none"/>
+              <!-- adiabats -->
+              <path d="M 100 80 Q 130 130, 130 200" stroke="#36c55b" stroke-width="3" fill="none" stroke-dasharray="6 3"/>
+              <path d="M 280 130 Q 310 180, 330 225" stroke="#36c55b" stroke-width="3" fill="none" stroke-dasharray="6 3"/>
+              <!-- points -->
+              <circle cx="100" cy="80" r="5" fill="#ffd84f" stroke="#0a0a0f" stroke-width="2"/>
+              <circle cx="280" cy="130" r="5" fill="#ffd84f" stroke="#0a0a0f" stroke-width="2"/>
+              <circle cx="330" cy="225" r="5" fill="#ffd84f" stroke="#0a0a0f" stroke-width="2"/>
+              <circle cx="130" cy="200" r="5" fill="#ffd84f" stroke="#0a0a0f" stroke-width="2"/>
+              <!-- labels -->
+              <text x="80" y="75" font-family="Alexandria" font-size="14" fill="#0a0a0f" font-weight="700">1</text>
+              <text x="285" y="125" font-family="Alexandria" font-size="14" fill="#0a0a0f" font-weight="700">2</text>
+              <text x="335" y="220" font-family="Alexandria" font-size="14" fill="#0a0a0f" font-weight="700">3</text>
+              <text x="110" y="200" font-family="Alexandria" font-size="14" fill="#0a0a0f" font-weight="700">4</text>
+              <!-- legend -->
+              <g transform="translate(330,50)">
+                <rect width="130" height="80" rx="6" fill="#fbfbff" stroke="#e6e7f0"/>
+                <line x1="10" y1="18" x2="35" y2="18" stroke="#e5484d" stroke-width="3"/>
+                <text x="40" y="22" font-family="Alexandria" font-size="11" fill="#0a0a0f">تمدد أيزوثيرمي</text>
+                <line x1="10" y1="38" x2="35" y2="38" stroke="#2f7ed8" stroke-width="3"/>
+                <text x="40" y="42" font-family="Alexandria" font-size="11" fill="#0a0a0f">ضغط أيزوثيرمي</text>
+                <line x1="10" y1="58" x2="35" y2="58" stroke="#36c55b" stroke-width="3" stroke-dasharray="4 2"/>
+                <text x="40" y="62" font-family="Alexandria" font-size="11" fill="#0a0a0f">عملية كظومة</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">
+              دورة كارنو هي دورة حرارية مثالية تتكون من تمدد أيزوثيرمي (1→2)، تمدد كظوم (2→3)،
+              ضغط أيزوثيرمي (3→4)، وضغط كظوم (4→1). كفاءتها القصوى: η = 1 − T<sub>c</sub>/T<sub>h</sub>.
+              لا يمكن لأي محرك حقيقي تجاوز هذه الكفاءة.
+            </p>
+          </div>
+        </section>
+
+        <section id="entropy">
+          <h2>6. الإنتروبيا — مقياس الفوضى</h2>
+          <p>
+            الإنتروبيا (Entropy) أحد أكثر المفاهيم إثارة في الفيزياء. على المستوى التحليلي الجماعي،
+            هي مقياس لعدد الحالات المجهريّة الممكنة لنظام ما — أي عدد الطرق التي يمكن لجزيئات
+            النظام أن تترتب بها مع إعطاء الخواص الجماعية نفسها. كوب قهوة ساخن له إنتروبيا أقل من
+            القهوة بعد أن تبرد، لأن الجزيئات الساخنة تتحرك بطرق أكثر تنظيمًا (طاقة حركية أعلى)
+            من الجزيئات الباردة. كل عملية طبيعية تزيد إنتروبيا الكون ككل، وهذا هو التفسير
+            الإحصائي للقانون الثاني للديناميكا الحرارية.
+          </p>
+          <p>
+            فهم الإنتروبيا يفتح بابًا لفهم لماذا للزمن اتجاه. قوانين نيوتن قابلة للعكس زمنيًا
+            (ميكانيكا نيوتن تعمل في الاتجاهين)، لكن العمليات الماكروسكوبية لا تحدث عكسيًا تلقائيًا.
+            البيضة المكسورة لا تجمع نفسها، لأن عدد الحالات المجهريّة "المكسورة" أكبر بكثير من
+            الحالات "السليمة"، والإنتروبيا تميل للزيادة. هذا التفسير الذي قدّمه بولتزمان في القرن
+            التاسع عشر هو أحد أعمق الأفكار في الفيزياء، ويظهر في مجالات من نظرية المعلومات إلى
+            الفيزياء الفلكية (إنتروبيا الثقب الأسود).
+          </p>
+          <div class="formula">
+            ΔS = ΔQ / T &nbsp;&nbsp;|&nbsp;&nbsp; S = k<sub>B</sub> · ln(W)
+            <span class="desc">صيغة كلوزيوس (يسار) وصيغة بولتزمان الإحصائية (يمين)</span>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+          <div class="example">
+            <strong>مثال 1: حساب سرعة موجة صوتية</strong>
+            <p>إذا كان تردد صوت 680 هرتز وطوله الموجي 0.5 م، احسب سرعته.</p>
+            <p><strong>الحل:</strong> v = λ · f = 0.5 × 680 = <strong>340 م/ث</strong>
+              (وهي قريبة من سرعة الصوت في الهواء عند 20°م).</p>
+          </div>
+          <div class="example">
+            <strong>مثال 2: كفاءة محرك كارنو</strong>
+            <p>محرك كارنو يعمل بين مستودع ساخن عند 500 K وبارد عند 300 K. ما كفاءته القصوى؟</p>
+            <p><strong>الحل:</strong> η = 1 − T<sub>c</sub>/T<sub>h</sub> = 1 − 300/500 = 1 − 0.6 = <strong>0.4 أو 40%</strong>.
+              لا يمكن لأي محرك حقيقي يعمل بين هاتين الحرارتين أن يتجاوز هذه الكفاءة، مهما كان تصميمه مثاليًا.</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <h3>كتب عربية ومترجمة</h3>
+          <ul>
+            <li><strong>الفيزياء العامة — الديناميكا الحرارية</strong> — د. عبد الله المالكي، كتاب جامعي عربي أصيل.</li>
+            <li><strong>الفيزياء للعلماء والمهندسين — المجلد الثاني</strong> — Serway (النسخة المترجمة).</li>
+            <li><strong>محاضرات فاينمان — المجلد الأول (فصل الديناميكا الحرارية)</strong> — شرح مفاهيمي عميق للإنتروبيا.</li>
+            <li><strong>مبادئ الديناميكا الحرارية</strong> — Zemansky &amp; Dittman (ترجمات عربية متعددة).</li>
+          </ul>
+          <h3>مصادر فيديو ومحاكاة</h3>
+          <ul>
+            <li><a href="https://www.khanacademy.org/science/physics/thermodynamics" target="_blank" rel="noopener">Khan Academy Thermodynamics</a></li>
+            <li><a href="https://phet.colorado.edu/sims/html/wave-on-a-string" target="_blank" rel="noopener">PhET: Wave on a String (محاكاة الوتر الموجي)</a></li>
+            <li><a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener">OpenStax University Physics Vol. 1</a></li>
+            <li><a href="https://www.britannica.com/science/entropy-physics" target="_blank" rel="noopener">Britannica: Entropy</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="mechanics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الميكانيكا الكلاسيكية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الأساس الذي تبني عليه الموجات والحرارة.</span>
+        </a>        <a href="em-optics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الكهرومغناطيسية والبصريات</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الضوء موجة كهرومغناطيسية — امتداد طبيعي لدراسة الموجات.</span>
+        </a>        <a href="quantum.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">ميكانيكا الكم</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الطبيعة المزدوجة للموجات قادت مباشرة إلى ميكانيكا الكم.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#interference" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة التداخل الموجي</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تحكم في تردد موجتين وفرق الطور لرؤية التداخل البنّاء والهدّام.</span>
+            </a>
+            <a href="../quiz.html?quiz=waves" data-quiz="waves" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات الموجات والحرارة</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="mechanics.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">→ الميكانيكا الكلاسيكية</span>
+          </a>
+          <a class="next" href="em-optics.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">الكهرومغناطيسية والبصريات ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

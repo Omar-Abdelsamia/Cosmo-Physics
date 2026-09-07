@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفيزياء الفلكية وعلم الكونيات | CosmoPhysics</title>
+  <meta name="description" content="شرح عربي مفصّل لدورة حياة النجوم، الثقوب السوداء، توسع الكون، المادة والطاقة المظلمتين، ونموذج ΛCDM مع رسومات SVG توضيحية.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الفيزياء الفلكية وعلم الكونيات | CosmoPhysics">
+  <meta property="og:description" content="شرح عربي مفصّل لدورة حياة النجوم، الثقوب السوداء، توسع الكون، المادة والطاقة المظلمتين، ونموذج ΛCDM مع رسومات SVG توضيحية.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/astrophysics.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الفيزياء الفلكية وعلم الكونيات | CosmoPhysics">
+  <meta name="twitter:description" content="شرح عربي مفصّل لدورة حياة النجوم، الثقوب السوداء، توسع الكون، المادة والطاقة المظلمتين، ونموذج ΛCDM مع رسومات SVG توضيحية.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/astrophysics.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a><span class="sep">/</span>
+        <span>الفيزياء الفلكية والكونيات</span>
+      </div>
+      <h1>6- الفيزياء الفلكية وعلم الكونيات</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 8-10 أسابيع</span>
+        <span class="tag tag-level">المستوى: متقدم</span>
+        <span class="tag">المتطلبات: النسبية العامة وميكانيكا الكم</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        هذا المسار يأخذك في أعظم رحلة ممكنة: من قلب النجوم إلى نهاية الكون. ستفهم كيف تولد
+        النجوم من سحب الغاز، كيف تعيش مليارات السنين في توازن دقيق بين الجاذبية والانصهار
+        النووي، وكيف تموت — أحيانًا بهدوء كقزم أبيض، وأحيانًا بانفجار السوبرنوفا الذي يشكّل
+        العناصر الثقيلة التي نصنع منها. ستتعمق في الثقوب السوداء، تلك الأشياء التي تنحني فيها
+        هندسة الزمكان حتى تنكسر القوانين المألوفة. وأخيرًا، ستصل إلى أعظم سؤال: كيف بدأ الكون،
+        وكيف سينتهي؟ كل هذا مرفقًا ببيانات رصدية حديثة من تلسكوبات جيمس ويب وبلانك وLIGO.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#stars-birth" class="active">1. ولادة النجوم</a></li>
+          <li><a href="#stars-life">2. حياة النجوم والاندماج النووي</a></li>
+          <li><a href="#stars-death">3. موت النجوم</a></li>
+          <li><a href="#black-holes">4. الثقوب السوداء</a></li>
+          <li><a href="#expansion">5. توسع الكون</a></li>
+          <li><a href="#dark">6. المادة والطاقة المظلمتان</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="stars-birth">
+          <h2>1. ولادة النجوم</h2>
+          <p>
+            تولد النجوم في سحب عملاقة من الغاز والغبار تسمّى السُدم (Nebulae)، تتكوّن أساسًا من
+            الهيدروجين والهيليوم مع آثار من عناصر أثقل. هذه السحب باردة وكثيفة، وعندما تصل كتلتها
+            إلى حد معين (كتلة جينز)، تبدأ قوى الجاذبية بالتغلب على ضغط الغاز، فينكمش السحاب على
+            نفسه متفرّعًا إلى أجزاء أصغر. كل جزء يواصل الانكماش، وتتحول طاقة الوضع الجاذبية إلى
+            طاقة حرارية، فترتفع درجة حرارته تدريجيًا حتى يبدأ في الإشراق في نطاق الأشعة تحت
+            الحمراء. هذه المرحلة تسمّى "النجم الأولي" (Protostar).
+          </p>
+          <p>
+            يستمر انكماش النجم الأولي حتى تصل درجة حرارة لبّه إلى نحو 10 ملايين كلفن، فيحدث
+            ما يغير مصيره: يبدأ الاندماج النووي للهيدروجين. عند هذه النقطة، تتوازن قوتان متضادتان:
+            الجاذبية التي تحاول انكماش النجم، والضغط الإشعاعي والحراري الناتج عن الاندماج الذي
+            يحاول تمدده. هذا التوازن (Equilibrium) يثبّت النجم لمليارات السنين. الشمس الآن في هذه
+            المرحلة (تسمّى "النسق الأساسي") منذ 4.6 مليار سنة، وستبقى فيها نحو 5 مليارات سنة أخرى.
+            فهم هذا التوازن أساس لفهم كل علم الفلك النجمي.
+          </p>
+        </section>
+
+        <section id="stars-life">
+          <h2>2. حياة النجوم والاندماج النووي</h2>
+          <p>
+            النجم محطة طاقة عملاقة. في لبّ الشمس، يتحوّل الهيدروجين إلى هيليوم عبر سلسلة من
+            التفاعلات النووية تسمّى سلسلة بروتون-بروتون. كل ثانية تحوّل الشمس 600 مليون طن من
+            الهيدروجين إلى 596 مليون طن من الهيليوم، والفرق (4 ملايين طن) يتحوّل إلى طاقة وفق
+            E = mc². هذه الطاقة تأخذ آلاف السنين لتشقّ طريقها من لبّ الشمس إلى سطحها، ثم 8 دقائق
+            لتصلنا كضوء. لولا ميكانيكا الكم والأنفاق الكمي، ما كان يمكن للاندماج أن يحدث في
+            الشمس — لأن طاقة البروتونات الحرارية أقل من حاجز التنافر الكهربائي، والأنفاق يسمح
+            ل少数 منها بالاقتراب بما يكفي للتفاعل.
+          </p>
+          <p>
+            النجوم الأكثر كتلة من الشمس تستهلك وقودها أسرع بكثير، رغم أنها تحتوي على وقود أكثر.
+            هذا التفارق بسبب أن الضغط في لبّها أكبر، فيحدث اندماج أسرع وأكثر كثافة. نجم كتلته 10
+            أضعاف الشمس قد يعيش 20 مليون سنة فقط (مقارنة بـ 10 مليار سنة للشمس). هذا يفسر لماذا
+            النجوم الزرقاء الكبيرة (التي تسمّى عمالقة) نادرة: ببساطة لا تعيش طويلًا. النجوم الأقل
+            كتلة من الشمس تعيش مئات المليارات من السنين، أطول من عمر الكون الحالي. الميزات
+            النهائية للنجم بعد موته تحددها كتلته الأولية بشكل أساسي.
+          </p>
+          <div class="formula">
+            4 ¹H → ⁴He + 2e⁺ + 2ν<sub>e</sub> + طاقة
+            <span class="desc">التفاعل الصافي لسلسلة بروتون-بروتون في لبّ النجوم</span>
+          </div>
+        </section>
+
+        <section id="stars-death">
+          <h2>3. موت النجوم — نهايات درامية</h2>
+          <p>
+            عندما ينفد وقود النجم (الهيدروجين ثم الهيليوم)، يختل التوازن، ويبدأ اللبّ بالانكماش
+            تحت جاذبيته. مصيره يعتمد على كتلته. النجوم بكتلة أقل من 8 كتل شمسية تطرد غلافها
+            الخارجي في طبقة جميلة متوهجة تسمّى "سديم كوكبي" (لا علاقة له بالكواكب)، ويتحول لبّها
+            إلى <strong>قزم أبيض</strong> — كرة بحجم الأرض لكن بكثافة مذهلة (طن لكل سنتيمتر مكعب).
+            القزم الأبيض لا ينهار أكثر بسبب "ضغط انحلال الإلكترونات" (مبدأ استبعاد باولي)، وهو
+            نوع من المقاومة الكمومية.
+          </p>
+          <p>
+            النجوم الأكبر من 8 كتل شمسية تنهي حياتها بانفجار درامي يسمّى "سوبرنوفا" (Supernova).
+            هذا الانفجار يضيء بلمعان مليار ضعف الشمس لأسابيع، ويكون مرئيًا في وضح النهار. أهمية
+            السوبرنوفا مزدوجة: أولًا، هي تصنع العناصر الثقيلة (الكربون، الأكسجين، الحديد، الذهب،
+            اليورانيوم...) وتنثرها في الفضاء، لتصبح مادة لبناء أجيال جديدة من النجوم والكواكب
+            والحياة. نحن، كما قال كارل ساغان، "نُ made من غبار النجوم". ثانيًا، السوبرنوفا تترك
+            خلفها لبًا مكثفًا للغاية: إما <strong>نجم نيوتروني</strong> (كرة من النيوترونات بحجم
+            مدينة لكن بكتلة الشمس) أو <strong>ثقب أسود</strong> إذا كانت الكتلة كبيرة جدًا.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: دورة حياة النجم</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دورة حياة النجم">
+              <!-- nebula -->
+              <g transform="translate(30,120)">
+                <ellipse cx="20" cy="20" rx="22" ry="18" fill="#9b59b6" opacity="0.6"/>
+                <ellipse cx="15" cy="25" rx="15" ry="10" fill="#5e2fd2" opacity="0.7"/>
+                <text x="20" y="55" font-family="Alexandria" font-size="11" fill="#3f1993" text-anchor="middle" font-weight="700">سديم</text>
+              </g>
+              <!-- arrow -->
+              <line x1="80" y1="140" x2="115" y2="140" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <defs>
+                <marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <polygon points="0,0 8,4 0,8" fill="#888"/>
+                </marker>
+              </defs>
+              <!-- protostar -->
+              <g transform="translate(120,120)">
+                <circle cx="20" cy="20" r="18" fill="#ff9d3d" opacity="0.7"/>
+                <text x="20" y="55" font-family="Alexandria" font-size="11" fill="#3f1993" text-anchor="middle" font-weight="700">نجم أولي</text>
+              </g>
+              <!-- arrow -->
+              <line x1="165" y1="140" x2="200" y2="140" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <!-- main sequence -->
+              <g transform="translate(205,120)">
+                <circle cx="20" cy="20" r="20" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+                <text x="20" y="55" font-family="Alexandria" font-size="11" fill="#3f1993" text-anchor="middle" font-weight="700">نسق أساسي</text>
+                <text x="20" y="68" font-family="Alexandria" font-size="9" fill="#44485c" text-anchor="middle">(مثل الشمس)</text>
+              </g>
+              <!-- arrow split -->
+              <line x1="250" y1="140" x2="290" y2="140" stroke="#888" stroke-width="1.5"/>
+              <line x1="290" y1="80" x2="290" y2="200" stroke="#888" stroke-width="1.5"/>
+              <line x1="290" y1="80" x2="325" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <line x1="290" y1="200" x2="325" y2="200" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <text x="275" y="75" font-family="Alexandria" font-size="10" fill="#888">كتلة صغيرة</text>
+              <text x="275" y="195" font-family="Alexandria" font-size="10" fill="#888">كتلة كبيرة</text>
+              <!-- white dwarf path -->
+              <g transform="translate(330,60)">
+                <circle cx="20" cy="20" r="10" fill="#e0e0e0" stroke="#3f1993" stroke-width="2"/>
+                <text x="20" y="50" font-family="Alexandria" font-size="10" fill="#3f1993" text-anchor="middle" font-weight="700">قزم أبيض</text>
+              </g>
+              <line x1="370" y1="80" x2="405" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <g transform="translate(410,70)">
+                <circle cx="15" cy="10" r="6" fill="#aaa"/>
+                <text x="15" y="35" font-family="Alexandria" font-size="10" fill="#3f1993" text-anchor="middle" font-weight="700">قزم أسود</text>
+              </g>
+              <!-- black hole / neutron star path -->
+              <g transform="translate(330,180)">
+                <circle cx="20" cy="20" r="14" fill="#0a0a0f"/>
+                <circle cx="20" cy="20" r="6" fill="#e5484d"/>
+                <text x="20" y="50" font-family="Alexandria" font-size="10" fill="#3f1993" text-anchor="middle" font-weight="700">نجم نيوتروني</text>
+              </g>
+              <line x1="370" y1="200" x2="405" y2="200" stroke="#888" stroke-width="1.5" marker-end="url(#ar4)"/>
+              <g transform="translate(410,180)">
+                <ellipse cx="15" cy="20" rx="20" ry="8" fill="#000" stroke="#3f1993" stroke-width="2"/>
+                <ellipse cx="15" cy="20" rx="14" ry="5" fill="#3f1993" opacity="0.7"/>
+                <text x="15" y="50" font-family="Alexandria" font-size="10" fill="#3f1993" text-anchor="middle" font-weight="700">ثقب أسود</text>
+              </g>
+              <!-- supernova label -->
+              <text x="345" y="140" font-family="Alexandria" font-size="10" fill="#e5484d" font-weight="700" text-anchor="middle">سوبرنوفا</text>
+              <text x="345" y="155" font-family="Alexandria" font-size="9" fill="#888" text-anchor="middle">(انفجار)</text>
+            </svg>
+            <p class="diagram-caption">
+              دورة حياة النجم تعتمد على كتلته. النجوم الخفيفة كالشمس تنتهي كأقزام بيضاء ثم
+              أقزام سوداء. النجوم الثقيلة تنفجر سوبرنوفا وتترك نجمًا نيوترونيًا أو ثقبًا أسود.
+              العناصر الثقيلة في جسمك صُنعت في انفجارات سوبرنوفا سابقة.
+            </p>
+          </div>
+        </section>
+
+        <section id="black-holes">
+          <h2>4. الثقوب السوداء — حدود المعرفة</h2>
+          <p>
+            الثقب الأسود (Black Hole) منطقة في الزمكان انحنت настолько بشدة أن لا شيء، ولا حتى
+            الضوء، يمكنه الإفلات منها. حدودها تسمّى "أفق الحدث" (Event Horizon)، وهي نقطة اللاعودة.
+            ينشأ الثقب الأسود من انهيار جاذبي لنجم ضخم بعد سوبرنوفا، أو من تكدّس المادة في مراكز
+            المجرات (الثقوب السوداء فائقة الضخامة). أكبر ثقب أسود معروف يبلغ نحو 66 مليار كتلة
+            شمسية! يمكن قياس كتلة الثقب الأسود ودورانه وشحنته الكهربائية، لكن أي معلومة أخرى
+            "تضيع" داخل أفق الحدث — ما دفع جون ويلر إلى صياغته الشهيرة: "الثقب الأسود ليس له شعر".
+          </p>
+          <p>
+            في 2014، أعلن ستيفن هوكينغ اكتشافه أن الثقوب السوداء ليست سوداء تمامًا، بل تُصدر
+            إشعاعًا (إشعاع هوكينغ) بسبب تأثيرات كمومية على أفق الحدث. هذا الإشعاع يتسبب في تبخّر
+            الثقب الأسود تدريجيًا على مدى زمني فلكي (أطول بكثير من عمر الكون الحالي). هذه النتيجة
+            تربط بين النسبية العامة وميكانيكا الكم، وهي من المؤشرات على وجود نظرية أعمق (الجاذبية
+            الكمومية) لم يكتشفها البشر بعد. كذلك في 2015، رصد مرصد LIGO موجات الجاذبية الناتجة
+            من اندماج ثقبين أسودين، فاتحًا نافذة جديدة على الكون. وفي 2019، التقط تلسكوب Event
+            Horizon Telescope أول صورة لـ "ظل" ثقب أسود في مركز مجرة M87.
+          </p>
+          <div class="formula">
+            r<sub>s</sub> = 2G·M / c²
+            <span class="desc">نصف قطر شوارزشيلد — أفق الحدث لثقب أسود بكتلة M</span>
+          </div>
+        </section>
+
+        <section id="expansion">
+          <h2>5. توسع الكون</h2>
+          <p>
+            في 1929، اكتشف إدوين هابل أن المجرات تبتعد عن بعضها بسرعات تتناسب مع مسافاتها —
+            الكون يتوسّع! هذه الملاحظة قادت إلى فكرة الانفجار العظيم (Big Bang): إذا رجعنا
+            بالزمن إلى الوراء، فإن الكون كان في نقطة واحدة شديدة الكثافة والحرارة قبل 13.8 مليار
+            سنة، ثم بدأ بالتمدد. الاسم "انفجار عظيم" مضلل بعض الشيء؛ لم يكن هناك "فضاء" ينفجر فيه
+            الكون، بل تمدد الفضاء نفسه. المجرات لا تبتعد في فضاء ثابت، بل الفضاء نفسه يتمدّد
+            بينها، تمامًا كما تتباعد نقاط على بالون يُنفخ.
+          </p>
+          <p>
+            في 1998، فاجأ الفيزيائيون العالم باكتشاف أن التوسع ليس بطيئًا كما كان متوقعًا، بل
+            متسارع! هذا الاكتشاف (الذي نال جائزة نوبل 2011) احتاج إلى افتراض وجود شكل جديد من
+            الطاقة "طاقة مظلمة" تعمل كضغط سالب يدفع الكون للتسارع. الإشعاع الخلفي الكوني (CMB)
+            الذي اكتُشف عام 1965 يقدم أقوى دليل على الانفجار العظيم: هو "صدى" الكون المبكر
+            عندما كان عمره 380 ألف سنة فقط، ومنه استخرج الفيزيائيون خريطة دقيقة لتكوين الكون
+            الأول. مهمة بلانك (2009-2013) قاست درجة حرارة هذا الإشعاع بدقة تصل إلى المليون درجة،
+            مما قيّد نماذج الكونيات بشكل صارم.
+          </p>
+          <div class="formula">
+            v = H₀ · d
+            <span class="desc">قانون هابل: السرعة = ثابت هابل × المسافة</span>
+          </div>
+        </section>
+
+        <section id="dark">
+          <h2>6. المادة والطاقة المظلمتان</h2>
+          <p>
+            اكتشاف مذهل في الكونيات الحديثة: المادة العادية (التي نراها ونتعرف عليها — النجوم
+            والكواكب والغاز) تشكّل فقط نحو 5% من محتوى الكون. الباقي مكون من شيئين غامضين:
+            <strong>المادة المظلمة</strong> (نحو 27%) و<strong>الطاقة المظلمة</strong> (نحو 68%).
+            المادة المظلمة لا تصدر ضوءًا ولا تتأثر بالكهرومغناطيسية، لكنها تمارس جاذبية تحفظ
+            المجرات من التفكك. تاريخيًا، لاحظ فريتز زفيكي (1933) أن المجرات في عنقود كوما تتحرك
+            بسرعات تتطلب كتلة أكبر بكثير مما يرى، ثم أكدت ذلك دراسات دوران المجرات الحلزونية
+            في السبعينيات. رغم عقود من البحث، لم يُكتشف نوع الجسيم الذي تكوّن منه المادة المظلمة
+            بعد، وهي من أكبر الألغاز المفتوحة في الفيزياء.
+          </p>
+          <p>
+            <strong>الطاقة المظلمة</strong> أكثر غموضًا، وهي مسؤولة عن تسارع تمدد الكون (المكتشف
+            عام 1998). قد تكون "الثابت الكوني" الذي أدخله آينشتاين ثم سحبه (ثم اعتبره أكبر خطأ
+            في حياته، لكن تبين أنه قد يكون صحيحًا!). أو قد تكون شيئًا مختلفًا يتغير مع الزمن.
+            نموذج ΛCDM (Lambda-CDM) هو النموذج القياسي للكونيات الحديثة: يقول إن الكون مكوّن
+            من طاقة مظلمة (Λ) ومادة مظلمة باردة (CDM) ومادة عادية، وأن عمره 13.8 مليار سنة.
+            التنبؤات الكمية لهذا النموذج تتفق مع القياسات بدقة مذهلة، لكنه يترك سؤالين مفتوحين:
+            ما هي المادة المظلمة؟ وما هي الطاقة المظلمة؟ لن تُحل هذه الألغاز إلا باكتشافات
+            جديدة في الفيزياء الأساسية، ربما في الجيل القادم من المسرّعات والتلسكوبات.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: تكوين الكون ونهاياته المحتملة</div>
+            <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تكوين الكون ونهاياته">
+              <!-- pie chart for cosmic composition -->
+              <g transform="translate(90,140)">
+                <!-- dark energy 68% -->
+                <path d="M 0 0 L 0 -80 A 80 80 0 1 1 -75.4 25.6 Z" fill="#3f1993" opacity="0.85"/>
+                <!-- dark matter 27% -->
+                <path d="M 0 0 L -75.4 25.6 A 80 80 0 0 1 -25.6 -75.4 Z" fill="#5e2fd2" opacity="0.7"/>
+                <!-- normal matter 5% -->
+                <path d="M 0 0 L -25.6 -75.4 A 80 80 0 0 1 0 -80 Z" fill="#ffd84f"/>
+                <text x="-40" y="-50" font-family="Alexandria" font-size="11" fill="#fff" font-weight="700">طاقة مظلمة</text>
+                <text x="-40" y="-35" font-family="Alexandria" font-size="11" fill="#fff" font-weight="700">68%</text>
+                <text x="-65" y="0" font-family="Alexandria" font-size="10" fill="#fff" font-weight="700">مادة مظلمة</text>
+                <text x="-65" y="15" font-family="Alexandria" font-size="10" fill="#fff" font-weight="700">27%</text>
+                <text x="-15" y="-90" font-family="Alexandria" font-size="10" fill="#0a0a0f" font-weight="700">5%</text>
+              </g>
+              <text x="90" y="245" font-family="Alexandria" font-size="12" fill="#3f1993" text-anchor="middle" font-weight="700">تكوين الكون</text>
+
+              <!-- three end scenarios -->
+              <g transform="translate(220,30)">
+                <text x="0" y="0" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700">نهايات الكون المحتملة:</text>
+              </g>
+              <!-- Big Freeze -->
+              <g transform="translate(230,60)">
+                <circle cx="15" cy="15" r="10" fill="#2f7ed8" opacity="0.6"/>
+                <circle cx="60" cy="20" r="6" fill="#2f7ed8" opacity="0.4"/>
+                <circle cx="100" cy="35" r="4" fill="#2f7ed8" opacity="0.25"/>
+                <circle cx="140" cy="50" r="3" fill="#2f7ed8" opacity="0.15"/>
+                <text x="15" y="50" font-family="Alexandria" font-size="11" fill="#3f1993" font-weight="700">الجمود العظيم</text>
+                <text x="15" y="65" font-family="Alexandria" font-size="10" fill="#44485c">تمدد لا نهائي، نجوم تنطفئ</text>
+              </g>
+              <!-- Big Rip -->
+              <g transform="translate(230,140)">
+                <circle cx="15" cy="15" r="6" fill="#e5484d"/>
+                <line x1="15" y1="15" x2="40" y2="5" stroke="#e5484d" stroke-width="1"/>
+                <line x1="15" y1="15" x2="50" y2="15" stroke="#e5484d" stroke-width="1"/>
+                <line x1="15" y1="15" x2="40" y2="25" stroke="#e5484d" stroke-width="1"/>
+                <line x1="15" y1="15" x2="20" y2="35" stroke="#e5484d" stroke-width="1"/>
+                <line x1="15" y1="15" x2="5" y2="35" stroke="#e5484d" stroke-width="1"/>
+                <text x="15" y="50" font-family="Alexandria" font-size="11" fill="#3f1993" font-weight="700">التمزق العظيم</text>
+                <text x="15" y="65" font-family="Alexandria" font-size="10" fill="#44485c">طاقة مظلمة تطير المجرات</text>
+              </g>
+              <!-- Big Crunch -->
+              <g transform="translate(230,220)">
+                <circle cx="15" cy="15" r="14" fill="#36c55b" opacity="0.8"/>
+                <circle cx="15" cy="15" r="8" fill="#36c55b"/>
+                <text x="15" y="50" font-family="Alexandria" font-size="11" fill="#3f1993" font-weight="700">الانسحاق العظيم</text>
+                <text x="15" y="65" font-family="Alexandria" font-size="10" fill="#44485c">جاذبية تتغلب وتعيد الكون لنقطة</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">
+              الكون يتكوّن من 68% طاقة مظلمة و27% مادة مظلمة و5% مادة عادية فقط. مصيره يعتمد على
+              نسبة المكونات: إذا استمر التمدد المتسارع، نصل إلى "الجمود العظيم". إذا تسارعت
+              الطاقة المظلمة أكثر، يحدث "التمزق العظيم". وإذا كانت الجاذبية كافية، يحدث "الانسحاق
+              العظيم". الأدلة الحالية تميل لسيناريو الجمود.
+            </p>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+          <div class="example">
+            <strong>مثال 1: ثقب أسود بحجم الشمس</strong>
+            <p>احسب نصف قطر أفق الحدث لثقب أسود كتلته تساوي كتلة الشمس (M = 2×10³⁰ kg, G = 6.67×10⁻¹¹, c = 3×10⁸).</p>
+            <p><strong>الحل:</strong> r<sub>s</sub> = 2G·M / c² = 2(6.67×10⁻¹¹)(2×10³⁰) / (9×10¹⁶)
+              = 2.67×10²⁰ / 9×10¹⁶ ≈ <strong>2960 متر</strong> ≈ 3 كيلومتر فقط!</p>
+            <p>ثقب أسود بكتلة الشمس سيكون حجمه كرة بحجم مدينة صغيرة — هذه الكثافة الهائلة هي ما يجعل الثقوب السوداء غريبة.</p>
+          </div>
+          <div class="example">
+            <strong>مثال 2: سرعة مجرة بعيدة</strong>
+            <p>مجرة تبعد 100 مليون فرسخ فلكي. ما سرعة ابتعادها؟ (H₀ ≈ 70 كم/ث/مليون فرسخ فلكي).</p>
+            <p><strong>الحل:</strong> v = H₀ · d = 70 × 100 = <strong>7000 كم/ث</strong> (نحو 2.3% من سرعة الضوء).</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <h3>كتب عربية ومترجمة</h3>
+          <ul>
+            <li><strong>تاريخ موجز للزمن</strong> — ستيفن هوكينغ (ترجمة عربية مشهورة، أفضل مقدمة للكونيات).</li>
+            <li><strong>الكون في قشرة جوز</strong> — ستيفن هوكينغ، تكملة ممتعة لكتاب السابق.</li>
+            <li><strong>الكون (Cosmos)</strong> — كارل ساغان (ترجمة عربية رائعة، يربط العلم بالإنسان).</li>
+            <li><strong>الكونيات الحديثة</strong> — د. رشاد حبيب، كتاب جامعي عربي أصيل.</li>
+            <li><strong>الكون الجميل</strong> — برايان غرين (يغطي الكونيات والنسبية معًا).</li>
+            <li><strong>مقدمة في الفيزياء الفلكية</strong> — Carroll &amp; Ostlie (مرجع جامعي، ترجمات جزئية).</li>
+          </ul>
+          <h3>مصادر فيديو وبيانات حديثة</h3>
+          <ul>
+            <li><a href="https://map.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA WMAP — الإشعاع الخلفي الكوني</a></li>
+            <li><a href="https://www.esa.int/Science_Exploration/Space_Science/Planck" target="_blank" rel="noopener">ESA Planck Mission</a></li>
+            <li><a href="https://astronomy.swin.edu.au/cosmos/" target="_blank" rel="noopener">COSMOS Encyclopedia of Astronomy</a></li>
+            <li><a href="https://www.nasa.gov/mission_pages/webb/main/index.html" target="_blank" rel="noopener">NASA James Webb Space Telescope</a></li>
+            <li><a href="https://www.ligo.caltech.edu/" target="_blank" rel="noopener">LIGO — موجات الجاذبية</a></li>
+            <li><a href="https://eventhorizontelescope.org/" target="_blank" rel="noopener">Event Horizon Telescope — صور الثقوب السوداء</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="modern-relativity.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الحديثة والنسبية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">النسبية العامة أساس فهم الثقوب السوداء والكونيات.</span>
+        </a>        <a href="quantum.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">ميكانيكا الكم</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الكم ضرورية لفهم النجوم النيوترونية والانفجارات النجمية.</span>
+        </a>        <a href="waves-thermo.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الموجات والديناميكا الحرارية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">أطياف النجوم وضياء الإشعاع الحراري تستند لأسس الموجات والحرارة.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#doppler" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة تأثير دوبلر (انزياح أحمر)</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تأثير دوبلر على الضوء هو أساس قياس سرعات النجوم والمجرات.</span>
+            </a>
+            <a href="../quiz.html?quiz=astro" data-quiz="astro" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات الفلك والكونيات</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="quantum.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">→ ميكانيكا الكم</span>
+          </a>
+          <a class="next" href="../resources.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">المكتبة والكتب العربية ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

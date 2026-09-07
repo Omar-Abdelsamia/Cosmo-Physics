@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكهرومغناطيسية والبصريات | CosmoPhysics</title>
+  <meta name="description" content="شرح عربي مفصّل للشحنات والتيار، المجالات الكهربائية والمغناطيسية، معادلات ماكسويل، والتداخل والحيود في الضوء مع رسومات SVG توضيحية.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="الكهرومغناطيسية والبصريات | CosmoPhysics">
+  <meta property="og:description" content="شرح عربي مفصّل للشحنات والتيار، المجالات الكهربائية والمغناطيسية، معادلات ماكسويل، والتداخل والحيود في الضوء مع رسومات SVG توضيحية.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/em-optics.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الكهرومغناطيسية والبصريات | CosmoPhysics">
+  <meta name="twitter:description" content="شرح عربي مفصّل للشحنات والتيار، المجالات الكهربائية والمغناطيسية، معادلات ماكسويل، والتداخل والحيود في الضوء مع رسومات SVG توضيحية.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/em-optics.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a><span class="sep">/</span>
+        <span>الكهرومغناطيسية والبصريات</span>
+      </div>
+      <h1>3- الكهرومغناطيسية والبصريات</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 10-12 أسبوعًا</span>
+        <span class="tag tag-level">المستوى: متوسط</span>
+        <span class="tag">المتطلبات: الميكانيكا والتفاضل</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        الكهرومغناطيسية هي نظرية وحدة القوى الكهربائية والمغناطيسية في إطار واحد، وقد أكملها
+        جيمس كليرك ماكسويل في القرن التاسع عشر بأربع معادلات أنيقة. هذا الإنجاز لم يوحّد ظاهرتين
+        فقط، بل كشف أن الضوء نفسه موجة كهرومغناطيسية، وفتح الباب للفيزياء الحديثة كلها. في هذا
+        الدرس نبني تدريجيًا من الشحنة الكهربائية الثابتة إلى التيار الكهربائي، إلى المجالات
+        المغناطيسية، إلى التذبذب المشترك للمجالين الذي ينتج الموجات الكهرومغناطيسية، ثم نطبّق
+        هذا الفهم على ظواهر بصرية مثل التداخل والحيود والاستقطاب.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#charge" class="active">1. الشحنة والمجال الكهربائي</a></li>
+          <li><a href="#potential">2. الجهد والطاقة الكهربائية</a></li>
+          <li><a href="#current">3. التيار ودوائر كهربائية</a></li>
+          <li><a href="#magnetism">4. المغناطيسية</a></li>
+          <li><a href="#maxwell">5. معادلات ماكسويل</a></li>
+          <li><a href="#optics">6. البصريات: التداخل والحيود</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="charge">
+          <h2>1. الشحنة والمجال الكهربائي</h2>
+          <p>
+            الشحنة الكهربائية (Electric Charge) خاصية جوهرية للمادة، تأتي بقيمتين متضادتين: موجبة
+            وسالبة. الشحنات المتشابهة تتنافر، والمختلفة تتجاذب، بقوة تتناسب طرديًا مع حاصل ضرب
+            الشحنتين وعكسيًا مع مربع المسافة بينهما — هذا هو قانون كولوم، الذي يشبه قانون الجاذبية
+            في صورته الرياضية. وحدة الشحنة هي الكولوم (C)، وشحنة الإلكترون هي أصغر شحنة حرة
+            (e ≈ −1.6 × 10⁻¹⁹ C). كل الشحنات في الكون هي مضاعفات صحيحة من هذه الشحنة الأساسية،
+            وهذا يسمى تكميم الشحنة، وله دلالات عميقة في فيزياء الجسيمات.
+          </p>
+          <p>
+            المجال الكهربائي (Electric Field) هو مفهوم يصف تأثير الشحنة على الفضاء حولها. بدلًا من
+            القول "الشحنة A تؤثر قوة على الشحنة B"، نقول "الشحنة A تخلق مجالًا كهربائيًا في الفضاء،
+            وهذا المجال يؤثر قوة على أي شحنة موجودة فيه". هذا الفصل يبسّط الحسابات بشكل كبير، خاصة
+            عندما يكون عدد الشحنات كبيرًا. المجال الكهربائي كمية متجهة، ويمثّل بخطوط تنبع من الشحنات
+            الموجبة وتنتهي عند الشحنات السالبة. كثافة الخطوط تشير إلى قوة المجال.
+          </p>
+          <div class="formula">
+            F = k · |q₁·q₂| / r² &nbsp;&nbsp;|&nbsp;&nbsp; E = F/q
+            <span class="desc">قانون كولوم | تعريف المجال الكهربائي</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: خطوط المجال الكهربائي لشحنتين متضادتين</div>
+            <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خطوط المجال الكهربائي لشحنتين">
+              <defs>
+                <marker id="arr-em" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <polygon points="0,0 8,4 0,8" fill="#3f1993"/>
+                </marker>
+              </defs>
+              <!-- field lines from + to - -->
+              <path d="M 150 120 Q 220 60, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <path d="M 150 120 Q 220 30, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <path d="M 150 120 Q 220 90, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <path d="M 150 120 Q 220 150, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <path d="M 150 120 Q 220 180, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <path d="M 150 120 Q 220 210, 350 120" stroke="#3f1993" stroke-width="1.5" fill="none" marker-end="url(#arr-em)"/>
+              <!-- direct line -->
+              <line x1="150" y1="120" x2="350" y2="120" stroke="#3f1993" stroke-width="1.5" marker-end="url(#arr-em)"/>
+              <!-- positive charge -->
+              <circle cx="150" cy="120" r="22" fill="#e5484d" stroke="#0a0a0f" stroke-width="2"/>
+              <text x="143" y="128" font-family="Alexandria" font-size="22" fill="#fff" font-weight="700">+</text>
+              <!-- negative charge -->
+              <circle cx="350" cy="120" r="22" fill="#2f7ed8" stroke="#0a0a0f" stroke-width="2"/>
+              <text x="338" y="128" font-family="Alexandria" font-size="28" fill="#fff" font-weight="700">−</text>
+              <!-- labels -->
+              <text x="125" y="170" font-family="Alexandria" font-size="13" fill="#e5484d" font-weight="700">شحنة موجبة</text>
+              <text x="325" y="170" font-family="Alexandria" font-size="13" fill="#2f7ed8" font-weight="700">شحنة سالبة</text>
+            </svg>
+            <p class="diagram-caption">
+              خطوط المجال الكهربائي تنبع من الشحنة الموجبة وتنتهي عند الشحنة السالبة. كثافة الخطوط
+              أعلى بين الشحنتين، مما يدل على أن المجال أقوى هناك. هذا هو نموذج "ثنائي القطب" الكلاسيكي.
+            </p>
+          </div>
+        </section>
+
+        <section id="potential">
+          <h2>2. الجهد والطاقة الكهربائية</h2>
+          <p>
+            الجهد الكهربائي (Electric Potential) هو طاقة الوضع لكل وحدة شحنة في مجال كهربائي.
+            وهو مفهوم مهم لأنه يحوّل كميات متجهة (المجال والقوة) إلى كميات قياسية أبسط في التعامل.
+            الفرق في الجهد بين نقطتين هو ما نسميه "الفولتية" في حياتنا اليومية، وهو ما يقيسه
+            الفولتميتر. الجهد الكهربائي مفهوم أساسي لفهم الدوائر الكهربائية والمحركات والبطاريات،
+            وهو الأساس الذي يقوم عليه توزيع الطاقة الكهربائية في المنازل والمصانع.
+          </p>
+          <p>
+            العلاقة بين المجال والجهد علاقة تفاضلية: المجال هو سالب تدرج الجهد. هذا يعني أن المجال
+            الكهربائي يشير دائمًا من الجهد العالي إلى الجهد المنخفض. خطوط تساوي الجهد (Equipotential
+            lines) عمودية دائمًا على خطوط المجال الكهربائي. فهم هذه العلاقة العميقة بين المفهومين
+            يبسّط حل المسائل المعقدة بشكل كبير، خاصة عند التعامل مع توزيعات الشحنات المستمرة
+            والمكثفات.
+          </p>
+          <div class="formula">
+            V = k · q / r &nbsp;&nbsp;|&nbsp;&nbsp; E = −∇V
+            <span class="desc">جهد شحنة نقطية | المجال = سالب تدرج الجهد</span>
+          </div>
+        </section>
+
+        <section id="current">
+          <h2>3. التيار والدوائر الكهربائية</h2>
+          <p>
+            التيار الكهربائي (Electric Current) هو تدفق الشحنات في موصل، ويُقاس بالأمبير (A).
+            في الدوائر البسيطة، يحكمه قانون أوم: التيار يتناسب طرديًا مع الجهد وعكسيًا مع المقاومة.
+            هذا القانون البسيط يحكم تشغيل كل الأجهزة الكهربائية من المصباح إلى الحاسوب. المقاومة
+            تعتمد على خواص المادة وأبعادها — الموصلات الجيدة (النحاس، الفضة) لها مقاومة منخفضة،
+            بينما العوازل (المطاط، الزجاج) لها مقاومة عالية جدًا.
+          </p>
+          <p>
+            في الدوائر المعقدة، نستخدم قانونَي كيرشوف: قانون العُقد (مجموع التيارات الداخلة =
+            مجموع التيارات الخارجة في كل عقدة) وقانون الحلقة (مجموع الفروق في الجهد حول حلقة
+            مغلقة = صفر). هذان القانونان نتيجة مباشرة لقانوني حفظ الشحنة والطاقة، وهما كافيان
+            لتحليل أي دائرة مهما كانت معقدة. المكثفات والملفات تضيف عناصر تخزين طاقة للدائرة،
+            وتسمح ببناء دوائر تيار متردد لها تطبيقات في الإلكترونيات والاتصالات.
+          </p>
+          <div class="formula">
+            V = I · R &nbsp;&nbsp;|&nbsp;&nbsp; P = V · I
+            <span class="desc">قانون أوم | القدرة الكهربائية</span>
+          </div>
+        </section>
+
+        <section id="magnetism">
+          <h2>4. المغناطيسية</h2>
+          <p>
+            المغناطيسية ظاهرة قديمة عرفها الإنسان منذ آلاف السنين عبر حجر المغناطيس (Magnetite)،
+            لكنها لم تُفهم بشكل علمي إلا في القرن التاسع عشر. المجال المغناطيسي (Magnetic Field)
+            يُنتج بطريقتين: بشحنات متحركة (تيار كهربائي) أو بعزم مغناطيسي جوهري للجسيمات (سبين
+            الإلكترون). على عكس المجال الكهربائي، لا توجد "شحنات مغناطيسية" منفردة (أحادية قطب) —
+            كل مغناطيس له قطبان شمالي وجنوبي لا ينفصلان. إذا قسمت مغناطيسًا إلى نصفين تحصل على
+            مغناطيسين كاملين، وليس قطبًا شماليًا وقطبًا جنوبيًا منفصلين.
+          </p>
+          <p>
+            القوة المغناطيسية على شحنة متحركة تختلف عن القوة الكهربائية في أنها عمودية على كل من
+            سرعة الشحنة والمجال المغناطيسي، وتُحسب بقانون اللورنتس. هذا العمودية يجعل المغناطيسية
+            تعمل كقوة مركزية تحرف مسار الجسيمات المشحونة دون تغيير طاقتها الحركية — وهذا هو المبدأ
+            وراء مسرّعات الجسيمات ومجسات الرنين المغناطيسي وأشعة الكاثود في التلفاز القديم.
+          </p>
+          <div class="formula">
+            F = q · v × B
+            <span class="desc">قوة لورنتس — القوة المغناطيسية على شحنة متحركة</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: المجال المغناطيسي حول سلك يحمل تيارًا</div>
+            <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المجال المغناطيسي حول سلك">
+              <!-- wire (cross-section, current coming out of page) -->
+              <circle cx="250" cy="130" r="14" fill="#0a0a0f" stroke="#3f1993" stroke-width="3"/>
+              <circle cx="250" cy="130" r="4" fill="#fff"/>
+              <!-- magnetic field loops -->
+              <circle cx="250" cy="130" r="40" stroke="#e5484d" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+              <circle cx="250" cy="130" r="70" stroke="#e5484d" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+              <circle cx="250" cy="130" r="100" stroke="#e5484d" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+              <!-- arrows on field lines -->
+              <polygon points="290,130 285,125 285,135" fill="#e5484d"/>
+              <polygon points="320,130 315,125 315,135" fill="#e5484d"/>
+              <polygon points="350,130 345,125 345,135" fill="#e5484d"/>
+              <!-- current direction label -->
+              <text x="240" y="135" font-family="Alexandria" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">I</text>
+              <text x="225" y="165" font-family="Alexandria" font-size="12" fill="#0a0a0f">تيار خارجًا من الصفحة</text>
+              <!-- field label -->
+              <text x="100" y="50" font-family="Alexandria" font-size="14" fill="#e5484d" font-weight="700">خطوط المجال المغناطيسي B</text>
+              <text x="100" y="70" font-family="Alexandria" font-size="12" fill="#44485c">دوائر متحدة المركز حول السلك</text>
+              <!-- right hand rule illustration -->
+              <g transform="translate(380,180)">
+                <text x="0" y="0" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700">قاعدة اليد اليمنى:</text>
+                <text x="0" y="20" font-family="Alexandria" font-size="11" fill="#44485c">إبهامك = اتجاه التيار</text>
+                <text x="0" y="38" font-family="Alexandria" font-size="11" fill="#44485c">أصابعك = اتجاه المجال</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">
+              التيار الكهربائي في سلك يولّد مجالًا مغناطيسيًا على شكل دوائر حول السلك. اتجاه المجال
+              يحدّده بقاعدة اليد اليمنى: إذا أشرت بإبهامك في اتجاه التيار، فإن التفاف أصابعك يعطي
+              اتجاه المجال.
+            </p>
+          </div>
+        </section>
+
+        <section id="maxwell">
+          <h2>5. معادلات ماكسويل — توحيد الكهرباء والمغناطيسية</h2>
+          <p>
+            في عام 1865، نشر ماكسويل أربع معادلات جميلة توحّد الكهرباء والمغناطيسية في نظرية واحدة.
+            هذه المعادلات تصف كيف تولد الشحنات المجال الكهربائي، وكيف تولد التيارات (والتغيرات في
+            المجال الكهربائي) المجال المغناطيسي، وكيف تتغير هذه المجالات في الزمن. من هذه المعادلات
+            الأربع استنتج ماكسويل أن المجالين الكهربائي والمغناطيسي يمكن أن يتذبذبا معًا في أنماط
+            تنتقل كأمواج، وحسب سرعتها المحسوبة وجد أنها تساوي سرعة الضوء! هذه كانت لحظة ميلاد فهم
+            الضوء كموجة كهرومغناطيسية، وفتحت الباب للنسبية الخاصة لآينشتاين بعد أربعين عامًا.
+          </p>
+          <p>
+            المعادلات الأربع هي: (1) قانون غاوس للمجال الكهربائي يربط المجال بالشحنة المصدرية،
+            (2) قانون غاوس للمغناطيسية يقول إن لا توجد أحادية قطب مغناطيسي، (3) قانون فاراداي
+            يقول إن تغير المجال المغناطيسي يولد مجالًا كهربائيًا (الحث الكهرومغناطيسي — قاعدة عمل
+            المولدات والمحولات)، (4) قانون أمبير-ماكسويل يقول إن التيار الكهربائي وتغير المجال
+            الكهربائي يولدان معًا مجالًا مغناطيسيًا. التماثل بين المعادلتين 3 و 4 (كل مجال متغير
+            يولد الآخر) هو ما يسمح بوجود الموجات الكهرومغناطيسية التي تنتشر ذاتيًا في الفراغ.
+          </p>
+          <div class="formula">
+            ∇·E = ρ/ε₀ &nbsp;|&nbsp; ∇·B = 0 &nbsp;|&nbsp; ∇×E = −∂B/∂t &nbsp;|&nbsp; ∇×B = μ₀·J + μ₀ε₀·∂E/∂t
+            <span class="desc">معادلات ماكسويل الأربع بصيغة التفاضل</span>
+          </div>
+        </section>
+
+        <section id="optics">
+          <h2>6. البصريات: التداخل والحيود</h2>
+          <p>
+            بما أن الضوء موجة، فإنه يخضع لظواهر الموجات: التداخل والحيود والاستقطاب. تجربة شقي
+            يونغ (1801) هي التجربة الكلاسيكية التي أثبتت الطبيعة الموجية للضوء، حيث يمر الضوء من
+            شقين قريبين ويتداخل على شاشة بعيدة ليشكل نمطًا من الخطوط المضيئة والمظلمة. هذه الخطوط
+            المضيئة في الأماكن التي تتراكم فيها قمم الموجتين (تداخل بنّاء)، والخطوط المظلمة حيث
+            تلتقي قمة بأخدود (تداخل هدّام). هذه التجربة البسيطة كان لها أثر عميق في تطور الفيزياء،
+            وعادت للظهور بطريقة جديدة في تجربة الإلكترون المزدوج الشق في ميكانيكا الكم.
+          </p>
+          <p>
+            الحيود (Diffraction) هو انحناء الموجة عند مرورها بفتحة أو حول حافة. قدّر قدماء العرب
+            والمسلمين مثل ابن الهيثم ظواهر بصرية كثيرة، لكن الفهم الكمي للحيود جاء مع فرينل في
+            القرن التاسع عشر. الاستقطاب (Polarization) خاصية فريدة للموجات المستعرضة (مثل الضوء،
+            خلافًا للصوت) وثبت أن الضوء مستعرض بدليل استقطابه. النظارات الشمسية المستقطبة
+            والشاشات السائلة والتصوير ثلاثي الأبعاد كلها تطبيقات للاستقطاب.
+          </p>
+          <div class="formula">
+            d · sin(θ) = m · λ
+            <span class="desc">شرط التداخل البنّاء في تجربة شقي يونغ (m = 0, 1, 2, ...)</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 3: تجربة شقي يونغ ونمط التداخل</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تجربة شقي يونغ">
+              <!-- source -->
+              <circle cx="40" cy="140" r="8" fill="#ffd84f" stroke="#3f1993" stroke-width="2"/>
+              <text x="20" y="170" font-family="Alexandria" font-size="11" fill="#0a0a0f">مصدر</text>
+              <!-- light rays to slit -->
+              <line x1="48" y1="140" x2="200" y2="120" stroke="#ffd84f" stroke-width="1.5"/>
+              <line x1="48" y1="140" x2="200" y2="160" stroke="#ffd84f" stroke-width="1.5"/>
+              <!-- barrier with two slits -->
+              <rect x="200" y="60" width="6" height="60" fill="#0a0a0f"/>
+              <rect x="200" y="160" width="6" height="60" fill="#0a0a0f"/>
+              <text x="215" y="80" font-family="Alexandria" font-size="11" fill="#0a0a0f">شق 1</text>
+              <text x="215" y="210" font-family="Alexandria" font-size="11" fill="#0a0a0f">شق 2</text>
+              <!-- interference rays -->
+              <line x1="206" y1="125" x2="450" y2="90" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="206" y1="125" x2="450" y2="130" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="206" y1="125" x2="450" y2="170" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="206" y1="155" x2="450" y2="90" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="206" y1="155" x2="450" y2="130" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <line x1="206" y1="155" x2="450" y2="170" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 2"/>
+              <!-- screen with interference pattern -->
+              <rect x="455" y="50" width="6" height="180" fill="#0a0a0f"/>
+              <rect x="460" y="80" width="5" height="12" fill="#0a0a0f"/>
+              <rect x="460" y="105" width="5" height="22" fill="#0a0a0f"/>
+              <rect x="460" y="135" width="5" height="22" fill="#0a0a0f"/>
+              <rect x="460" y="165" width="5" height="12" fill="#0a0a0f"/>
+              <text x="467" y="60" font-family="Alexandria" font-size="11" fill="#0a0a0f">شاشة</text>
+              <text x="467" y="140" font-family="Alexandria" font-size="10" fill="#3f1993" font-weight="700">نمط</text>
+              <text x="467" y="155" font-family="Alexandria" font-size="10" fill="#3f1993" font-weight="700">التداخل</text>
+              <!-- central bright -->
+              <text x="290" y="40" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700">التداخل بين الموجتين يُنتج خطوطًا مضيئة ومظلمة</text>
+            </svg>
+            <p class="diagram-caption">
+              الضوء يمر من شقين ضيقين، ومن تداخل الموجتين الصادرتين من الشقين تتشكل على الشاشة خطوط
+              مضيئة (تداخل بنّاء) ومظلمة (تداخل هدّام). المواضع تحددها العلاقة: d·sin(θ) = m·λ.
+            </p>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+          <div class="example">
+            <strong>مثال 1: قانون أوم</strong>
+            <p>مصباح مقاومته 200 أوم موصول ببطارية 12 فولت. ما شدة التيار المار فيه؟</p>
+            <p><strong>الحل:</strong> من قانون أوم: I = V / R = 12 / 200 = <strong>0.06 أمبير = 60 مللي أمبير</strong>.</p>
+          </div>
+          <div class="example">
+            <strong>مثال 2: شقي يونغ</strong>
+            <p>ضوء أخضر طول موجي 530 نانومتر يمرّ من شقين تباعد بينهما 0.2 ملم. احسب زاوية الحد الأقصى الأول للتداخل.</p>
+            <p><strong>الحل:</strong> من d·sin(θ) = m·λ مع m = 1:
+              sin(θ) = λ/d = (530 × 10⁻⁹) / (0.2 × 10⁻³) = 2.65 × 10⁻³
+              ⟹ θ ≈ <strong>0.152°</strong> (زاوية صغيرة جدًا، ما يفسر الحاجة لشاشة بعيدة).</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <h3>كتب عربية ومترجمة</h3>
+          <ul>
+            <li><strong>مقدمة في الديناميكا الكهربائية</strong> — David Griffiths (ترجمات عربية متعددة). المرجع الكلاسيكي للمرحلة الجامعية.</li>
+            <li><strong>محاضرات فاينمان — المجلد الثاني</strong> — شرح مفاهيمي عميق للكهرومغناطيسية.</li>
+            <li><strong>الفيزياء للعلماء والمهندسين — مجلد الكهرباء والمغناطيسية</strong> — Serway (نسخة عربية).</li>
+            <li><strong>الكهرباء والمغناطيسية</strong> — د. محمد عبد الفتاح السيد، كتاب جامعي عربي.</li>
+          </ul>
+          <h3>مصادر فيديو ومحاكاة</h3>
+          <ul>
+            <li><a href="https://www.feynmanlectures.caltech.edu/II_toc.html" target="_blank" rel="noopener">Feynman Lectures Vol. II</a></li>
+            <li><a href="https://openstax.org/details/books/university-physics-volume-2" target="_blank" rel="noopener">OpenStax University Physics Vol. 2</a></li>
+            <li><a href="https://www.khanacademy.org/science/physics/light-waves" target="_blank" rel="noopener">Khan Academy: Light and Optics</a></li>
+            <li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=physics&levels=high-school" target="_blank" rel="noopener">PhET Physics — محاكيات بصرية وكهربائية</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="waves-thermo.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الموجات والديناميكا الحرارية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">أساس الموجات ضروري لفهم التداخل والحيود الضوئي.</span>
+        </a>        <a href="modern-relativity.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الحديثة والنسبية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">معادلات ماكسويل هي التي قادت آينشتاين للنسبية الخاصة.</span>
+        </a>        <a href="quantum.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">ميكانيكا الكم</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">التأثير الكهروضوئي كان بوابة عالم الكم.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#interference" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة التداخل الموجي (البصريات)</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تجربة شقي يونغ مبسّطة عبر محاكاة التداخل الموجي.</span>
+            </a>
+            <a href="../quiz.html?quiz=em" data-quiz="em" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات الكهرومغناطيسية</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="waves-thermo.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">→ الموجات والحرارة</span>
+          </a>
+          <a class="next" href="modern-relativity.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">الفيزياء الحديثة والنسبية ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

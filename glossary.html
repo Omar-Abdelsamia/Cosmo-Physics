@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معجم مصطلحات الفيزياء | CosmoPhysics</title>
+  <meta name="description" content="معجم عربي-إنجليزي شامل لمصطلحات الفيزياء: الميكانيكا، الموجات، الكهرباء، الكم، الكونيات. مع تعريفات دقيقة وشرح مختصر.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="معجم مصطلحات الفيزياء | CosmoPhysics">
+  <meta property="og:description" content="معجم عربي-إنجليزي شامل لمصطلحات الفيزياء: الميكانيكا، الموجات، الكهرباء، الكم، الكونيات. مع تعريفات دقيقة وشرح مختصر.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/glossary.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="معجم مصطلحات الفيزياء | CosmoPhysics">
+  <meta name="twitter:description" content="معجم عربي-إنجليزي شامل لمصطلحات الفيزياء: الميكانيكا، الموجات، الكهرباء، الكم، الكونيات. مع تعريفات دقيقة وشرح مختصر.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/glossary.html">
+  <link rel="apple-touch-icon" href="CP.PNG">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="sitemap.html">الفهرس</a>
+        <a href="simulations.html">المحاكاة</a>
+        <a href="glossary.html" class="active">المعجم</a>
+        <a href="quiz.html">الاختبارات</a>
+        <a href="resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="index.html#tracks">ابدأ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a><span class="sep">/</span>
+        <span>معجم مصطلحات الفيزياء</span>
+      </div>
+      <h1>معجم مصطلحات الفيزياء</h1>
+      <div class="lesson-meta">
+        <span class="tag">+80 مصطلح</span>
+        <span class="tag tag-level">عربي-إنجليزي</span>
+        <span class="tag tag-duration">قابل للبحث</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        معجم شامل لمصطلحات الفيزياء الأساسية والمتقدمة، مرتبًا في ست فئات حسب الفرع الفيزيائي.
+        كل مصطلح مذكور بالعربية والإنجليزية مع تعريف دقيق ومختصر. استخدم شريط البحث أو أزرار
+        التصفية للوصول السريع. هذا المعجم يساعدك على متابعة الدروس دون أن تتوقف عند مصطلح غير
+        مألوف، ويوحّد الترجمة العربية للمصطلحات الإنجليزية عبر المنصة.
+      </p>
+    </div>
+
+    <div class="glossary-search">
+      <input type="text" id="gloss-search" placeholder="ابحث عن مصطلح بالعربية أو الإنجليزية..." aria-label="البحث في المعجم">
+    </div>
+
+    <div class="glossary-filter" id="gloss-filter">
+      <button class="active" data-cat="all">الكل</button>
+      <button data-cat="mechanics">الميكانيكا</button>
+      <button data-cat="waves">الموجات والحرارة</button>
+      <button data-cat="em">الكهرومغناطيسية</button>
+      <button data-cat="modern">الفيزياء الحديثة</button>
+      <button data-cat="quantum">ميكانيكا الكم</button>
+      <button data-cat="astro">الفلك والكونيات</button>
+    </div>
+
+    <div class="glossary-grid" id="gloss-grid">
+      <!-- Will be populated by JavaScript -->
+    </div>
+
+    <div id="gloss-no-results" style="text-align:center; padding:2rem; color:var(--muted); display:none;">
+      <p style="font-size:1.1rem;">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو تصفح فئة مختلفة.</p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="lessons/mechanics.html">الميكانيكا</a></li>
+            <li><a href="lessons/waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="lessons/em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="lessons/modern-relativity.html">النسبية</a></li>
+            <li><a href="lessons/quantum.html">الكم</a></li>
+            <li><a href="lessons/astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="sitemap.html">فهرس المسارات</a></li>
+            <li><a href="simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="glossary.html">معجم المصطلحات</a></li>
+            <li><a href="quiz.html">الاختبارات</a></li>
+            <li><a href="resources.html">المكتبة والكتب</a></li>
+            <li><a href="about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="script.js"></script>
+  <script>
+    // ============================================================
+    // Glossary Data and Renderer
+    // ============================================================
+    const glossaryData = [
+      // Mechanics
+      { ar: "السرعة", en: "Velocity", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "كمية متجهة تعبر عن معدل تغير الموقع بالنسبة للزمن، وتشمل المقدار والاتجاه. وحدتها م/ث." },
+      { ar: "التسارع", en: "Acceleration", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "معدل تغير السرعة المتجهة بالنسبة للزمن. التسارع الموجب يعني زيادة السرعة، والسالب يعني نقصانها." },
+      { ar: "القوة", en: "Force", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "كل تأثير يمكن أن يغير حالة حركة الجسم. وحدتها النيوتن (N)، حيث 1 N = 1 kg·m/s²." },
+      { ar: "الكتلة", en: "Mass", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "مقياس لكمية المادة في الجسم ومقاومته للتسارع (القصور الذاتي). وحدتها الكيلوغرام (kg)." },
+      { ar: "الزخم", en: "Momentum", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "كمية متجهة تساوي حاصل ضرب الكتلة في السرعة. محفوظ في النظم المغلقة، أساس تحليل التصادمات." },
+      { ar: "الشغل", en: "Work", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "انتقال الطاقة بواسطة قوة على مسافة. W = F·d·cos(θ). وحدته الجول (J)." },
+      { ar: "الطاقة الحركية", en: "Kinetic Energy", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "الطاقة المرتبطة بحركة الجسم. KE = ½·m·v². تتحول إلى طاقة أخرى عند توقف الجسم." },
+      { ar: "طاقة الوضع", en: "Potential Energy", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "الطاقة المخزنة بسبب موقع الجسم في مجال قوى. الجاذبية: PE = m·g·h." },
+      { ar: "القصور الذاتي", en: "Inertia", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "ميل الجسم لمقاومة التغير في حالة حركته. يزداد بزيادة الكتلة، أساس قانون نيوتن الأول." },
+      { ar: "الاحتكاك", en: "Friction", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "قوة تعارض الحركة النسبية بين سطحين متلامسين. أنواعه: سكوني، حركي، تدحرجي." },
+      { ar: "العزم", en: "Torque", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "المقابل الدوراني للقوة، يساوي القوة × الذراع العمودي. يسبب التسارع الزاوي." },
+      { ar: "الزخم الزاوي", en: "Angular Momentum", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "L = I·ω. محفوظ في غياب العزم الخارجي، يفسر تسارع المتزلج عند تقريب ذراعيه." },
+      { ar: "قانون نيوتن الثاني", en: "Newton's Second Law", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "F = m·a. القوة = الكتلة × التسارع. القانون الأساسي للديناميكا." },
+      { ar: "البندول البسيط", en: "Simple Pendulum", cat: "mechanics", cat_label: "الميكانيكا",
+        def: "كتلة معلقة بخيط. دور الاهتزاز: T = 2π√(L/g)، لا يعتمد على الكتلة للزوايا الصغيرة." },
+
+      // Waves & Thermo
+      { ar: "الموجة", en: "Wave", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "اضطراب ينتقل حاملاً الطاقة دون نقل المادة. أنواع: مستعرضة وطولية." },
+      { ar: "الطول الموجي", en: "Wavelength", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "المسافة بين قمتين متتاليتين في الموجة. رمزه λ (لامدا). وحدته المتر." },
+      { ar: "التردد", en: "Frequency", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "عدد الاهتزازات في الثانية. رمزه f، وحدته الهرتز (Hz). عكس الزمن الدوري." },
+      { ar: "السعة", en: "Amplitude", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "أقصى إزاحة عن وضع الاتزان. تحدد طاقة الموجة — كلما زادت السعة زادت الطاقة." },
+      { ar: "تأثير دوبلر", en: "Doppler Effect", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "تغير التردد المسموع بسبب حركة المصدر أو المراقب. أساس قياس سرعات النجوم." },
+      { ar: "التداخل", en: "Interference", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "تراكب موجتين. بنّاء: تضاعف السعة. هدّام: إلغاء كل منهما للأخرى." },
+      { ar: "الحيود", en: "Diffraction", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "انحناء الموجة عند مرورها بفتحة أو حول حافة. دليل على الطبيعة الموجية." },
+      { ar: "الحرارة", en: "Heat", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "طاقة تنتقل من جسم ساخن إلى أبرد بسبب الفرق في درجة الحرارة. ثلاث طرق نقل: توصيل، حمل، إشعاع." },
+      { ar: "درجة الحرارة", en: "Temperature", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "مقياس لمتوسط الطاقة الحركية للجزيئات. مقاييس: مئوية، فهرنهايت، كلفن." },
+      { ar: "الإنتروبيا", en: "Entropy", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "مقياس للفوضى أو عدد الحالات المجهريّة. لا تنقص في نظام معزول — القانون الثاني." },
+      { ar: "القانون الأول للديناميكا الحرارية", en: "First Law of Thermodynamics", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "ΔU = Q − W. حفظ الطاقة: تغير الطاقة الداخلية = حرارة − شغل." },
+      { ar: "القانون الثاني للديناميكا الحرارية", en: "Second Law of Thermodynamics", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "إجمالي إنتروبيا نظام معزول لا يقل أبدًا. يحدد اتجاه العمليات الطبيعية." },
+      { ar: "دورة كارنو", en: "Carnot Cycle", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "دورة حرارية مثالية بأقصى كفاءة: η = 1 − Tc/Th. لا يمكن تجاوزها بأي محرك حقيقي." },
+      { ar: "الصفر المطلق", en: "Absolute Zero", cat: "waves", cat_label: "الموجات والحرارة",
+        def: "0 كلفن = −273.15°م. درجة تتوقف عندها كل الحركة الحرارية (نظريًا، غير قابل للوصول)." },
+
+      // Electromagnetism
+      { ar: "الشحنة الكهربائية", en: "Electric Charge", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "خاصة جوهرية للمateria، موجبة أو سالبة. وحدتها الكولوم (C). شحنة الإلكترون = −1.6×10⁻¹⁹ C." },
+      { ar: "المجال الكهربائي", en: "Electric Field", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "القوة لكل وحدة شحنة في نقطة من الفضاء. E = F/q. كمية متجهة، وحدتها N/C أو V/m." },
+      { ar: "الجهد الكهربائي", en: "Electric Potential", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "طاقة الوضع لكل وحدة شحنة. V = k·q/r. وحدته الفولت (V). الفرق = الجهد المقاس." },
+      { ar: "التيار الكهربائي", en: "Electric Current", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "تدفق الشحنات في موصل. I = Q/t. وحدته الأمبير (A). يحكمه قانون أوم: V = I·R." },
+      { ar: "المقاومة", en: "Resistance", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "معارضة الموصل لتدفق التيار. R = V/I. وحدتها الأوم (Ω). تعتمد على المادة والأبعاد." },
+      { ar: "المجال المغناطيسي", en: "Magnetic Field", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "منطقة في الفضاء تؤثر قوة على الشحنات المتحركة. رمزه B، وحدته تسلا (T)." },
+      { ar: "قانون فاراداي", en: "Faraday's Law", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "تغير المجال المغناطيسي يولد مجالًا كهربائيًا. EMF = −dΦ/dt. أساس عمل المولدات." },
+      { ar: "معادلات ماكسويل", en: "Maxwell's Equations", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "أربع معادلات توحد الكهرباء والمغناطيسية والضوء. تنبأت بأن الضوء موجة كهرومغناطيسية." },
+      { ar: "قوة لورنتس", en: "Lorentz Force", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "F = q·v×B. القوة على شحنة متحركة في مجال مغناطيسي. عمودية على السرعة والمجال." },
+      { ar: "الحيود", en: "Diffraction (Optics)", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "انحناء الضوء عند مروره بفتحة. تجربة شقي يونغ أثبتت الطبيعة الموجية للضوء." },
+      { ar: "الاستقطاب", en: "Polarization", cat: "em", cat_label: "الكهرومغناطيسية",
+        def: "اصطفاف اهتزاز المجال الكهربائي للضوء في اتجاه معين. خاصية للموجات المستعرضة فقط." },
+
+      // Modern Physics
+      { ar: "النسبية الخاصة", en: "Special Relativity", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "نظرية آينشتاين 1905: قوانين الفيزياء واحدة في كل المراجع القصورية، وسرعة الضوء ثابتة." },
+      { ar: "تمدد الزمن", en: "Time Dilation", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "الساعات المتحركة تابط أبطأ من الساكنة. Δt' = γ·Δt. تأكد تجريبيًا بالجسيمات والساعات الذرية." },
+      { ar: "تكافؤ الكتلة والطاقة", en: "Mass-Energy Equivalence", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "E = mc². الكتلة والطاقة وجهان لعملة واحدة. أساس الطاقة النووية والإشعاع النجمي." },
+      { ar: "النسبية العامة", en: "General Relativity", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "نظرية آينشتاين 1915: الجاذبية انحناء في الزمكان بسبب المادة والطاقة. تنبأت بالثقوب السوداء." },
+      { ar: "الزمكان", en: "Spacetime", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "الدمج الرياضي للأبعاد الثلاثة المكانية والبعد الزمني في كيان رباعي الأبعاد واحد." },
+      { ar: "الجيوديسيك", en: "Geodesic", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "أقصر مسار بين نقطتين في زمكان منحنٍ. الأجسام تتبعه تحت تأثير الجاذبية فقط." },
+      { ar: "أفق الحدث", en: "Event Horizon", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "حدود الثقب الأسود، نقطة اللاعودة. لا شيء، ولا حتى الضوء، يمكنه الإفلات منها." },
+      { ar: "التأثير الكهروضوئي", en: "Photoelectric Effect", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "انطلاق إلكترونات من معدن عند سقوط ضوء عليه. فسره آينشتاين بإدخال فكرة الفوتون." },
+      { ar: "الفوتون", en: "Photon", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "كم ضوء، جسيم بدون كتلة سكونية يحمل طاقة E = h·f. أساس الطبيعة الكمية للضوء." },
+      { ar: "ثابت بلانك", en: "Planck's Constant", cat: "modern", cat_label: "الفيزياء الحديثة",
+        def: "h ≈ 6.626×10⁻³⁴ J·s. ثابت أساسي في الكم. يحدد مقياس التأثيرات الكمومية." },
+
+      // Quantum
+      { ar: "دالة الموجة", en: "Wave Function", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "ψ (psi). دالة رياضية تصف حالة جسيم كمي. |ψ|² يعطي كثافة احتمال وجود الجسيم." },
+      { ar: "مبدأ عدم اليقين", en: "Uncertainty Principle", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "هايزنبرغ: Δx·Δp ≥ ℏ/2. لا يمكن معرفة الموقع والزخم بدقة في آن واحد — خاصية جوهرية." },
+      { ar: "معادلة شرودنغر", en: "Schrödinger Equation", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "iℏ ∂ψ/∂t = Ĥψ. معادلة الفيزياء الكمومية، تصف تطور دالة الموجة في الزمن." },
+      { ar: "التشابك الكمي", en: "Quantum Entanglement", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "ارتباط جسيمين بحالة كمومية واحدة، بصرف النظر عن المسافة. آينشتاين سماه 'الفعل الشبحي'." },
+      { ar: "الأنفاق الكمي", en: "Quantum Tunneling", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "اختراق جسيم لحاجز طاقة أعلى من طاقته، بسبب طبيعته الموجية. أساس عمل الشمس والإلكترونيات النانوية." },
+      { ar: "مبدأ استبعاد باولي", en: "Pauli Exclusion Principle", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "لا يمكن لإلكترونين في الذرة نفسها أن يكون لهما الأعداد الكمية الأربعة نفسها. يفسر الجدول الدوري." },
+      { ar: "الطبيعة المزدوجة", en: "Wave-Particle Duality", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "كل جسيم (ضوء أو مادة) له طبيعتان: موجة وجسيم. λ = h/p (علاقة دي برولي)." },
+      { ar: "الانهيار الموجي", en: "Wave Function Collapse", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "عند القياس، تختار دالة الموجة حالة محددة من بين الاحتمالات. جدل تفسيري مستمر." },
+      { ar: "النموذج القياسي", en: "Standard Model", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "نظرية جسيمات فيزيائية تصف الكواركات والليبتونات والبوزونات. أنجح نظرية في تاريخ العلم." },
+      { ar: "السپين", en: "Spin", cat: "quantum", cat_label: "ميكانيكا الكم",
+        def: "عزم زاوي جوهري للجسيمات، ليس له مقابل كلاسيكي. الإلكترون له سپين ½." },
+
+      // Astrophysics
+      { ar: "الانفجار العظيم", en: "Big Bang", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "نظرية نشأة الكون قبل 13.8 مليار سنة من نقطة شديدة الكثافة والحرارة، ثم تمدد مستمر." },
+      { ar: "الثقب الأسود", en: "Black Hole", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "منطقة انحنى الزمكان فيها لدرجة لا شيء يفلت منها. ينشأ من انهيار نجم ضخم أو تكدّس مادة." },
+      { ar: "السوبرنوفا", en: "Supernova", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "انفجار نجم ضخم في نهاية حياته. يصنع العناصر الثقيلة وينثرها في الفضاء." },
+      { ar: "النجم النيوتروني", en: "Neutron Star", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "لب نجم منهار بعد سوبرنوفا، كرة من النيوترونات بحجم مدينة وكتلة الشمس. كثافة فائقة." },
+      { ar: "المادة المظلمة", en: "Dark Matter", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "مادة لا تُرى ولا تتأثر بالكهرومغناطيسية لكنها تمارس جاذبية. تشكل 27% من الكون. غامضة." },
+      { ar: "الطاقة المظلمة", en: "Dark Energy", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "طاقة غامضة (68% من الكون) تدفع الكون للتسارع في تمدده. ربما ثابت كوني." },
+      { ar: "الإشعاع الخلفي الكوني", en: "Cosmic Microwave Background", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "صدى الانفجار العظيم، إشعاع من 380 ألف سنة بعد الولادة. أهم دليل على نظرية Big Bang." },
+      { ar: "قانون هابل", en: "Hubble's Law", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "v = H₀·d. سرعة ابتعاد المجرة تتناسب مع بعدها. دليل على تمدد الكون." },
+      { ar: "الانزياح الأحمر", en: "Redshift", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "زيادة الطول الموجي لضوء الأجسام المبتعدة. تطبيق لتأثير دوبلر على الضوء الكوني." },
+      { ar: "موجات الجاذبية", en: "Gravitational Waves", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "تموجات في الزمكان تنبأ بها آينشتاين واكتُشفت 2015. تنشأ من أحداث عنيفة كاندماج ثقوب سوداء." },
+      { ar: "إشعاع هوكينغ", en: "Hawking Radiation", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "إشعاع حراري يصدر من الثقوب السوداء بسبب تأثيرات كمومية. يؤدي لتبخرها تدريجيًا." },
+      { ar: "نموذج ΛCDM", en: "Lambda-CDM Model", cat: "astro", cat_label: "الفلك والكونيات",
+        def: "النموذج القياسي للكونيات: طاقة مظلمة (Λ) + مادة مظلمة باردة (CDM) + مادة عادية." }
+    ];
+
+    const grid = document.getElementById("gloss-grid");
+    const searchInput = document.getElementById("gloss-search");
+    const filterBtns = document.querySelectorAll("#gloss-filter button");
+    const noResults = document.getElementById("gloss-no-results");
+    let currentFilter = "all";
+    let currentSearch = "";
+
+    function renderGlossary() {
+      grid.innerHTML = "";
+      const filtered = glossaryData.filter(function (item) {
+        const matchCat = currentFilter === "all" || item.cat === currentFilter;
+        const q = currentSearch.trim().toLowerCase();
+        const matchSearch = !q ||
+          item.ar.toLowerCase().includes(q) ||
+          item.en.toLowerCase().includes(q) ||
+          item.def.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        noResults.style.display = "block";
+      } else {
+        noResults.style.display = "none";
+        filtered.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "glossary-item";
+          card.innerHTML =
+            '<p class="term">' + item.ar + '</p>' +
+            '<p class="term-en">' + item.en + '</p>' +
+            '<p class="def">' + item.def + '</p>' +
+            '<span class="cat">' + item.cat_label + '</span>';
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    searchInput.addEventListener("input", function (e) {
+      currentSearch = e.target.value;
+      renderGlossary();
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-cat");
+        renderGlossary();
+      });
+    });
+
+    // Initial render — check localStorage for pre-selected filter
+    const preFilter = localStorage.getItem("gloss-filter");
+    if (preFilter && preFilter !== "all") {
+      filterBtns.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-cat") === preFilter);
+      });
+      currentFilter = preFilter;
+      localStorage.removeItem("gloss-filter"); // one-time use
+    }
+    renderGlossary();
+  </script>
+</body>
+</html>

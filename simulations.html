@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحاكاة التفاعلية | CosmoPhysics</title>
+  <meta name="description" content="محاكاة فيزيائية تفاعلية بالعربية: بندول بسيط، حركة مقذوفة، تداخل موجي، تأثير دوبلر، وبئر كمومي. جرّب الفيزياء بيدك.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="المحاكاة التفاعلية | CosmoPhysics">
+  <meta property="og:description" content="محاكاة فيزيائية تفاعلية بالعربية: بندول بسيط، حركة مقذوفة، تداخل موجي، تأثير دوبلر، وبئر كمومي. جرّب الفيزياء بيدك.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/simulations.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="المحاكاة التفاعلية | CosmoPhysics">
+  <meta name="twitter:description" content="محاكاة فيزيائية تفاعلية بالعربية: بندول بسيط، حركة مقذوفة، تداخل موجي، تأثير دوبلر، وبئر كمومي. جرّب الفيزياء بيدك.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/simulations.html">
+  <link rel="apple-touch-icon" href="CP.PNG">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="sitemap.html">الفهرس</a>
+        <a href="simulations.html" class="active">المحاكاة</a>
+        <a href="glossary.html">المعجم</a>
+        <a href="quiz.html">الاختبارات</a>
+        <a href="resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="index.html#tracks">ابدأ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a><span class="sep">/</span>
+        <span>المحاكاة التفاعلية</span>
+      </div>
+      <h1>المحاكاة التفاعلية</h1>
+      <div class="lesson-meta">
+        <span class="tag">5 محاكيات حية</span>
+        <span class="tag tag-level">تفاعلي 100%</span>
+        <span class="tag tag-duration">يعمل في المتصفح</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        الفيزياء لا تُفهم بالقراءة وحدها، بل بالتجربة. هذه المحاكيات التفاعلية تتيح لك تغيير
+        المتغيرات ورؤية النتائج لحظيًا. اضبط الطول، الزاوية، السرعة، التردد، أو الطاقة، وراقب
+        كيف يستجيب النظام الفيزيائي. كل محاكاة مصحوبة بشرح مفاهيمي يربط ما تراه بالمعادلات
+        التي تعلّمتها في الدروس.
+      </p>
+    </div>
+
+    <div class="panel" style="margin-bottom: 1.5rem; padding: 1rem 1.2rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-right: 4px solid var(--brand);">
+      <p style="margin:0; line-height:1.85; font-size: 0.92rem;">
+        💡 <strong>الدروس المرتبطة:</strong> كل محاكاة تكمل درسًا نظريًا. اقرأ الشرح أولًا ثم جرّب المحاكاة:
+        <a href="lessons/mechanics.html" style="color:var(--brand); font-weight:600;">الميكانيكا</a> (للبندول والمقذوفات) ·
+        <a href="lessons/waves-thermo.html" style="color:var(--brand); font-weight:600;">الموجات</a> (للتداخل ودوبلر) ·
+        <a href="lessons/quantum.html" style="color:var(--brand); font-weight:600;">الكم</a> (للبئر الكمومي)
+      </p>
+    </div>
+
+    <!-- ===== محاكاة 1: البندول البسيط ===== -->
+    <section class="sim-section" id="pendulum">
+      <h2 class="section-title">1. البندول البسيط</h2>
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>البندول البسيط (Simple Pendulum)</h3>
+          <span class="sim-tag">الميكانيكا</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-canvas-wrap">
+            <canvas id="pendulum-canvas" width="600" height="400"></canvas>
+          </div>
+          <div class="sim-controls">
+            <h4>أدوات التحكم</h4>
+            <div class="sim-control-group">
+              <label>الطول (m) <span id="pend-len-val">2.0</span></label>
+              <input type="range" id="pend-len" min="0.5" max="4" step="0.1" value="2">
+            </div>
+            <div class="sim-control-group">
+              <label>الزاوية الابتدائية (°) <span id="pend-ang-val">45</span></label>
+              <input type="range" id="pend-ang" min="5" max="80" step="1" value="45">
+            </div>
+            <div class="sim-control-group">
+              <label>الكتلة (kg) <span id="pend-mass-val">1.0</span></label>
+              <input type="range" id="pend-mass" min="0.1" max="5" step="0.1" value="1">
+            </div>
+            <div class="sim-control-group">
+              <label>الجاذبية (m/s²) <span id="pend-g-val">9.8</span></label>
+              <input type="range" id="pend-g" min="1.6" max="24.8" step="0.1" value="9.8">
+            </div>
+            <div class="sim-btn-group">
+              <button class="sim-btn" id="pend-start">تشغيل</button>
+              <button class="sim-btn secondary" id="pend-reset">إعادة ضبط</button>
+            </div>
+            <div class="sim-readout">
+              <div>الدور周期 T = <span id="pend-T">2.84</span> s</div>
+              <div>التردد f = <span id="pend-f">0.35</span> Hz</div>
+              <div>الزاوية الحالية θ = <span id="pend-cur">45.0</span>°</div>
+            </div>
+          </div>
+        </div>
+        <p class="sim-description">
+          البندول البسيط كتلة معلقة بخيط. دور الاهتزاز يعطى بالعلاقة T = 2π√(L/g) للزوايا الصغيرة،
+          ولا يعتمد على الكتلة. جرّب تغيير الطول والجاذبية وراقب كيف يتغير الدور. على القمر (g=1.6)
+          يكون الدور أبطأ بكثير من الأرض، وعلى المشتري (g=24.8) أسرع بكثير.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== محاكاة 2: الحركة المقذوفة ===== -->
+    <section class="sim-section" id="projectile">
+      <h2 class="section-title">2. الحركة المقذوفة</h2>
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>الحركة المقذوفة (Projectile Motion)</h3>
+          <span class="sim-tag">الميكانيكا</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-canvas-wrap">
+            <canvas id="proj-canvas" width="600" height="400"></canvas>
+          </div>
+          <div class="sim-controls">
+            <h4>أدوات التحكم</h4>
+            <div class="sim-control-group">
+              <label>السرعة الابتدائية (m/s) <span id="proj-v-val">30</span></label>
+              <input type="range" id="proj-v" min="10" max="80" step="1" value="30">
+            </div>
+            <div class="sim-control-group">
+              <label>زاوية الإطلاق (°) <span id="proj-ang-val">45</span></label>
+              <input type="range" id="proj-ang" min="5" max="85" step="1" value="45">
+            </div>
+            <div class="sim-control-group">
+              <label>الجاذبية (m/s²) <span id="proj-g-val">9.8</span></label>
+              <input type="range" id="proj-g" min="1.6" max="24.8" step="0.1" value="9.8">
+            </div>
+            <div class="sim-btn-group">
+              <button class="sim-btn" id="proj-fire">إطلاق</button>
+              <button class="sim-btn secondary" id="proj-clear">مسح</button>
+            </div>
+            <div class="sim-readout">
+              <div>أقصى ارتفاع H = <span id="proj-H">22.96</span> m</div>
+              <div>أقصى مدى R = <span id="proj-R">91.84</span> m</div>
+              <div>زمن الطيران t = <span id="proj-t">4.33</span> s</div>
+            </div>
+          </div>
+        </div>
+        <p class="sim-description">
+          الحركة المقذوفة تركيب من حركتين: أفقية بسرعة ثابتة ورأسية بتسارع الجاذبية. زاوية 45°
+          تعطي أقصى مدى في غياب مقاومة الهواء. جرّب زوايا مختلفة ولاحظ أن الزوايا المتممة (مثل
+          30° و60°) تعطي المدى نفسه. على القمر، تطير المقذوفات أبعد بكثير بسبب الجاذبية الضعيفة.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== محاكاة 3: التداخل الموجي ===== -->
+    <section class="sim-section" id="interference">
+      <h2 class="section-title">3. التداخل الموجي</h2>
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>تداخل موجتين (Wave Interference)</h3>
+          <span class="sim-tag">الموجات</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-canvas-wrap">
+            <canvas id="wave-canvas" width="600" height="400"></canvas>
+          </div>
+          <div class="sim-controls">
+            <h4>أدوات التحكم</h4>
+            <div class="sim-control-group">
+              <label>تردد الموجة 1 (Hz) <span id="wave-f1-val">2.0</span></label>
+              <input type="range" id="wave-f1" min="0.5" max="5" step="0.1" value="2">
+            </div>
+            <div class="sim-control-group">
+              <label>تردد الموجة 2 (Hz) <span id="wave-f2-val">2.0</span></label>
+              <input type="range" id="wave-f2" min="0.5" max="5" step="0.1" value="2">
+            </div>
+            <div class="sim-control-group">
+              <label>فرق الطور (rad) <span id="wave-phase-val">0.0</span></label>
+              <input type="range" id="wave-phase" min="0" max="6.28" step="0.1" value="0">
+            </div>
+            <div class="sim-control-group">
+              <label>السعة <span id="wave-amp-val">1.0</span></label>
+              <input type="range" id="wave-amp" min="0.3" max="1.5" step="0.1" value="1">
+            </div>
+            <div class="sim-readout">
+              <div>النوع: <span id="wave-type">تداخل بنّاء</span></div>
+              <div>السعة الناتجة: <span id="wave-result">2.00</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="sim-description">
+          عندما تلتقي موجتان، تتداخل نتائجهما. إذا كانتا في الطور نفسه (فرق الطور = 0) يحصل
+          تداخل بنّاء وتضاعف السعة. إذا كانتا في طور معاكس (فرق الطور = π) يحصل تداخل هدّام
+          وتلغي كل منهما الأخرى. اجعل الترددين مختلفين قليلاً لرؤية ظاهرة "النبضات" (Beats).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== محاكاة 4: تأثير دوبلر ===== -->
+    <section class="sim-section" id="doppler">
+      <h2 class="section-title">4. تأثير دوبلر</h2>
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>تأثير دوبلر (Doppler Effect)</h3>
+          <span class="sim-tag">الموجات</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-canvas-wrap">
+            <canvas id="doppler-canvas" width="600" height="400"></canvas>
+          </div>
+          <div class="sim-controls">
+            <h4>أدوات التحكم</h4>
+            <div class="sim-control-group">
+              <label>سرعة المصدر (m/s) <span id="dop-vs-val">100</span></label>
+              <input type="range" id="dop-vs" min="-250" max="250" step="5" value="100">
+            </div>
+            <div class="sim-control-group">
+              <label>تردد المصدر (Hz) <span id="dop-f-val">440</span></label>
+              <input type="range" id="dop-f" min="100" max="1000" step="10" value="440">
+            </div>
+            <div class="sim-control-group">
+              <label>سرعة الموجة (m/s) <span id="dop-vw-val">340</span></label>
+              <input type="range" id="dop-vw" min="200" max="500" step="5" value="340">
+            </div>
+            <div class="sim-btn-group">
+              <button class="sim-btn" id="dop-start">تشغيل</button>
+              <button class="sim-btn secondary" id="dop-reset">إعادة ضبط</button>
+            </div>
+            <div class="sim-readout">
+              <div>التردد المسموع (يمين): <span id="dop-right">689</span> Hz</div>
+              <div>التردد المسموع (يسار): <span id="dop-left">282</span> Hz</div>
+              <div>ماخ M = <span id="dop-mach">0.29</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="sim-description">
+          عندما يتحرك مصدر الصوت، تتقارب الجبهات الموجية في اتجاه الحركة وتتباعد خلفه، فيسمع
+          المراقب الأمامي ترددًا أعلى والمراقب الخلفي ترددًا أقل. إذا تجاوز المصدر سرعة الصوت
+          (Mach > 1) تحدث "مخروط ماخ" المميز للطائرات الأسرع من الصوت. هذا التأثير أساسي في
+          قياس سرعات النجوم والمجرات عبر الانزياح الأحمر.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== محاكاة 5: البئر الكمومي ===== -->
+    <section class="sim-section" id="quantum-well">
+      <h2 class="section-title">5. البئر الكمومي</h2>
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>البئر الكمومي (Quantum Well)</h3>
+          <span class="sim-tag">ميكانيكا الكم</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-canvas-wrap">
+            <canvas id="qw-canvas" width="600" height="400"></canvas>
+          </div>
+          <div class="sim-controls">
+            <h4>أدوات التحكم</h4>
+            <div class="sim-control-group">
+              <label>عرض البئر (nm) <span id="qw-w-val">1.0</span></label>
+              <input type="range" id="qw-w" min="0.5" max="3" step="0.1" value="1">
+            </div>
+            <div class="sim-control-group">
+              <label>عمق البئر (eV) <span id="qw-v-val">10</span></label>
+              <input type="range" id="qw-v" min="2" max="30" step="0.5" value="10">
+            </div>
+            <div class="sim-control-group">
+              <label>العدد الكمي n <span id="qw-n-val">1</span></label>
+              <input type="range" id="qw-n" min="1" max="5" step="1" value="1">
+            </div>
+            <div class="sim-btn-group">
+              <button class="sim-btn" id="qw-show-prob">إظهار |ψ|²</button>
+            </div>
+            <div class="sim-readout">
+              <div>طاقة المستوى E<sub>n</sub> = <span id="qw-E">0.38</span> eV</div>
+              <div>عدد المستويات المسموحة: <span id="qw-levels">5</span></div>
+              <div>عدد العقد: <span id="qw-nodes">0</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="sim-description">
+          في البئر الكمومي، الجسيم محصور بين جدارين. معادلة شرودنغر تتنبأ بأن الطاقة مكممة —
+          يوجد عدد منفصل من المستويات المسموحة فقط. لكل مستوى n دالة موجية مختلفة بعدد n-1 من
+          العقد. كلما زاد عرض البئر، قلّت الطاقات، وكلما زاد العمق، زاد عدد المستويات المسموحة.
+          هذا المبدأ أساس عمل الليزر والترانزستور وكل إلكترونيات الجسيمات النانوية.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="lessons/mechanics.html">الميكانيكا</a></li>
+            <li><a href="lessons/waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="lessons/em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="lessons/modern-relativity.html">النسبية</a></li>
+            <li><a href="lessons/quantum.html">الكم</a></li>
+            <li><a href="lessons/astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="sitemap.html">فهرس المسارات</a></li>
+            <li><a href="simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="glossary.html">معجم المصطلحات</a></li>
+            <li><a href="quiz.html">الاختبارات</a></li>
+            <li><a href="resources.html">المكتبة والكتب</a></li>
+            <li><a href="about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="script.js"></script>
+  <script src="simulations.js"></script>
+</body>
+</html>

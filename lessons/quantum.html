@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ميكانيكا الكم | CosmoPhysics</title>
+  <meta name="description" content="شرح عربي مفصّل لدالة الموجة، مبدأ عدم اليقين لهيزنبرغ، معادلة شرودنغر، الأنفاق الكمي، والتشابك الكمي مع رسومات SVG توضيحية.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="ميكانيكا الكم | CosmoPhysics">
+  <meta property="og:description" content="شرح عربي مفصّل لدالة الموجة، مبدأ عدم اليقين لهيزنبرغ، معادلة شرودنغر، الأنفاق الكمي، والتشابك الكمي مع رسومات SVG توضيحية.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/quantum.html">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ميكانيكا الكم | CosmoPhysics">
+  <meta name="twitter:description" content="شرح عربي مفصّل لدالة الموجة، مبدأ عدم اليقين لهيزنبرغ، معادلة شرودنغر، الأنفاق الكمي، والتشابك الكمي مع رسومات SVG توضيحية.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/lessons/quantum.html">
+  <link rel="apple-touch-icon" href="../CP.PNG">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/png" href="../CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="../index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">CosmoPhysics<small>من الصفر إلى أبحاث متقدمة</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../sitemap.html">الفهرس</a>
+        <a href="../simulations.html">المحاكاة</a>
+        <a href="../glossary.html">المعجم</a>
+        <a href="../quiz.html">الاختبارات</a>
+        <a href="../resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="../resources.html">المكتبة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lesson-hero">
+      <div class="breadcrumb">
+        <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+        <a href="../index.html#tracks">المسارات</a><span class="sep">/</span>
+        <span>ميكانيكا الكم</span>
+      </div>
+      <h1>5- ميكانيكا الكم</h1>
+      <div class="lesson-meta">
+        <span class="tag tag-duration">المدة: 10-12 أسبوعًا</span>
+        <span class="tag tag-level">المستوى: متقدم</span>
+        <span class="tag">المتطلبات: التفاضل والنسبية الخاصة</span>
+      </div>
+    </section>
+
+    <div class="lesson-intro">
+      <p>
+        ميكانيكا الكم هي أكثر ثورة علمية في القرن العشرين، وتصف سلوك المادة والطاقة على المقياس
+        الذري ودون الذري. قوانين الكم غريبة ومضادة للحدس اليومي: الجسيمات تتصرف كأمواج، القياس
+        يغيّر النظام، والمكانة لا تُحدد بدقة بل كاحتمالات. لكن وراء هذه الغرابة تكمن أدق نظرية
+        في تاريخ العلم، تنبؤاتها صحيحة حتى أجزاء من 10¹²، وهي أساس كل التكنولوجيا الحديثة:
+        الترانزستور، الليزر، أجهزة MRI، الحاسوب الكمومي، والهواتف الذكية. في هذا الدرس نبني
+        تدريجيًا من الطبيعة المزدوجة للضوء والمادة، إلى معادلة شرودنغر، إلى أعمق المفاهيم
+        كالأنفاق والتشابك الكمي.
+      </p>
+    </div>
+
+    <div class="lesson-body">
+      <aside class="lesson-toc" id="toc">
+        <h4>محتويات الدرس</h4>
+        <ul>
+          <li><a href="#duality" class="active">1. الطبيعة المزدوجة (موجة-جسيم)</a></li>
+          <li><a href="#wavefunction">2. دالة الموجة والاحتمال</a></li>
+          <li><a href="#uncertainty">3. مبدأ عدم اليقين</a></li>
+          <li><a href="#schrodinger">4. معادلة شرودنغر</a></li>
+          <li><a href="#tunneling">5. الأنفاق الكمي</a></li>
+          <li><a href="#entanglement">6. التشابك الكمي</a></li>
+          <li><a href="#examples">7. أمثلة محلولة</a></li>
+          <li><a href="#resources">8. مصادر ومراجع</a></li>
+        </ul>
+      </aside>
+
+      <article class="lesson-content">
+
+        <section id="duality">
+          <h2>1. الطبيعة المزدوجة (موجة-جسيم)</h2>
+          <p>
+            أعظم اكتشاف في ميكانيكا الكم هو أن كل شيء (الضوء والمادة على حد سواء) له طبيعتان في
+            آن واحد: موجة وجسيم. أظهر آينشتاين أن الضوء (الذي كان يُعتبر موجة) يتصرف أيضًا كجسيمات
+            (فوتونات) في التأثير الكهروضوئي. وفي 1924، اقترح دي برولي العكس: أن المادة (التي
+            نعتبرها جسيمات) لها أيضًا طبيعة موجية. طولها الموجي يعطى بالعلاقة λ = h/p، حيث p هو
+            زخم الجسيم وh ثابت بلانك. هذا التنبؤ تأكد تجريبيًا بعد سنوات قليلة بتجربة ديفيسون-
+            جيرمر التي أظهرت حيود الإلكترونات كما تُحيد الأمواج.
+          </p>
+          <p>
+            التجربة الأكثر إثارة في هذا السياق هي تجربة "الشق المزدوج للإلكترونات". عندما نطلق
+            إلكترونات واحدًا تلو الآخر عبر شقين، نرى نمط تداخل موجي على الشاشة، حتى لو أطلقنا
+            إلكترونًا واحدًا في كل مرة! هذا يعني أن الإلكترون الفرد يمرّ من كلا الشقين في آن واحد
+            كحزمة موجية، ثم "يُسقط" على نقطة واحدة عند قياسه. إذا حاولنا معرفة أي شق مرّ منه،
+            يختفي نمط التداخل فورًا — مجرد محاولة القياس تُغيّر السلوك من موجة إلى جسيم. هذه
+            التجربة الفردية تكثّف كل غرابة الكم في صورة واحدة.
+          </p>
+          <div class="formula">
+            λ = h / p &nbsp;&nbsp;|&nbsp;&nbsp; p = m·v
+            <span class="desc">علاقة دي برولي — طول موجي لكل جسيم متحرك</span>
+          </div>
+        </section>
+
+        <section id="wavefunction">
+          <h2>2. دالة الموجة والاحتمال</h2>
+          <p>
+            في ميكانيكا الكم، حالة الجسيم توصف بدالة موجية ψ (psi)، وهي دالة رياضية تعطي كل
+            المعلومات المتاحة عن الجسيم. لكن ψ نفسها ليست كمية فيزيائية مباشرة؛ المعنى الفيزيائي
+            يأتي من |ψ|² الذي يعطي كثافة احتمال وجود الجسيم عند كل نقطة. هذا التفسير الذي قدمه
+            ماكس بورن (1926) كان نقلة جذرية في الفيزياء: بدلًا من التنبؤ بموقع الجسيم بدقة،
+            نتنبأ باحتمال وجوده في كل موضع. هذا ليس نقصًا في المعلومات بل خاصية جوهرية للطبيعة
+            على المستوى الكمي.
+          </p>
+          <p>
+            عند القياس، "ينهار" الجسيم إلى حالة محددة، وتتوقف دالة الموجة عن وصفه. هذا الانهيار
+            (Collapse of the wave function) من أكثر المفاهيم إثارة للجدل في تفسير ميكانيكا الكم.
+            تفسير كوبنهاغن (الأكثر شيوعًا) يقول إن دالة الموجة كانت تمثل معرفتنا بالجسيم، لا الجسيم
+            نفسه. تفسير العوالم المتعددة (إيفريت) يقول إن كل احتمال يتحقق في عالم موازٍ. مهما كان
+            التفسير الفلسفي، فإن التنبؤات الرياضية واحدة ومؤكدة تجريبيًا. هذا مثال على أن الفيزياء
+            يمكن أن تكون دقيقة تنبؤيًا دون أن تكون واضحة تفسيريًا.
+          </p>
+          <div class="formula">
+            P(x) = |ψ(x)|² &nbsp;&nbsp;|&nbsp;&nbsp; ∫|ψ|² dV = 1
+            <span class="desc">كثافة الاحتمال | شرط التسوية (مجموع الاحتمالات = 1)</span>
+          </div>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 1: دالة الموجة وكثافة الاحتمال في البئر الكمومي</div>
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دالة الموجة في بئر كمومي">
+              <!-- well walls -->
+              <rect x="60" y="40" width="6" height="180" fill="#0a0a0f"/>
+              <rect x="430" y="40" width="6" height="180" fill="#0a0a0f"/>
+              <text x="35" y="130" font-family="Alexandria" font-size="12" fill="#0a0a0f" font-weight="700">V=∞</text>
+              <text x="438" y="130" font-family="Alexandria" font-size="12" fill="#0a0a0f" font-weight="700">V=∞</text>
+              <!-- axis -->
+              <line x1="40" y1="220" x2="460" y2="220" stroke="#888" stroke-width="1.5"/>
+              <text x="465" y="225" font-family="Alexandria" font-size="11" fill="#888">x</text>
+              <!-- wave function (n=1) - sine -->
+              <path d="M 66 200 Q 150 60, 248 200 Q 346 340, 430 200"
+                    stroke="#3f1993" stroke-width="2.5" fill="none" opacity="0.7"/>
+              <text x="160" y="55" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700">ψ (دالة الموجة)</text>
+              <!-- probability density |ψ|² -->
+              <path d="M 66 200 Q 150 90, 248 200 Q 346 310, 430 200"
+                    stroke="#e5484d" stroke-width="3" fill="none"/>
+              <path d="M 66 200 Q 150 90, 248 200 Q 346 310, 430 200 L 430 220 L 66 220 Z"
+                    fill="#e5484d" opacity="0.2"/>
+              <text x="240" y="115" font-family="Alexandria" font-size="12" fill="#e5484d" font-weight="700">|ψ|² (الاحتمال)</text>
+              <!-- most likely position marker -->
+              <line x1="248" y1="90" x2="248" y2="220" stroke="#36c55b" stroke-width="1" stroke-dasharray="3 2"/>
+              <text x="255" y="80" font-family="Alexandria" font-size="11" fill="#36c55b" font-weight="700">الأكثر احتمالًا</text>
+              <!-- nodes -->
+              <circle cx="66" cy="200" r="4" fill="#2f7ed8"/>
+              <circle cx="248" cy="200" r="4" fill="#2f7ed8"/>
+              <circle cx="430" cy="200" r="4" fill="#2f7ed8"/>
+              <text x="40" y="260" font-family="Alexandria" font-size="12" fill="#44485c">البئر الكمومي: الجسيم محصور بين جدارين، تأخذ دالة الموجة شكل جيب تمام داخل البئر.</text>
+            </svg>
+            <p class="diagram-caption">
+              في بئر كمومي (Quantum Well)، تأخذ دالة الموجة شكل موجة جيبية. كثافة الاحتمال |ψ|²
+              تُظهر أين يُرجّح وجود الجسيم. لاحظ أن الجسيم لا يمكن أن يكون عند الجدارين (العقد)،
+              وأعلى احتمال له في الوسط. عكس الفيزياء الكلاسيكية حيث يكون الجسيم موزعًا بانتظام.
+            </p>
+          </div>
+        </section>
+
+        <section id="uncertainty">
+          <h2>3. مبدأ عدم اليقين لهيزنبرغ</h2>
+          <p>
+            في 1927، أعلن هايزنبرغ مبدأه الثوري: لا يمكن معرفة بعض أزواج الخصائص الفيزيائية بدقة
+            في آن واحد. أشهرها الموقع والزخم: كلما عرفنا موقع الجسيم بدقة أكبر، قلّت معرفتنا بزخمه،
+            والعكس بالعكس. هذا ليس قصورًا في أدوات القياس بل خاصية جوهرية للطبيعة، ناتجة عن الطبيعة
+            الموجية للجسيمات. موجة محددة الموقع تمامًا هي "نبضة" قصيرة تحتوي على كل الترددات، فلا
+            يمكن تحديد زخمها. وموجة محددة الزخم تمامًا (تردد واحد) تمتد على كل الفضاء، فلا يمكن
+            تحديد موقعها.
+          </p>
+          <p>
+            هذا المبدأ له تبعات فلسفية وعميقة: ينفي الحتمية المطلقة التي كانت تظهر في فيزياء
+            نيوتن (حيث يكفي معرفة الحالة الأولية والقوانين لمعرفة المستقبل بدقة). في الكم، حتى
+            لو عرفنا كل شيء قابلًا للمعرفة، يبقى المستقبل احتماليًا. ومع ذلك، فإن ميكانيكا الكم
+            حتمية في تطور دالة الموجة (معادلة شرودنغر حتمية)؛ ما هو احتمالي هو نتيجة القياس.
+            هذا التوتر بين الحتمية في التطور والاحتمالية في القياس هو جوهر الجدل التفسيري في الكم.
+          </p>
+          <div class="formula">
+            Δx · Δp ≥ ℏ / 2 &nbsp;&nbsp;|&nbsp;&nbsp; ℏ = h / (2π)
+            <span class="desc">مبدأ عدم اليقين لهيزنبرغ — موقع-زخم</span>
+          </div>
+          <div class="definition">
+            <strong>لماذا لا نلاحظ مبدأ عدم اليقين في الحياة اليومية؟</strong>
+            لأن ثابت بلانك h صغير جدًا (6.6 × 10⁻³⁴ J·s). للكرات والأجسام الكبيرة، يصبح عدم اليقين
+            أصغر من أن يقاس. لكن للإلكترونات والذرات، يصبح التأثير جوهريًا ويحكم كل سلوكها.
+          </div>
+        </section>
+
+        <section id="schrodinger">
+          <h2>4. معادلة شرودنغر</h2>
+          <p>
+            معادلة شرودنغر هي معادلة الفيزياء الكميائية، تمامًا كقانون نيوتن الثاني في الميكانيكا
+            أو معادلات ماكسويل في الكهرومغناطيسية. تصف كيف تتغير دالة الموجة مع الزمن تحت تأثير
+            طاقة الوضع. هي معادلة تفاضلية جزئية، حلها يعطي دالة الموجة الكاملة للنظام. للأنظمة
+            البسيطة (الذرة الهيدروجينية، البئر الكمومي، المتذبذب التوافقي) يمكن حلها تحليليًا،
+            أما الأنظمة المعقدة فتحتاج حلولًا عددية على الحاسوب. كل كيمياء حاسوبية اليوم تعتمد
+            على حلول تقريبية لمعادلة شرودنغر لأنظمة متعددة الإلكترونات.
+          </p>
+          <p>
+            من حلول معادلة شرودنغر للذرة الهيدروجينية، تظهر تلقائيًا "الأعداد الكمية" الأربعة
+            (n, l, m, s) التي تحدد مدارات الإلكترونات. هذا كان انتصارًا كبيرًا لميكانيكا الكم:
+            ميزات الذرة التي بدت اعتباطية في نموذج بور ظهرت كنتيجة طبيعية من حل رياضي. كذلك
+            تنبأت المعادلة بوجود "سبين" الإلكترون (الذي اكتُشف لاحقًا تجريبيًا) وبمبدأ استبعاد
+            باولي الذي يفسر ترتيب العناصر في الجدول الدوري. كل الكيمياء، إذًا، يمكن اختزالها
+            إلى حل معادلة شرودنغر لأنظمة متعددة الإلكترونات.
+          </p>
+          <div class="formula">
+            i·ℏ · ∂ψ/∂t = Ĥ·ψ
+            <span class="desc">معادلة شرودنغر المعتمدة على الزمن (Ĥ = مؤثر هاملتون للطاقة)</span>
+          </div>
+        </section>
+
+        <section id="tunneling">
+          <h2>5. الأنفاق الكمي — اختراق المستحيل</h2>
+          <p>
+            في الفيزياء الكلاسيكية، إذا ألقيت كرة على جدار، فهي ترتد — لا يمكنها اختراق الجدار
+            مهما كانت طاقتها أقل من طاقة الجدار. لكن في ميكانيكا الكم، بسبب الطبيعة الموجية،
+            يمكن للجسيم أن "ينفُق" عبر حاجز طاقة أعلى من طاقته. هذا يحدث لأن دالة الموجة لا
+            تنتهي فجأة عند الحاجز بل تتناقص أُسّيًا داخله، وعلى الجانب الآخر يبقى لها قيمة صغيرة
+            غير صفرية — مما يعني وجود احتمال (صغير لكن حقيقي) لوجود الجسيم هناك. هذا التأثير
+            يسمى الأنفاق الكمي (Quantum Tunneling).
+          </p>
+          <p>
+            للأنفاق الكمي تطبيقات عملية كثيرة: الميكروسكوب الإلكتروني النفّاذ (STM) يعتمد على
+            تيار النفاق بين إبرة والعينة، ويسمح برؤية الذرات فردًا فردًا. الإلكترونيات النانوية
+            الحديثة يجب أن تأخذ الأنفاق في الحسبان، لأنه عند المقاييس الصغيرة يصبح ظاهرة معتبرة.
+            كذلك التفاعلات النووية في الشمس تعتمد على الأنفاق الكمي — بدونه لن تندمج البروتونات
+            (لأن طاقتها الحرارية أقل من حاجز التنافر الكهربائي)، ولن تشرق الشمس. الأنفاق الكمي
+            أيضًا أساس الحوسبة الكمومية في أنواع معينة من "الكيوبتات".
+          </p>
+          <div class="formula">
+            T ≈ exp(−2·κ·L) &nbsp;|&nbsp; κ = √(2m(V−E))/ℏ
+            <span class="desc">معامل النفود عبر حاجز طاقته V أكبر من طاقة الجسيم E</span>
+          </div>
+        </section>
+
+        <section id="entanglement">
+          <h2>6. التشابك الكمي — رعب آينشتاين</h2>
+          <p>
+            التشابك الكمي (Quantum Entanglement) ظاهرة تحدث عندما يصبح جسيمان مرتبطين بحالة كمومية
+            واحدة، بحيث لا يمكن وصف أي منهما بشكل مستقل — حتى لو كانا على طرفي الكون. قياس خاصية
+            أحدهما يحدد فورًا خاصية الآخر، بصرف النظر عن المسافة بينهما. آينشتاين سمّاها "الفعل
+            الشبحي عن بعد" (Spooky action at a distance) ولم يقبلها أبدًا، لأنها تبدو مخالفة
+            لحد سرعة الضوء في نقل المعلومات. لكن تجارب بيل (Bell test experiments) في الستينيات
+            وما بعدها أكدت وجود التشابك وأبطلت التفسيرات الكلاسيكية.
+          </p>
+          <p>
+            التشابك الكمي ليس انتقالًا للمعلومات بسرعة أكبر من الضوء — هذا محال. ما يحدث أن الحالة
+            الكمومية للجسيمين كانت واحدة قبل القياس، والقياس يكشف عنها فحسب. لكن النتيجة أن
+            النظام ككل له خصائص لا تُختزل إلى أجزائه، ما يعكس "كلانية" جوهرية في الكم. هذا المبدأ
+            هو أساس الحوسبة الكمومية والتشفير الكمومي ونقل المعلومات الكمومية. تجارب حديثة أثبتت
+            التشابك بين فوتونات تبعد أكثر من 1200 كيلومتر، فاتحةً بابًا لتكنولوجيا لم يكن يحلم بها
+            أحد قبل قرن.
+          </p>
+
+          <div class="diagram">
+            <div class="diagram-title">رسم توضيحي 2: التشابك الكمي بين جسيمين</div>
+            <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="التشابك الكمي">
+              <!-- two particles -->
+              <circle cx="100" cy="130" r="30" fill="#3f1993"/>
+              <text x="100" y="135" font-family="Alexandria" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">A</text>
+              <circle cx="400" cy="130" r="30" fill="#e5484d"/>
+              <text x="400" y="135" font-family="Alexandria" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">B</text>
+              <!-- entanglement link (wavy) -->
+              <path d="M 130 130 Q 175 80, 220 130 Q 265 180, 310 130 Q 355 80, 370 130"
+                    stroke="#ffd84f" stroke-width="3" fill="none"/>
+              <path d="M 130 130 Q 175 180, 220 130 Q 265 80, 310 130 Q 355 180, 370 130"
+                    stroke="#ffd84f" stroke-width="3" fill="none" opacity="0.5"/>
+              <text x="250" y="60" font-family="Alexandria" font-size="13" fill="#ffd84f" font-weight="700" text-anchor="middle">حالة كمومية واحدة</text>
+              <text x="250" y="200" font-family="Alexandria" font-size="11" fill="#44485c" text-anchor="middle">حتى لو افترقا ملايين الكيلومترات</text>
+              <!-- arrows showing correlated measurement -->
+              <g transform="translate(60,30)">
+                <text x="0" y="0" font-family="Alexandria" font-size="12" fill="#3f1993" font-weight="700">قياس A: ↑</text>
+                <text x="0" y="20" font-family="Alexandria" font-size="11" fill="#44485c">يحدد فورًا</text>
+              </g>
+              <g transform="translate(360,30)">
+                <text x="0" y="0" font-family="Alexandria" font-size="12" fill="#e5484d" font-weight="700">قياس B: ↓</text>
+                <text x="0" y="20" font-family="Alexandria" font-size="11" fill="#44485c">دائمًا معاكس</text>
+              </g>
+              <!-- distance marker -->
+              <line x1="100" y1="220" x2="400" y2="220" stroke="#888" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="250" y="240" font-family="Alexandria" font-size="11" fill="#888" text-anchor="middle">مسافة كبيرة (قد تكون كونية)</text>
+            </svg>
+            <p class="diagram-caption">
+              عند تشابك جسيمين كميًا، تصبح حالة أحدهما مرتبطة بالآخر بصرف النظر عن المسافة. قياس
+              خاصية الجسيم A (مثل سبينه) يحدد فورًا خاصية الجسيم B المرتبطة. هذا الارتباط الفوري
+              هو ما أزعج آينشتاين، لكن التجارب أكدته.
+            </p>
+          </div>
+        </section>
+
+        <section id="examples">
+          <h2>7. أمثلة محلولة</h2>
+          <div class="example">
+            <strong>مثال 1: طول موجة دي برولي لإلكترون</strong>
+            <p>إلكترون طاقته الحركية 100 إلكترون فولت. احسب طوله الموجي (h = 6.6×10⁻³⁴ J·s، m<sub>e</sub> = 9.1×10⁻³¹ kg، 1 eV = 1.6×10⁻¹⁹ J).</p>
+            <p><strong>الحل:</strong> الطاقة الحركية KE = 100 × 1.6×10⁻¹⁹ = 1.6×10⁻¹⁷ J.
+              من KE = ½mv²: v = √(2×1.6×10⁻¹⁷ / 9.1×10⁻³¹) ≈ 5.93×10⁶ م/ث.
+              الزخم: p = mv = 9.1×10⁻³¹ × 5.93×10⁶ ≈ 5.4×10⁻²⁴ kg·m/s.
+              λ = h/p = 6.6×10⁻³⁴ / 5.4×10⁻²⁴ ≈ <strong>1.22×10⁻¹⁰ م = 0.122 نانومتر</strong>.</p>
+            <p>هذا الطول الموجي بنفس ترتيب أبعاد الذرة، ما يفسر ظهور ظواهر كمومية واضحة في الذرات.</p>
+          </div>
+          <div class="example">
+            <strong>مثال 2: مبدأ عدم اليقين</strong>
+            <p>إذا كان موضع إلكترون محددًا بدقة 10⁻¹⁰ م (نحو قطر الذرة)، ما أقل عدم يقين في زخمه؟</p>
+            <p><strong>الحل:</strong> من Δx·Δp ≥ ℏ/2:
+              Δp ≥ ℏ/(2·Δx) = (1.055×10⁻³⁴) / (2×10⁻¹⁰) ≈ <strong>5.3×10⁻²⁵ kg·m/s</strong>.
+              هذا عدم يقين ضخم على مقياس الإلكترون، ما يوضح لماذا لا يمكن التحدث عن "مسار" الإلكترون في الذرة.</p>
+          </div>
+        </section>
+
+        <section id="resources">
+          <h2>8. مصادر ومراجع للتعّمق</h2>
+          <h3>كتب عربية ومترجمة</h3>
+          <ul>
+            <li><strong>مقدمة في ميكانيكا الكم</strong> — David Griffiths، المرجع الجامعي الأكثر استخدامًا، ترجمات عربية متعددة.</li>
+            <li><strong>محاضرات فاينمان — المجلد الثالث</strong> — شرح مفاهيمي عميق لميكانيكا الكم.</li>
+            <li><strong>مبادئ ميكانيكا الكم</strong> — د. محمود البسيوني، كتاب جامعي عربي أصيل.</li>
+            <li><strong>الكون الجميل</strong> — برايان غرين، يبسّط مفاهيم الكم للقارئ العام (ترجمة عربية).</li>
+            <li><strong>قصيرة جدًا عن الفيزياء الكمومية</strong> — جون بولكينغهورن، مقدمة مختصرة (ترجمة عربية).</li>
+          </ul>
+          <h3>مصادر فيديو ومحاكاة</h3>
+          <ul>
+            <li><a href="https://quantum.country/" target="_blank" rel="noopener">Quantum Country — مادة تفاعلية</a></li>
+            <li><a href="https://home.cern/science/physics/standard-model" target="_blank" rel="noopener">CERN: Standard Model</a></li>
+            <li><a href="https://www.khanacademy.org/science/physics/quantum-physics" target="_blank" rel="noopener">Khan Academy: Quantum Physics</a></li>
+            <li><a href="https://phet.colorado.edu/en/simulations/filter?subjects=physics&levels=university" target="_blank" rel="noopener">PhET Quantum Simulations</a></li>
+            <li><a href="https://www.youtube.com/results?search_query=quantum+physics+arabic" target="_blank" rel="noopener">دورات عربية على يوتيوب</a></li>
+          </ul>
+        </section>
+        <section style="margin-top: 2rem; padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid var(--stroke);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 اقرأ أيضًا</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:var(--muted); font-size:0.92rem;">دروس ذات صلة بتوسع فهمك:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+        <a href="modern-relativity.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الحديثة والنسبية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">النسبية والكم معًا:y آينشتاين بدأ الأولى ورفض الثانية.</span>
+        </a>        <a href="waves-thermo.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الموجات والديناميكا الحرارية</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الطبيعة الموجية أساس مفهوم دالة الموجة.</span>
+        </a>        <a href="astrophysics.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s; min-width:0;">
+          <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">الفيزياء الفلكية والكونيات</strong>
+          <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">الكم ضرورية لفهم النجوم النيوترونية والثقوب السوداء.</span>
+        </a>
+          </div>
+        </section>
+
+        <section style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, var(--brand-soft), #f5f0ff); border-radius: var(--radius); border-right: 5px solid var(--brand);">
+          <h3 style="margin:0 0 1rem; color:var(--brand); font-size:1.15rem;">🔗 استكشف أكثر</h3>
+          <p style="margin:0 0 1.2rem; line-height:1.85; color:#2a2540;">عزّز فهمك لهذا الدرس عبر الأدوات التفاعلية المرتبطة:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.8rem;">
+            <a href="../simulations.html#quantum-well" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">⚡</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">محاكاة البئر الكمومي</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">جرّب تغيير عرض وعمق البئر وراقب المستويات الطاقية المكممة.</span>
+            </a>
+            <a href="../quiz.html?quiz=quantum" data-quiz="quantum" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">✓</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">اختبر فهمك</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">6 أسئلة تفاعلية مع تصحيح فوري وتفسير لكل إجابة.</span>
+            </a>
+            <a href="../glossary.html" style="display:block; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:1rem; text-decoration:none; color:var(--text); transition:all 0.2s;">
+              <div style="font-size:1.5rem; margin-bottom:0.3rem;">📖</div>
+              <strong style="color:var(--brand); display:block; margin-bottom:0.3rem;">مصطلحات ميكانيكا الكم</strong>
+              <span style="font-size:0.85rem; color:var(--muted); line-height:1.7;">تعريفات دقيقة لكل المصطلحات الجديدة في هذا الدرس.</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="lesson-nav"><nav class="lesson-nav">
+          <a href="modern-relativity.html">
+            <span class="nav-label">السابق</span>
+            <span class="nav-title">→ الفيزياء الحديثة والنسبية</span>
+          </a>
+          <a class="next" href="astrophysics.html">
+            <span class="nav-label">التالي</span>
+            <span class="nav-title">الفيزياء الفلكية والكونيات ←</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="mechanics.html">الميكانيكا</a></li>
+            <li><a href="waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="modern-relativity.html">النسبية</a></li>
+            <li><a href="quantum.html">الكم</a></li>
+            <li><a href="astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="../sitemap.html">فهرس المسارات</a></li>
+            <li><a href="../simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="../glossary.html">معجم المصطلحات</a></li>
+            <li><a href="../quiz.html">الاختبارات</a></li>
+            <li><a href="../resources.html">المكتبة والكتب</a></li>
+            <li><a href="../about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

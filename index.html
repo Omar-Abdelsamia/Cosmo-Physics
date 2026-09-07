@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CosmoPhysics | أكاديمية الفيزياء العربية</title>
+  <meta name="description" content="منصة عربية شاملة لتعلّم الفيزياء من الصفر حتى الكم والكونيات، مع شروحات مفصّلة، رسومات توضيحية، مصادر موثوقة، وكتب عربية ومترجمة.">
+  <meta name="theme-color" content="#0e0e1a">
+  <meta name="keywords" content="فيزياء, تعلّم الفيزياء, CosmoPhysics, فيزياء بالعربية, ميكانيكا, كم, نسبية, كونيات">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="CosmoPhysics">
+  <meta property="og:title" content="CosmoPhysics | أكاديمية الفيزياء العربية">
+  <meta property="og:description" content="منصة عربية شاملة لتعلّم الفيزياء من الصفر حتى الكم والكونيات، مع شروحات مفصّلة، رسومات توضيحية، مصادر موثوقة، وكتب عربية ومترجمة.">
+  <meta property="og:url" content="https://omar-abdelsamia.github.io/Cosmo-Physics/">
+  <meta property="og:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CosmoPhysics | أكاديمية الفيزياء العربية">
+  <meta name="twitter:description" content="منصة عربية شاملة لتعلّم الفيزياء من الصفر حتى الكم والكونيات، مع شروحات مفصّلة، رسومات توضيحية، مصادر موثوقة، وكتب عربية ومترجمة.">
+  <meta name="twitter:image" content="https://omar-abdelsamia.github.io/Cosmo-Physics/CP.PNG">
+  <link rel="canonical" href="https://omar-abdelsamia.github.io/Cosmo-Physics/">
+  <link rel="apple-touch-icon" href="CP.PNG">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="CP.PNG">
+<script>
+      // Apply dark mode before render to prevent flash
+      (function() {
+        var t = localStorage.getItem("cosmophysics-theme");
+        if (t !== "light") document.documentElement.classList.add("dark-preload");
+      })();
+    </script>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="CosmoPhysics Home">
+        <span class="logo-mark">CP</span>
+        <span class="logo-text">
+          CosmoPhysics
+          <small>من الصفر إلى أبحاث متقدمة</small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="القائمة">☰</button>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="sitemap.html">الفهرس</a>
+        <a href="simulations.html">المحاكاة</a>
+        <a href="glossary.html">المعجم</a>
+        <a href="quiz.html">الاختبارات</a>
+        <a href="resources.html">الكتب</a>
+      </nav>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="theme-toggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <a class="nav-cta" href="#tracks">ابدأ الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="overview" class="hero container">
+      <p class="eyebrow">Arabic-first Physics Learning Platform</p>
+      <h1>منصة تعليم فيزياء عربية متكاملة</h1>
+      <p class="hero-text">
+        مسار تدريجي واضح، شرح مبسّط ثم تعمّق أكاديمي، مع مصادر مجانية موثوقة لكل درس
+        وروابط مباشرة للمحاكاة والتدريب. الهدف: بناء فهم حقيقي وليس حفظ قوانين فقط.
+        نقدّم لك شروحاتٍ عربية أصيلة مع رسومات توضيحية ملوّنة، وأمثلة محسوبة،
+        وروابط لكتب عربية ومترجمة، حتى تصل من المفاهيم الأولى إلى أعتى أبواب الفيزياء
+        الحديثة والكونيات بثقة وثبات.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#tracks">استكشف المسارات</a>
+        <a class="btn btn-secondary" href="resources.html">المراجع والكتب</a>
+        <a class="btn btn-ghost" href="about.html">كيف تدرس؟</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="إحصاءات المنصة">
+        <div role="listitem"><strong>6</strong><span>وحدات رئيسية</span></div>
+        <div role="listitem"><strong>60+</strong><span>درساً مفصّلاً</span></div>
+        <div role="listitem"><strong>30+</strong><span>كتاباً ومصدراً</span></div>
+        <div role="listitem"><strong>24</strong><span>رسمًا توضيحيًا</span></div>
+      </div>
+    </section>
+
+    <!-- Quick Access Bar -->
+    <section class="container" style="margin-top: 1rem; margin-bottom: 2rem;">
+      <div class="quick-access">
+        <a href="sitemap.html" class="qa-item">
+          <span class="qa-icon">🗂</span>
+          <span class="qa-text">
+            <strong>الفهرس</strong>
+            <small>خريطة الموقع</small>
+          </span>
+        </a>
+        <a href="lessons/mechanics.html" class="qa-item">
+          <span class="qa-icon">📚</span>
+          <span class="qa-text">
+            <strong>الشروحات</strong>
+            <small>6 مسارات دراسية</small>
+          </span>
+        </a>
+        <a href="simulations.html" class="qa-item">
+          <span class="qa-icon">⚡</span>
+          <span class="qa-text">
+            <strong>المحاكاة</strong>
+            <small>5 محاكيات تفاعلية</small>
+          </span>
+        </a>
+        <a href="glossary.html" class="qa-item">
+          <span class="qa-icon">📖</span>
+          <span class="qa-text">
+            <strong>المعجم</strong>
+            <small>80+ مصطلح</small>
+          </span>
+        </a>
+        <a href="quiz.html" class="qa-item">
+          <span class="qa-icon">✓</span>
+          <span class="qa-text">
+            <strong>الاختبارات</strong>
+            <small>36 سؤالاً</small>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="container" style="margin-bottom: 2rem;">
+      <div style="background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border-radius: var(--radius); padding: 1.2rem 1.4rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; justify-content:space-between;">
+        <div style="flex:1; min-width:240px;">
+          <h3 style="margin:0 0 0.3rem; color:#fff; font-size:1.05rem;">⬇ مكتبة الكتب المجانية</h3>
+          <p style="margin:0; opacity:0.9; font-size:0.9rem; line-height:1.7;">كتب PDF مجانية (OpenStax, Feynman, Motion Mountain) + محاضرات MIT + مصادر عربية.</p>
+        </div>
+        <a href="resources.html" class="btn" style="background:var(--accent); color:#1a1b22; font-weight:800;">تصفّح المكتبة ←</a>
+      </div>
+    </section>
+
+    <section id="tracks" class="container">
+      <h2 class="section-title">المسارات التعليمية</h2>
+      <p class="section-subtitle">ستة مسارات رئيسية تغطي الفيزياء من أساسياتها إلى أكثرها تقدّمًا. اختر المسار المناسب لمستواك وابدأ الرحلة.</p>
+      <div class="tracks-grid">
+
+        <article class="track-card">
+          <span class="track-number">1</span>
+          <h3>الميكانيكا الكلاسيكية</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">8-10 أسابيع</span>
+            <span class="tag tag-level">مبتدئ</span>
+          </div>
+          <p>قوانين نيوتن، الشغل والطاقة، الزخم، الحركة الدورانية. أساس كل الفيزياء مع رسوم بيانية توضيحية ومحاكاة لسطح مائل.</p>
+          <div class="card-footer">
+            <a href="lessons/mechanics.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number">2</span>
+          <h3>الموجات والديناميكا الحرارية</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">6-8 أسابيع</span>
+            <span class="tag tag-level">مبتدئ-متوسط</span>
+          </div>
+          <p>الموجات الميكانيكية، الصوت، انتقال الحرارة، قوانين الديناميكا الحرارية، الإنتروبيا. مع مخططات لدورة كارنو.</p>
+          <div class="card-footer">
+            <a href="lessons/waves-thermo.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number">3</span>
+          <h3>الكهرومغناطيسية والبصريات</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">10-12 أسبوعًا</span>
+            <span class="tag tag-level">متوسط</span>
+          </div>
+          <p>الشحنات والتيار، المجالات الكهربائية والمغناطيسية، معادلات ماكسويل، التداخل والحيود في الضوء.</p>
+          <div class="card-footer">
+            <a href="lessons/em-optics.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number">4</span>
+          <h3>الفيزياء الحديثة والنسبية</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">8-10 أسابيع</span>
+            <span class="tag tag-level">متوسط-متقدم</span>
+          </div>
+          <p>التأثير الكهروضوئي، تمدد الزمن، تكافؤ الكتلة والطاقة، النسبية العامة وانحناء الزمكان. مع رسومات لساعة الضوء.</p>
+          <div class="card-footer">
+            <a href="lessons/modern-relativity.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number">5</span>
+          <h3>ميكانيكا الكم</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">10-12 أسبوعًا</span>
+            <span class="tag tag-level">متقدم</span>
+          </div>
+          <p>دالة الموجة، احتمالات القياس، معادلة شرودنغر، مبدأ عدم اليقين، التشابك الكمي والنموذج القياسي.</p>
+          <div class="card-footer">
+            <a href="lessons/quantum.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number">6</span>
+          <h3>الفيزياء الفلكية وعلم الكونيات</h3>
+          <div class="card-meta">
+            <span class="tag tag-duration">8-10 أسابيع</span>
+            <span class="tag tag-level">متقدم</span>
+          </div>
+          <p>دورة حياة النجوم، الثقوب السوداء، توسّع الكون، المادة والطاقة المظلمتان، نموذج ΛCDM ونظريات نهاية الكون.</p>
+          <div class="card-footer">
+            <a href="lessons/astrophysics.html">ابدأ الدرس ←</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">أدوات تفاعلية لتعميق الفهم</h2>
+      <p class="section-subtitle">محاكاة حية، معجم شامل، واختبارات لتقيس تقدمك في كل مرحلة.</p>
+      <div class="tracks-grid">
+
+        <article class="track-card">
+          <span class="track-number" style="background:#e3f4ff; color:#0a5a9c;">⚡</span>
+          <h3>المحاكاة التفاعلية</h3>
+          <div class="card-meta">
+            <span class="tag tag-level">5 محاكيات</span>
+            <span class="tag tag-duration">حيّة</span>
+          </div>
+          <p>جرّب الفيزياء بيدك: بندول، حركة مقذوفة، تداخل موجي، تأثير دوبلر، وبئر كمومي. غيّر المتغيرات وراقب النتائج لحظيًا.</p>
+          <div class="card-footer">
+            <a href="simulations.html">ابدأ المحاكاة ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number" style="background:#fff4d6; color:#946700;">📖</span>
+          <h3>معجم المصطلحات</h3>
+          <div class="card-meta">
+            <span class="tag tag-level">+80 مصطلح</span>
+            <span class="tag tag-duration">عربي-إنجليزي</span>
+          </div>
+          <p>معجم شامل لمصطلحات الفيزياء مرتبة في 6 فئات، مع تعريفات دقيقة. قابل للبحث والتصفية حسب الفرع.</p>
+          <div class="card-footer">
+            <a href="glossary.html">تصفّح المعجم ←</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-number" style="background:#e8f9ee; color:#1f7a3d;">✓</span>
+          <h3>الاختبارات التفاعلية</h3>
+          <div class="card-meta">
+            <span class="tag tag-level">36 سؤالًا</span>
+            <span class="tag tag-duration">تصحيح فوري</span>
+          </div>
+          <p>اختبر فهمك في كل مسار من المسارات الستة، مع تصحيح فوري وتفسير لكل إجابة وتقييم لمستواك.</p>
+          <div class="card-footer">
+            <a href="quiz.html">ابدأ الاختبار ←</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="resources" class="container panel">
+      <h2 class="section-title" style="margin-top:0">لماذا CosmoPhysics؟</h2>
+      <div class="resources-grid">
+        <article>
+          <h3>شرح عربي مبسّط</h3>
+          <p>كل درس مكتوب بلغة عربية واضحة مع تعريفات دقيقة، وأمثلة محسوبة خطوة بخطوة، وانتقال تدريجي من المفهوم البسيط إلى العمق الأكاديمي. لا نترجم الإنجليزية فحسب، بل نعيد صياغة المفاهيم لتتناسب مع طريقة تفكير الطالب العربي.</p>
+        </article>
+        <article>
+          <h3>رسومات توضيحية SVG</h3>
+          <p>كل مفهوم صعب يُرفق برسم بياني ملوّن ومعلَّم: مخططات الجسم الحر، خطوط المجال، دورات كارنو، ساعة الضوء، البئر الكمومي، خط الكون الزمني. الرسومات مرسومة بعناية لتقريب الفكرة قبل القانون.</p>
+        </article>
+        <article>
+          <h3>مصادر وكتب عربية</h3>
+          <p>قائمة منتقاة من الكتب العربية والمترجمة (حلزنقا، سيروي، فاينمان، جريفيث) إضافةً إلى قنوات عربية موثوقة مثل أكاديمية خان بالعربية وأكاديمية التحرير، مع روابط مباشرة لكل مصدر.</p>
+        </article>
+      </div>
+      <p class="note">
+        تنبيه منهجي: ابدأ دائمًا بكتاب واحد أساسي + مصدر شرح فيديو واحد + بنك مسائل واحد، ثم زِد المصادر تدريجيًا لتجنب التشتت. التعمّق في مصدر واحد أفضل من التنقل بين عشرة.
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">الخطة الزمنية المقترحة</h2>
+      <p class="section-subtitle">خطة متكاملة من 14 إلى 20 شهرًا تأخذك من الأساسيات الرياضية إلى الكونيات الحديثة.</p>
+      <div class="panel">
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>المرحلة 0 — التأسيس الرياضي</h4>
+            <span class="duration">4-6 أسابيع</span>
+            <p>جبر، مثلثات، تفاضل وتكامل أساسي، وحدات القياس والتحويلات. لا يمكن فهم الفيزياء دون رياضياتها.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 1 — الميكانيكا الكلاسيكية</h4>
+            <span class="duration">2-3 أشهر</span>
+            <p>قوانين نيوتن، الطاقة، الزخم. حل 30-50 مسألة أساسية قبل الانتقال.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 2 — الموجات والحرارة</h4>
+            <span class="duration">1.5-2 شهر</span>
+            <p>تركيز على الفهم المفاهيمي للإنتروبيا وقوانين الديناميكا الحرارية.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 3 — الكهرباء والمغناطيسية والبصريات</h4>
+            <span class="duration">2-3 أشهر</span>
+            <p>من الشحنة إلى معادلات ماكسويل، مع تطبيقات بصرية.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 4 — الفيزياء الحديثة والنسبية</h4>
+            <span class="duration">2-3 أشهر</span>
+            <p>أزمات الفيزياء الكلاسيكية، النسبية الخاصة والعامة.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 5 — ميكانيكا الكم</h4>
+            <span class="duration">2-3 أشهر</span>
+            <p>مدخل تدريجي لدالة الموجة والاحتمالات ومعادلة شرودنغر.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>المرحلة 6 — الفيزياء الفلكية والكونيات</h4>
+            <span class="duration">شهران</span>
+            <p>دورة حياة النجوم، الثقوب السوداء، توسّع الكون + مشروع تلخيص نهائي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="margin-bottom: 2rem;">
+      <div class="panel" style="text-align:center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border: none;">
+        <h2 style="margin:0 0 0.6rem; color:#fff;">جاهز لبدء الرحلة؟</h2>
+        <p style="margin:0 auto 1.2rem; max-width:60ch; color: rgba(255,255,255,0.9); line-height:1.95;">
+          اختر المسار الأول الآن وابدأ بدرس الميكانيكا الكلاسيكية. كل درس يحتوي على شرح مفصّل،
+          رسومات توضيحية، أمثلة محلولة، وقائمة مصادر عربية وأجنبية للتعّمق.
+        </p>
+        <a class="btn" style="background:var(--accent); color:#1a1b22; font-weight:800;" href="lessons/mechanics.html">ابدأ بالدرس الأول ←</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>CosmoPhysics</h4>
+          <p style="color:var(--muted); line-height:1.85; font-size:0.92rem;">
+            منصة عربية تعليمية للفيزياء، تهدف إلى تقديم محتوى علمي رصين بأسلوب مبسّط،
+            مع رسومات توضيحية ومصادر موثوقة لكل درس. المنصة مجانية بالكامل لكل طالب عربي.
+          </p>
+        </div>
+        <div>
+          <h4>المسارات</h4>
+          <ul>
+            <li><a href="lessons/mechanics.html">الميكانيكا الكلاسيكية</a></li>
+            <li><a href="lessons/waves-thermo.html">الموجات والحرارة</a></li>
+            <li><a href="lessons/em-optics.html">الكهرومغناطيسية</a></li>
+            <li><a href="lessons/modern-relativity.html">النسبية</a></li>
+            <li><a href="lessons/quantum.html">ميكانيكا الكم</a></li>
+            <li><a href="lessons/astrophysics.html">الكونيات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>أدوات تفاعلية</h4>
+          <ul>
+            <li><a href="sitemap.html">فهرس المسارات</a></li>
+            <li><a href="simulations.html">المحاكاة التفاعلية</a></li>
+            <li><a href="glossary.html">معجم المصطلحات</a></li>
+            <li><a href="quiz.html">الاختبارات</a></li>
+            <li><a href="resources.html">المكتبة والكتب</a></li>
+            <li><a href="about.html">حول المنصة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="https://wa.me/201032065458" target="_blank" rel="noopener noreferrer">واتساب</a></li>
+            <li><a href="tg://resolve?phone=201032065458">تيليجرام</a></li>
+            <li><a href="https://www.youtube.com/@Omar_Abdelsamia" target="_blank" rel="noopener noreferrer">يوتيوب</a></li>
+            <li><a href="https://www.instagram.com/omar_abdelsamia/" target="_blank" rel="noopener noreferrer">إنستجرام</a></li>
+            <li><a href="mailto:Omarabdelsamia.eg@gmail.com">البريد الإلكتروني</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>CosmoPhysics © 2026 — منصة عربية تعليمية للفيزياء بتجربة حديثة. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="العودة للأعلى">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

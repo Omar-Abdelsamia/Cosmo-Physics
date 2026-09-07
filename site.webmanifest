@@ -1,0 +1,18 @@
+{
+  "name": "CosmoPhysics",
+  "short_name": "CosmoPhysics",
+  "description": "منصة عربية لتعلّم الفيزياء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e0e1a",
+  "theme_color": "#3f1993",
+  "icons": [
+    {
+      "src": "CP.PNG",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
